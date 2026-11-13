@@ -1679,3 +1679,233 @@ footer {
     bottom: 9.5rem;
   }
 }
+
+/* ============================================
+   Assignment 8 — Security Monitoring Dashboard
+   (simulated data only — see security-dashboard.html)
+   ============================================ */
+
+.sim-banner {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  background: rgba(245, 180, 80, 0.1);
+  border: 1px solid rgba(245, 180, 80, 0.45);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+.sim-banner > span {
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+.sim-banner strong {
+  color: #f5b450;
+}
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.dash-stat {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.1rem 0.9rem;
+  text-align: center;
+  transition: border-color 0.25s ease;
+}
+
+.dash-stat:hover {
+  border-color: var(--border-hover);
+}
+
+.dash-stat .value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent2);
+  line-height: 1.2;
+}
+
+.dash-stat .value.warn {
+  color: #f5b450;
+}
+
+.dash-stat .value.alert {
+  color: #f56464;
+}
+
+.dash-stat .label {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.threat-badge {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: rgba(245, 180, 80, 0.16);
+  border: 1px solid rgba(245, 180, 80, 0.55);
+  color: #f5b450;
+  margin-top: 0.2rem;
+}
+
+.dash-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin-bottom: 1.5rem;
+}
+
+.dash-attack-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dash-attack-list li {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+.dash-attack-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.dash-why {
+  color: var(--accent2);
+  font-weight: 600;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 0.75rem;
+}
+
+.dash-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+  line-height: 1.5;
+}
+
+.dash-table th,
+.dash-table td {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.dash-table th {
+  background: var(--glow-soft);
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dash-table td {
+  color: var(--text-body);
+}
+
+.dash-table code {
+  font-size: 0.83rem;
+  color: var(--accent2);
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.status-pill.normal {
+  background: rgba(79, 216, 196, 0.14);
+  border: 1px solid rgba(79, 216, 196, 0.45);
+  color: #4fd8c4;
+}
+
+.status-pill.suspicious {
+  background: rgba(245, 100, 100, 0.14);
+  border: 1px solid rgba(245, 100, 100, 0.45);
+  color: #f56464;
+}
+
+.ok {
+  color: #4fd8c4;
+}
+
+.bad {
+  color: #f56464;
+}
+
+/* ============================================
+   Assignment 8 — PDF grounding UI
+   ============================================ */
+
+/* 📄 Sources line under chat replies grounded in assignment PDFs */
+.chat-sources {
+  margin-top: 0.45rem;
+  padding-top: 0.4rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  word-break: break-word;
+}
+
+/* Assignment PDFs link card (cybersecurity.html) */
+.pdf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0.75rem 0 0.25rem;
+  padding: 0;
+}
+
+.pdf-links li {
+  margin: 0;
+}
+
+.pdf-links a {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(124, 92, 255, 0.1);
+  color: var(--accent2);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.pdf-links a:hover,
+.pdf-links a:focus {
+  border-color: var(--accent2);
+  background: rgba(124, 92, 255, 0.22);
+  color: var(--text);
+}

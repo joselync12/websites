@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joselyn | Security Monitoring Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="purple">
+  <div class="starfield"></div>
+
+  <!-- Nebula clouds -->
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+  <div class="nebula nebula-3"></div>
+
+  <!-- PokeAPI Official Artwork Sprites -->
+  <div class="pokemon-container pokemon-altaria">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/334.png" alt="Altaria" width="80" height="80">
+    <div class="cloud-puff cloud-puff-1"></div>
+    <div class="cloud-puff cloud-puff-2"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-sylveon">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/700.png" alt="Sylveon" width="70" height="70">
+    <div class="sparkle sparkle-1"></div>
+    <div class="sparkle sparkle-2"></div>
+    <div class="sparkle sparkle-3"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-milotic">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/350.png" alt="Milotic" width="90" height="50">
+    <div class="shimmer shimmer-1"></div>
+    <div class="shimmer shimmer-2"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-arceus">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/493.png" alt="Arceus" width="85" height="85">
+  </div>
+
+  <div class="pokemon-container pokemon-deoxys">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/386.png" alt="Deoxys" width="75" height="75">
+  </div>
+
+  <div class="pokemon-container pokemon-eevee">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png" alt="Eevee" width="55" height="55">
+  </div>
+
+  <div class="pokemon-container pokemon-jirachi">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/385.png" alt="Jirachi" width="60" height="60">
+  </div>
+
+  <!-- Shooting stars -->
+  <div class="shooting-star shooting-star-1"></div>
+  <div class="shooting-star shooting-star-2"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Joselyn</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="interests.html">Tech Interests</a></li>
+        <li><a href="cybersecurity.html">Cybersecurity</a></li>
+        <li><a href="threat-model.html">Threat Model</a></li>
+        <li><a href="secure-architecture.html">Secure Architecture</a></li>
+        <li><a href="auth-access.html">Auth & Access</a></li>
+        <li><a href="digital-person.html">AI Digital Person</a></li>
+        <li><a href="phishing-detection.html">Phishing Detection</a></li>
+        <li><a href="ai-research.html">AI Research</a></li>
+        <li><a href="dos-ddos-research.html">DoS / DDoS Research</a></li>
+        <li><a href="lab1-identity-security.html">Lab 1: Identity and Security</a></li>
+        <li><a href="security-dashboard.html" class="active">Security Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-content">
+    <div class="page-header">
+      <h1>Security Monitoring Dashboard</h1>
+      <p class="subtitle">Assignment 8 — a simulated SOC view of normal vs. suspicious activity</p>
+    </div>
+
+    <!-- ================= Simulated-data banner ================= -->
+    <div class="sim-banner" role="note">
+      <span aria-hidden="true">⚠️</span>
+      <div>
+        <strong>SIMULATED DATA — not live.</strong>
+        Every number, IP, and event on this page is a hand-written sample for educational
+        purposes. This dashboard is <strong>not connected to any real system</strong>, does
+        <strong>not monitor real logins</strong>, and <strong>never collects credentials</strong>
+        — there is no login form here and nothing is transmitted anywhere. Source IPs use
+        reserved documentation ranges (RFC 5737: 192.0.2.x, 198.51.100.x, 203.0.113.x).
+      </div>
+    </div>
+
+    <!-- ================= Summary stats ================= -->
+    <div class="dash-grid" aria-label="Simulated summary statistics">
+      <div class="dash-stat">
+        <div class="value">1,284</div>
+        <div class="label">Login attempts (simulated, today)</div>
+      </div>
+      <div class="dash-stat">
+        <div class="value warn">37</div>
+        <div class="label">Failed login attempts</div>
+      </div>
+      <div class="dash-stat">
+        <div class="value alert">5</div>
+        <div class="label">Suspicious IP addresses</div>
+      </div>
+      <div class="dash-stat">
+        <div class="value alert">3</div>
+        <div class="label">Detected attacks (simulated)</div>
+      </div>
+      <div class="dash-stat threat">
+        <div class="threat-badge">ELEVATED</div>
+        <div class="label">Threat level (sample)</div>
+      </div>
+    </div>
+    <p class="dash-note">
+      Threat level is illustrative: <strong>ELEVATED</strong> because the sample window contains
+      an active brute-force pattern and a possible account takeover — while the majority of
+      simulated logins are normal.
+    </p>
+
+    <!-- ================= Detected attacks ================= -->
+    <div class="card">
+      <h2>Detected Attacks (sample)</h2>
+      <ul class="dash-attack-list">
+        <li>
+          <strong>Brute-force login attempt</strong> — 8 failed logins from a single IP in
+          90 seconds. <span class="dash-why">Why it matters:</span> rapid repeated failures
+          from one source is the classic password-guessing pattern; rate limiting or account
+          lockout (see Assignment 4) would stop it.
+        </li>
+        <li>
+          <strong>SQL injection probe</strong> — a query parameter contained
+          <code>' OR 1=1--</code>. <span class="dash-why">Why it matters:</span> that payload
+          tries to turn a login query into "always true"; parameterized statements
+          (Assignment 3/4) neutralize it.
+        </li>
+        <li>
+          <strong>Reconnaissance / path probing</strong> — a burst of 401 responses on
+          <code>/admin</code>-style endpoints. <span class="dash-why">Why it matters:</span>
+          the source is mapping which admin paths exist before attempting access.
+        </li>
+      </ul>
+    </div>
+
+    <!-- ================= Suspicious IPs ================= -->
+    <div class="card">
+      <h2>Suspicious IP Addresses (sample)</h2>
+      <div class="table-wrap">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>IP address</th>
+              <th>Attempts</th>
+              <th>First seen</th>
+              <th>Why it is suspicious</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>198.51.100.23</code></td>
+              <td>8 failed, 1 success</td>
+              <td>10:02</td>
+              <td>Brute-force pattern: rapid repeated failures, then a success — likely credential stuffing.</td>
+            </tr>
+            <tr>
+              <td><code>203.0.113.77</code></td>
+              <td>142 requests</td>
+              <td>11:20</td>
+              <td>Probing many <code>/admin</code> paths that a normal user never requests (reconnaissance).</td>
+            </tr>
+            <tr>
+              <td><code>192.0.2.15</code></td>
+              <td>1 login attempt</td>
+              <td>03:12</td>
+              <td>Unusual hour (3 AM vs. the account's usual 9–5) from an IP never seen before.</td>
+            </tr>
+            <tr>
+              <td><code>198.51.100.99</code></td>
+              <td>3 logins</td>
+              <td>14:47</td>
+              <td>Admin account logging in from a country never used before — possible account takeover.</td>
+            </tr>
+            <tr>
+              <td><code>203.0.113.40</code></td>
+              <td>6 requests</td>
+              <td>16:31</td>
+              <td>Repeated malformed headers rejected by the web server — scripted probing.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ================= Recent events ================= -->
+    <div class="card">
+      <h2>Recent Security Events (sample)</h2>
+      <p>
+        A mix of <strong class="ok">normal</strong> and
+        <strong class="bad">suspicious</strong> events. Every row explains
+        <em>why</em> it is classified the way it is.
+      </p>
+      <div class="table-wrap">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Event</th>
+              <th>Source IP</th>
+              <th>Status</th>
+              <th>Why flagged (or why it is normal)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>09:14</td>
+              <td>Successful login</td>
+              <td><code>192.168.1.42</code></td>
+              <td><span class="status-pill normal">Normal</span></td>
+              <td>Campus network, correct credentials, MFA passed — matches the user's usual pattern.</td>
+            </tr>
+            <tr>
+              <td>09:31</td>
+              <td>Password reset requested</td>
+              <td><code>192.168.1.42</code></td>
+              <td><span class="status-pill normal">Normal</span></td>
+              <td>Self-service reset sent to the registered email and verified with MFA — expected flow.</td>
+            </tr>
+            <tr>
+              <td>10:02</td>
+              <td>8 failed logins in 90 seconds</td>
+              <td><code>198.51.100.23</code></td>
+              <td><span class="status-pill suspicious">Suspicious</span></td>
+              <td><strong>Why flagged:</strong> rapid repeated failures from one IP = brute-force pattern; real users mistype once or twice, not eight times.</td>
+            </tr>
+            <tr>
+              <td>10:04</td>
+              <td>Login success right after 12 failures</td>
+              <td><code>198.51.100.23</code></td>
+              <td><span class="status-pill suspicious">Suspicious</span></td>
+              <td><strong>Why flagged:</strong> success immediately after a failure storm suggests a guessed password worked — credential stuffing; account flagged for review and forced MFA reset.</td>
+            </tr>
+            <tr>
+              <td>03:12</td>
+              <td>Login attempt at an unusual hour</td>
+              <td><code>192.0.2.15</code></td>
+              <td><span class="status-pill suspicious">Suspicious</span></td>
+              <td><strong>Why flagged:</strong> time-of-day anomaly (3 AM vs. 9–5 routine) combined with an unseen IP — two independent signals, so it is escalated even though the credentials were valid.</td>
+            </tr>
+            <tr>
+              <td>11:20</td>
+              <td>401 responses on /admin endpoints</td>
+              <td><code>203.0.113.77</code></td>
+              <td><span class="status-pill suspicious">Suspicious</span></td>
+              <td><strong>Why flagged:</strong> automated path probing for exposed admin panels — reconnaissance before an access attempt.</td>
+            </tr>
+            <tr>
+              <td>12:30</td>
+              <td>SQL-injection payload in a query parameter</td>
+              <td><code>203.0.113.77</code></td>
+              <td><span class="status-pill suspicious">Suspicious</span></td>
+              <td><strong>Why flagged:</strong> the value <code>' OR 1=1--</code> matches known injection signatures; blocked by input validation / parameterized queries.</td>
+            </tr>
+            <tr>
+              <td>14:47</td>
+              <td>Admin login from a new country</td>
+              <td><code>198.51.100.99</code></td>
+              <td><span class="status-pill suspicious">Suspicious</span></td>
+              <td><strong>Why flagged:</strong> geographic anomaly — this admin has only ever connected from the US; a first-time country for a privileged account is a classic takeover sign.</td>
+            </tr>
+            <tr>
+              <td>16:05</td>
+              <td>API traffic burst on /sync</td>
+              <td><code>192.168.1.47</code></td>
+              <td><span class="status-pill normal">Normal</span></td>
+              <td>Matches the scheduled hourly-sync job's size, path, and timing — high volume alone is not malicious when it matches an expected pattern.</td>
+            </tr>
+            <tr>
+              <td>16:40</td>
+              <td>Logout + new login from same IP</td>
+              <td><code>192.168.1.42</code></td>
+              <td><span class="status-pill normal">Normal</span></td>
+              <td>Same device, same network, within the user's usual hours — session rotation, nothing anomalous.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ================= How to read it ================= -->
+    <div class="card">
+      <h2>How to Read This Dashboard</h2>
+      <div class="qa-block">
+        <p class="question">What makes an event <span class="ok">normal</span>?</p>
+        <p class="answer">
+          It matches expected behavior: the right place (known network), the right time
+          (usual hours), the right pattern (single attempt, MFA passed, expected endpoints),
+          or a pattern the system itself scheduled (hourly sync). Normal traffic is the
+          baseline — the goal of monitoring is to protect it without false alarms.
+        </p>
+      </div>
+      <div class="qa-block">
+        <p class="question">What makes an event <span class="bad">suspicious</span>?</p>
+        <p class="answer">
+          It breaks a pattern. Common signals: <strong>velocity</strong> (many failures in
+          seconds), <strong>success-after-failures</strong>, <strong>time anomalies</strong>
+          (odd-hour activity), <strong>geographic anomalies</strong> (new country for a
+          privileged account), <strong>reconnaissance</strong> (probing admin paths), and
+          <strong>known-bad payloads</strong> (SQL injection signatures). One weak signal may
+          just be noted; two independent signals escalate the event — that is why the 3 AM
+          login is flagged even though the password was correct.
+        </p>
+      </div>
+      <p class="dash-note">
+        This ties back to the coursework: rate limiting and account lockout (Assignment 4),
+        input validation and parameterized queries (Assignments 3 &amp; 4), and reading
+        normal-vs-attack behavior from traffic features (Assignment 7).
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Joselyn | Information Technology | Kean University</p>
+  </footer>
+
+  <!-- Theme Switcher -->
+  <button class="theme-toggle" aria-label="Change theme">🎨</button>
+  <div class="theme-panel">
+    <button class="theme-option active" data-theme="purple" aria-label="Purple Galaxy">
+      <span class="theme-preview purple"></span>
+      Purple Galaxy
+    </button>
+    <button class="theme-option" data-theme="pink" aria-label="Pink Galaxy">
+      <span class="theme-preview pink"></span>
+      Pink Galaxy
+    </button>
+    <button class="theme-option" data-theme="blue" aria-label="Blue Galaxy">
+      <span class="theme-preview blue"></span>
+      Blue Galaxy
+    </button>
+  </div>
+
+  <!-- Chatbox -->
+  <button class="chatbox-toggle" aria-label="Open chat">💬</button>
+  <div class="chatbox-panel">
+    <div class="chatbox-header">
+      <div class="chatbox-title">
+        <img class="chatbox-avatar" src="assets/img/dawn.png" alt="Mission Comms avatar" width="34" height="34" onerror="this.style.display='none'">
+        <h3>Mission Comms</h3>
+      </div>
+      <button class="chatbox-close" aria-label="Close chat">&times;</button>
+    </div>
+    <div class="chatbox-messages"></div>
+    <div class="chatbox-input-area">
+      <input type="text" class="chatbox-input" placeholder="Ask me something...">
+      <button class="chatbox-mic" type="button" aria-label="Use microphone">🎤</button>
+      <button class="chatbox-send">Send</button>
+    </div>
+    <div class="chatbox-status" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Digital Person Panel -->
+  <button class="dp-toggle" aria-label="Open digital person"><img class="dp-toggle-avatar" src="assets/img/dawn.png" alt="" aria-hidden="true"></button>
+  <div class="dp-panel">
+    <div class="dp-panel-header">
+      <img class="dp-panel-avatar" id="dp-panel-avatar" alt="Dawn" hidden>
+      <div class="dp-panel-title">
+        <h3>Dawn</h3>
+        <span class="dp-panel-avatar-status" id="dp-panel-avatar-status"></span>
+      </div>
+      <button class="dp-panel-close" aria-label="Close digital person">&times;</button>
+    </div>
+    <div class="dp-panel-messages" id="dp-panel-messages"></div>
+    <div class="dp-panel-input-area">
+      <input type="text" class="dp-panel-input" id="dp-panel-input" placeholder="Ask your digital person...">
+      <button class="dp-panel-mic" id="dp-panel-mic" type="button" aria-label="Use microphone">🎤</button>
+      <button class="dp-panel-send" id="dp-panel-send">Ask</button>
+    </div>
+    <div class="dp-panel-status" role="status" aria-live="polite" id="dp-panel-status"></div>
+  </div>
+
+  <script src="assignment-knowledge.js"></script>
+  <script src="script.js"></script>
+  <script src="digital-person.js"></script>
+</body>
+</html>

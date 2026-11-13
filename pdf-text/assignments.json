@@ -1,0 +1,219 @@
+{
+ "generated": "2026-11-12T23:08:47Z",
+ "docs": [
+  {
+   "file": "assignments/TECH_3498 assignment 1-1.pdf",
+   "name": "TECH_3498 assignment 1-1.pdf",
+   "assignment": "1",
+   "subpart": "",
+   "label": "Assignment 1",
+   "chars": 661,
+   "pages": [
+    {
+     "page": 1,
+     "text": "TECH 3498 Computer Security\nAssignment 1\nSubmission\nSubmit in 1 PDF/WORD with your solutions to Canvas.\nQuestions\n1. 2. 3. 4. Define computer security. (20 points)\nWhat is the difference between passive and active security threats? (20 points)\nList and briefly define categories of passive and active network security attacks. (20 points)\nConsider an automated teller machine (ATM) to which users provide a personal identification\nnumber (PIN) and a card for account access. Give examples of confidentiality, integrity, and\navailability requirements associated with the system and, in each case, indicate the degree of\nimportance of the requirement. (40 points)"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "file": "assignments/TECH_3498 assignment 2-1.pdf",
+   "name": "TECH_3498 assignment 2-1.pdf",
+   "assignment": "2",
+   "subpart": "",
+   "label": "Assignment 2",
+   "chars": 2494,
+   "pages": [
+    {
+     "page": 1,
+     "text": "TECH 3498 Computer Security\nAssignment 2\nSubmission\nSubmit in 1 PDF/WORD with your solutions to Canvas.\nQuestions\n1. 2. 3. What are the essential ingredients of a symmetric cipher? (20 points)\nList three approaches to message authentication. (20 points)\nWhat are the principal ingredients of a public-key cryptosystem? List and briefly define three\nuses of a public-key cryptosystem. (20 points)\n4. 5. 6. What is a digital signature? (20 points)\nWhat is a public-key certificate? (20 points)\nHow can public-key encryption be used to distribute a secret key? (20 points)\nChallenges\n7. Suppose someone suggests the following way to confirm that the two of you are both in\npossession of the same secret key. You create a random bit string the length of the key, XOR\nit with the key, and send the result over the channel. Your partner XORs the incoming block\nwith the key (which should be the same as your key) and sends it back. You check, and if what\nyou receive is your original random string, you have verified that your partner has the same\nsecret key, yet neither of you has ever transmitted the key. Is there a flaw in this scheme? (20\npoints)\n8. In this problem, we will compare the security services that are provided by digital signatures\n(DS) and message authentication codes (MAC). We assume Oscar is able to observe all\nmessages sent from Alice to Bob and vice versa. Oscar has no knowledge of any keys but the\npublic one in case of DS. State whether and how (i) DS and (ii) MAC protect against each\nattack. The value auth(x) is computed with a DS or a MAC algorithm, respectively.\na. (Message integrity) Alice sends a message x= “Transfer $1000 to Mark” in the clear\nand also sends auth(x) to Bob. Oscar intercepts the message and replaces “Mark” with\n“Oscar.” Will Bob detect this? (20 points)\nb. (Replay) Alice sends a message x= “Transfer $1000 to Oscar” in the clear and also\nsends auth(x) to Bob. Oscar observes the message and signature and sends them 100\ntimes to Bob. Will Bob detect this? (20 points)\nc. (Sender authentication with cheating third party) Oscar claims that he sent some\nmessage x with a valid auth(x) to Bob, but Alice claims the same. Can Bob clear the\nquestion in either case? (extra 10 points)\nd. (Authentication with Bob cheating) Bob claims that he received a message x with a\nvalid signature auth(x) from Alice (e.g., “Transfer $1000 from Alice to Bob”), but\nAlice claims she never sent it. Can Alice clear this question in either case? (extra 10\npoints)"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "file": "assignments/TECH_3498 assignment 3.1.pdf",
+   "name": "TECH_3498 assignment 3.1.pdf",
+   "assignment": "3",
+   "subpart": "1",
+   "label": "Assignment 3.1",
+   "chars": 1420,
+   "pages": [
+    {
+     "page": 1,
+     "text": "TECH 3498 Computer Security\nAssignment 3\nSubmission\nSubmit in 1 PDF/WORD with your solutions to Canvas.\nQuestions\n1. 2. List and briefly describe the principal threats to the secrecy of passwords. (15 points)\nList and briefly describe the principal physical characteristics used for biometric identification.\n(15 points)\n3. In the context of biometric user authentication, explain the terms, enrollment, verification, and\nidentification. (15 points)\n4. Define the terms false match rate and false nonmatch rate, and explain the use of a threshold\nin relationship to these two rates. (15 points)\nChallenges\n5. Assume passwords are selected from 4-character combinations of 26 alphabetic characters.\nAssume an adversary is able to attempt passwords at a rate of one per second.\na. Assuming no feedback to the adversary until each attempt has been completed, what is\nthe expected time to discover the correct password? (20 points)\nb. Assuming feedback to the adversary that flags an error as each incorrect character is\nentered, what is the expected time to discover the correct password? (20 points)\n6. Assume passwords are limited to the use of the 95 printable ASCII characters and that all\npasswords are 10 characters in length. Assume a password cracker with an encryption rate of\n6.4 million encryptions per second. How long will it take to test exhaustively all possible\npasswords on a UNIX system? (extra 15 points)"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "file": "assignments/TECH_3498 assignment 3.2.pdf",
+   "name": "TECH_3498 assignment 3.2.pdf",
+   "assignment": "3",
+   "subpart": "2",
+   "label": "Assignment 3.2",
+   "chars": 448,
+   "pages": [
+    {
+     "page": 1,
+     "text": "TECH 3498 Computer Security\nAssignment 3.2\nSubmission\nSubmit in 1 PDF/WORD with your solutions to Canvas.\nQuestions\n1. 2. 3. 4. 5. Briefly define the difference between DAC and MAC. (20 points)\nList and define the three classes of subject in an access control system. (20 points)\nWhat is an access right? (20 points)\nWhat is the difference between an access control list and a capability ticket? (20 points)\nWhat is a protection domain? (20 points)"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "file": "assignments/TECH_3498 assignment 4.1.pdf",
+   "name": "TECH_3498 assignment 4.1.pdf",
+   "assignment": "4",
+   "subpart": "1",
+   "label": "Assignment 4.1",
+   "chars": 984,
+   "pages": [
+    {
+     "page": 1,
+     "text": "TECH 3498 Computer Security\nAssignment 4.1\nSubmission\nSubmit in 1 PDF/WORD with your solutions to Canvas.\nQuestions\n1. 2. 3. Explain the general approach used in an SQL injection attack. (15 points)\nExplain the concept of cascading authorizations. (15 points)\nWhat are the disadvantages of database encryption? (20 points)\nChallenges\n4. Consider an SQL statement: (30 points)\n5. Figure 1 shows a fragment of code that implements the login functionality for a database\napplication. The code dynamically builds an SQL query and submits it to a database.\na. Suppose a user submits login, password, and pin as doe, secret, and 123. Show the SQL\nquery that is generated. (20 points)\nb. Instead, the user submits for the login field the following:\nWhat is the effect? (extra 10 points)"
+    },
+    {
+     "page": 2,
+     "text": "6. Figure 2 shows a sequence of grant operations for a specific access right on a table. Assume at\nt = 70, B revokes the access right from C. Show the resulting access right dependencies. (extra\n15 points)"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "file": "assignments/TECH_3498 assignment 4.2.pdf",
+   "name": "TECH_3498 assignment 4.2.pdf",
+   "assignment": "4",
+   "subpart": "2",
+   "label": "Assignment 4.2",
+   "chars": 553,
+   "pages": [
+    {
+     "page": 1,
+     "text": "TECH 3498 Computer Security\nAssignment 4.2\nSubmission\nSubmit in 1 PDF/WORD with your solutions to Canvas.\nQuestions\n1. 2. Define buffer overflow. (20 points)\nList the three distinct types of locations in a process address space that buffer overflow attacks\ntypically target. (20 points)\n3. 4. What are the possible consequences of a buffer overflow occurring? (20 points)\nWhat are the two key elements that must be identified in order to implement a buffer overflow?\n(20 points)\n5. Describe how a stack buffer overflow attack is implemented. (20 points)"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "file": "assignments/TECH_3498 assignment 4.3.pdf",
+   "name": "TECH_3498 assignment 4.3.pdf",
+   "assignment": "4",
+   "subpart": "3",
+   "label": "Assignment 4.3",
+   "chars": 544,
+   "pages": [
+    {
+     "page": 1,
+     "text": "TECH 3498 Computer Security\nAssignment 4.3\nSubmission\nSubmit in 1 PDF/WORD with your solutions to Canvas.\nQuestions\n1. 2. Define the difference between software quality and reliability and software security. (20 points)\nDefine defensive programming. State the main technique used by a defensive programmer to\nvalidate assumptions about program input. (30 points)\n3. 4. List some possible sources of program input. (25 points)\nList some problems that may result from a program sending unvalidated input from one user\nto another user. (25 points)"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "file": "assignments/TECH_3498 assignment 5.1.pdf",
+   "name": "TECH_3498 assignment 5.1.pdf",
+   "assignment": "5",
+   "subpart": "1",
+   "label": "Assignment 5.1",
+   "chars": 500,
+   "pages": [
+    {
+     "page": 1,
+     "text": "TECH 3498 Computer Security\nAssignment 5.1\nSubmission\nSubmit in 1 PDF/WORD with your solutions to Canvas.\nQuestions\n1. 2. 3. 4. 5. What are three broad mechanisms that malware can use to propagate? (20 points)\nWhat is the difference between machine executable and macro viruses? (20 points)\nWhat means can a worm use to access remote systems to propagate? (20 points)\nDescribe some malware countermeasure elements. (20 points)\nBriefly describe the four generations of anti-virus software. (20 points)"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "file": "assignments/TECH_3498 assignment 5.2.pdf",
+   "name": "TECH_3498 assignment 5.2.pdf",
+   "assignment": "5",
+   "subpart": "2",
+   "label": "Assignment 5.2",
+   "chars": 465,
+   "pages": [
+    {
+     "page": 1,
+     "text": "TECH 3498 Computer Security\nAssignment 5.2\nSubmission\nSubmit in 1 PDF/WORD with your solutions to Canvas.\nQuestions\n1. 2. 3. 4. Define a denial-of-service (DoS) attack. (20 points)\nWhat types of resources are targeted by such DoS attacks? (20 points)\nWhat is the goal of a flooding attack? (20 points)\nDefine a distributed denial-of-service (DDoS) attack. (20 points)\n5. What is the primary defense against many DoS attacks, and where is it implemented? (20\npoints)"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "file": "assignments/TECH_3498 assignment 6.pdf",
+   "name": "TECH_3498 assignment 6.pdf",
+   "assignment": "6",
+   "subpart": "",
+   "label": "Assignment 6",
+   "chars": 995,
+   "pages": [
+    {
+     "page": 1,
+     "text": "TECH 3498 Computer Security\nAssignment 6\nSubmission\nSubmit in 1 PDF/WORD with your solutions to Canvas.\nQuestions\n1. 2. List and briefly define four classes of intruders. (20 points)\nList and briefly describe the steps typically used by intruders when attacking a system. (20\npoints)\n3. 4. Describe the three logical components of an IDS. (20 points)\nWhat is the difference between a false positive and a false negative in the context of an IDS?\n(20 points)\n5. What is the difference between anomaly detection and signature or heuristic intrusion detection?\n(20 points)\nChallenges\n6. Consider the first step of the common attack methodology we describe, which is to gather\npublicly available information on possible targets. What types of information could be used?\nWhat does this use suggest to you about the content and detail of such information? How does\nthis correlate with an organization’s business and legal requirements? How do you reconcile\nthese conflicting demands? (extra 20 points)"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "file": "assignments/TECH_3498 assignment 7.pdf",
+   "name": "TECH_3498 assignment 7.pdf",
+   "assignment": "7",
+   "subpart": "",
+   "label": "Assignment 7",
+   "chars": 432,
+   "pages": [
+    {
+     "page": 1,
+     "text": "TECH 3498 Computer Security\nAssignment 7\nSubmission\nSubmit in 1 PDF/WORD with your solutions to Canvas.\nQuestions\n1. 2. List three design goals for a firewall. (25 points)\nList four characteristics used by firewalls to control access and enforce a security policy. (25\npoints)\n3. 4. What are some weaknesses of a packet filtering firewall? (25 points)\nWhat is the difference between an internal and an external firewall? (25 points)"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "file": "assignments/TECH_3498 assignment 8.pdf",
+   "name": "TECH_3498 assignment 8.pdf",
+   "assignment": "8",
+   "subpart": "",
+   "label": "Assignment 8",
+   "chars": 449,
+   "pages": [
+    {
+     "page": 1,
+     "text": "TECH 3498 Computer Security\nAssignment 8\nSubmission\nSubmit in 1 PDF/WORD with your solutions to Canvas.\nQuestions\n1. 2. 3. 4. 5. What are the basic steps needed in the process of securing a system? (20 points)\nWhat are the pros and cons of automated patching? (20 points)\nWhat is virtualization? (20 points)\nWhat are the main security concerns with virtualized systems? (20 points)\nWhat are the basic steps to secure virtualized systems? (20 points)"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "file": "assignments/TECH_3498 assignment 9.1.pdf",
+   "name": "TECH_3498 assignment 9.1.pdf",
+   "assignment": "9",
+   "subpart": "1",
+   "label": "Assignment 9.1",
+   "chars": 389,
+   "pages": [
+    {
+     "page": 1,
+     "text": "TECH 3498 Computer Security\nAssignment 9\nSubmission\nSubmit in 1 PDF/WORD with your solutions to Canvas.\nQuestions\n1. 2. 3. 4. 5. Define cloud computing. (20 points)\nList and briefly define three cloud service models. (20 points)\nDescribe some of the main cloud-specific security threats. (20 points)\nDefine the Internet of things. (20 points)\nWhat is the IoT security framework? 20 points)"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "file": "assignments/TECH_3498 assignment 9.2.pdf",
+   "name": "TECH_3498 assignment 9.2.pdf",
+   "assignment": "9",
+   "subpart": "2",
+   "label": "Assignment 9.2",
+   "chars": 901,
+   "pages": [
+    {
+     "page": 1,
+     "text": "TECH 3498 Computer Security\nAssignment 9.2\nSubmission\nSubmit in 1 PDF/WORD with your solutions to Canvas.\nQuestions\n1. 2. 3. Is a distribution system a wireless network? (20 points)\nWhat security areas are addressed by IEEE 802.11i? (20 points)\nBriefly describe the four IEEE 802.11i phases of operation. (20 points)\nChallenges\n4. In IEEE 802.11, open system authentication simply consists of two communications. An\nauthentication is requested by the client, which contains the station ID (typically the MAC\naddress). This is followed by an authentication response from the AP/router containing a\nsuccess or failure message. An example of when a failure may occur is if the client’s MAC\naddress is explicitly excluded in the AP/router configuration.\na. What are the benefits of this authentication scheme? (20 points)\nb. What are the security vulnerabilities of this authentication scheme? (20 points)"
+    }
+   ],
+   "ok": true
+  }
+ ]
+}

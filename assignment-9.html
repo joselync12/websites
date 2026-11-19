@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joselyn | Assignment 9 — Phishing Website Detection</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .ref-link { color: var(--accent2); text-decoration: none; transition: color 0.2s ease; }
+    .ref-link:hover { text-decoration: underline; }
+    .research-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+    .research-table th,
+    .research-table td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+    }
+    .research-table th {
+      background: var(--glow-faint);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .research-table td {
+      color: var(--text-body);
+    }
+    .research-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .objective-list { padding-left: 1.25rem; }
+    .objective-list li { margin-bottom: 0.6rem; }
+    .viz-figure {
+      margin: 1.1rem 0 0.4rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem;
+    }
+    .viz-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    .viz-figure figcaption {
+      margin-top: 0.55rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .code-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      white-space: pre;
+    }
+    .project-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.25rem; }
+    .project-btn { display: inline-block; padding: 0.75rem 1.5rem; border-radius: 8px; font-size: 0.95rem; font-weight: 600; text-decoration: none; font-family: inherit; cursor: pointer; text-align: center; transition: opacity 0.2s, border-color 0.2s, color 0.2s; }
+    .project-btn-primary { background: linear-gradient(135deg, var(--accent1), var(--accent2)); color: #fff; border: none; }
+    .project-btn-primary:hover { opacity: 0.85; }
+    .project-btn-secondary { background: transparent; color: var(--text-body); border: 1px solid var(--border); }
+    .project-btn-secondary:hover { color: var(--text); border-color: var(--accent2); }
+    .callout { border-left: 3px solid var(--accent2); padding: 0.2rem 0 0.2rem 1rem; margin: 1rem 0; }
+    .result-good { color: #4fd8c4; font-weight: 600; }
+    .result-warn { color: #f0c674; font-weight: 600; }
+    .refs li { margin-bottom: 0.7rem; }
+  </style>
+</head>
+<body data-theme="purple">
+  <div class="starfield"></div>
+
+  <!-- Nebula clouds -->
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+  <div class="nebula nebula-3"></div>
+
+  <!-- PokeAPI Official Artwork Sprites -->
+  <div class="pokemon-container pokemon-altaria">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/334.png" alt="Altaria" width="80" height="80">
+    <div class="cloud-puff cloud-puff-1"></div>
+    <div class="cloud-puff cloud-puff-2"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-sylveon">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/700.png" alt="Sylveon" width="80" height="80">
+    <div class="sparkle sparkle-1"></div>
+    <div class="sparkle sparkle-2"></div>
+    <div class="sparkle sparkle-3"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-milotic">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/350.png" alt="Milotic" width="130" height="50">
+    <div class="shimmer shimmer-1"></div>
+    <div class="shimmer shimmer-2"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-arceus">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/493.png" alt="Arceus" width="90" height="90">
+  </div>
+
+  <div class="pokemon-container pokemon-deoxys">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/386.png" alt="Deoxys" width="70" height="70">
+  </div>
+
+  <div class="pokemon-container pokemon-eevee">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png" alt="Eevee" width="60" height="60">
+  </div>
+
+  <div class="pokemon-container pokemon-jirachi">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/385.png" alt="Jirachi" width="80" height="80">
+  </div>
+
+  <!-- Shooting stars -->
+  <div class="shooting-star shooting-star-1"></div>
+  <div class="shooting-star shooting-star-2"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Joselyn</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="interests.html">Tech Interests</a></li>
+        <li><a href="cybersecurity.html">Cybersecurity</a></li>
+        <li><a href="threat-model.html">Threat Model</a></li>
+        <li><a href="secure-architecture.html">Secure Architecture</a></li>
+        <li><a href="auth-access.html">Auth & Access</a></li>
+        <li><a href="digital-person.html">AI Digital Person</a></li>
+        <li><a href="phishing-detection.html">Phishing Detection</a></li>
+        <li><a href="ai-research.html">AI Research</a></li>
+        <li><a href="dos-ddos-research.html">DoS / DDoS Research</a></li>
+        <li><a href="lab1-identity-security.html">Lab 1: Identity and Security</a></li>
+        <li><a href="security-dashboard.html">Security Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-content">
+    <div class="page-header">
+      <h1>Assignment 9 — Phishing Website Detection</h1>
+      <p class="subtitle">A fair 10-classifier comparison and a validation-tuned MLP probability-blend hybrid</p>
+    </div>
+
+    <!-- ================================================================== -->
+    <div class="card">
+      <h2>Abstract</h2>
+      <p>
+        This assignment answers a single question with a controlled experiment:
+        <strong>when ten traditional classifiers see exactly the same phishing
+        data, the same split, and the same tuning budget, which one is actually
+        strongest — and can a small neural network blended into its probability
+        output make it stronger?</strong> Using the Web Page Phishing Dataset
+        (100,077 raw rows → 21,891 after removing 78,186 exact duplicates; 19
+        numeric URL features; phishing = positive class), every model was scored
+        on one shared held-out test set of 4,368 rows created with a
+        duplicate-aware, seeded group split. Hyperparameters, the strongest-baseline
+        choice, the hybrid's blend weight, and all decision thresholds were
+        selected using 3-fold stratified group cross-validation <em>on the
+        training data only</em>.
+      </p>
+      <p>
+        <strong>Random Forest</strong> was selected as the strongest traditional
+        baseline by validation F1 (0.8827) and reached <strong>82.92% accuracy,
+        0.8873 F1, 0.9110 phishing recall, 0.4016 false positive rate, 0.8978
+        ROC-AUC and 0.9623 average precision</strong> on the test set. My earlier
+        reported figures were re-verified in the same run: Decision Tree
+        <strong>81.41%</strong> and Random Forest <strong>82.58%</strong>, both
+        matching to the last digit (delta = 0.0). The proposed hybrid,
+        <code>p_hybrid = 0.25·p_MLP + 0.75·p_RF</code> with the weight and
+        thresholds chosen on validation predictions, improved test F1 to
+        <strong>0.8922</strong> (+0.0016), ROC-AUC to 0.8999 (+0.0021) and, at a
+        matched false-positive rate, still led by +0.0013 F1 — a real but
+        <strong>small</strong> gain that came with a slightly higher false
+        positive rate (0.5013 vs 0.4969). The honest conclusion is that blending
+        helped marginally rather than decisively, and that on this dataset the
+        choice of model matters less than the choice of operating threshold.
+      </p>
+      <p class="muted">
+        Every number on this page was produced by
+        <code>Assignment9/run_experiments.py</code> in a single run
+        (2026-11-19, Python 3.13.3, scikit-learn 1.9.1, ~59 s) and is stored in
+        <code>Assignment9/results/assignment9_results.json</code>.
+      </p>
+    </div>
+
+    <!-- ================================================================== -->
+    <div class="card">
+      <h2>Introduction</h2>
+      <p>
+        Phishing websites imitate legitimate pages to steal credentials, and the
+        first line of defense for an everyday user is often a warning generated
+        by a machine learning model that looked at nothing but the URL. My
+        earlier <a class="ref-link" href="phishing-detection.html">Phishing
+        Detection</a> project trained a Decision Tree and a Random Forest on 19
+        numeric URL features and reported <strong>81.41%</strong> and
+        <strong>82.58%</strong> accuracy. Those were two models, one split, and
+        accuracy as the only yardstick.
+      </p>
+      <p>
+        Assignment 9 raises the bar in three ways. First, a
+        <strong>fair comparison</strong>: ten traditional classifiers
+        (Logistic Regression, Decision Tree, Random Forest, Linear SVM, KNN,
+        Gaussian Naive Bayes, Histogram Gradient Boosting, Extra Trees, LDA and
+        AdaBoost) are trained on the identical split with identical
+        preprocessing discipline and identical tuning procedure, so the ranking
+        reflects the algorithms and not the setup. Second, a
+        <strong>proposed hybrid algorithm</strong>: a small multilayer perceptron
+        trained on the same tabular features is blended with the strongest
+        baseline's phishing probability, with the blend weight and the decision
+        thresholds chosen on validation data only. Third, <strong>honest
+        evaluation</strong>: accuracy is reported alongside precision, recall,
+        F1, ROC-AUC, PR-AUC (average precision), false positive rate, confusion
+        matrices and training time — because in phishing detection a false
+        positive blocks a real site and a false negative lets an attack through,
+        and those two errors are not interchangeable.
+      </p>
+      <ol class="objective-list">
+        <li>Re-verify my earlier 81.41% / 82.58% figures under the Assignment 9 setup.</li>
+        <li>Compare ten traditional classifiers on one shared, leakage-checked, seeded split.</li>
+        <li>Select the strongest baseline by <em>validation</em> F1 and report its final test performance.</li>
+        <li>Train an MLP on the same features and blend its probability with the baseline's.</li>
+        <li>Choose the blend weight and thresholds on validation data, then compare hybrid vs baseline on the untouched test set — including phishing recall and false positive rate at matched FPR.</li>
+        <li>Report honestly whether the hybrid helped, and by how much.</li>
+      </ol>
+    </div>
+
+    <!-- ================================================================== -->
+    <div class="card">
+      <h2>Related Work</h2>
+      <p>
+        Phishing detection from URL features is a well-studied problem, and the
+        literature falls into three groups that frame what this experiment does.
+        Every citation below was checked against its publisher page or DOI
+        resolver; the full entries are in the References section.
+      </p>
+
+      <h3 style="margin-top: 1.2rem;">1. Comparative studies of classical classifiers</h3>
+      <p>
+        Comparing traditional learners on malicious or phishing URLs is a
+        recurring theme. Abu-Nimeh, Nappa and Wang compared machine learning
+        techniques for phishing detection in an early systematic study
+        [2]. Abutaha, Ababneh and Mahmoud studied lexical URL features with
+        several classifiers [3]. Mankar, Sakunde and Zurange evaluated decision
+        trees, random forests, KNN and naive Bayes on 500,000+ URLs and found
+        that <em>“ensemble models random forest and extra trees deliver the best
+        performance… however, class imbalance remains a challenge with minority
+        malicious types often having lower precision”</em> [9]. More recently,
+        Boakai, Bajeja and Shabaz published a comparative evaluation of machine
+        learning models specifically using URL-based features [10], and Tang and
+        Mahmoud surveyed the whole family of machine-learning solutions for
+        phishing website detection [1].
+      </p>
+
+      <h3 style="margin-top: 1.2rem;">2. Hybrid and ensemble combinations</h3>
+      <p>
+        The second group combines models rather than picking one. Pandey and
+        colleagues proposed a <em>random forest–SVM hybrid</em> for website
+        phishing [4]. Zhu and colleagues built <em>DTOF-ANN</em>, coupling a
+        decision tree's optimal features with an artificial neural network [5].
+        Li and colleagues used <em>stacking</em> over URL and HTML features [6].
+        Taha proposed an ensemble based on <em>weighted soft voting</em> to
+        improve detection [7]. All four report that combining models can beat a
+        single model — which is the direct precedent for my hybrid.
+      </p>
+
+      <h3 style="margin-top: 1.2rem;">3. Why probability blending specifically</h3>
+      <p>
+        The blend I propose operates on <em>probabilities</em>, not votes.
+        Niculescu-Mizil and Caruana showed that different learning algorithms
+        produce differently-shaped, differently-calibrated probability estimates
+        and that combining them can improve the quality of the predicted
+        probabilities themselves [8]. That is the mechanism my hybrid exploits:
+        the Random Forest's vote fraction and the MLP's sigmoid output make
+        different kinds of mistakes on the same 19 features, so a weighted
+        average can end up better calibrated than either one alone.
+      </p>
+
+      <div class="callout">
+        <p style="margin-bottom: 0.4rem;"><strong>The gap this experiment addresses</strong></p>
+        <p style="margin-bottom: 0;">
+          The comparative studies [2][3][9][10] report accuracy on their own
+          splits, usually without duplicate-aware grouping, and rarely report
+          false positive rate or PR-AUC alongside accuracy. The hybrid studies
+          [4][5][6][7] show that combination helps, but on different datasets,
+          and none of them evaluates a probability blend against a properly
+          tuned single-model baseline <em>at a matched false-positive rate</em>,
+          with the blend weight selected on held-out validation data. My
+          experiment fills exactly that gap: ten classifiers plus an MLP on one
+          shared, leakage-checked split, baseline selected by validation F1, and
+          a hybrid whose weight and thresholds are frozen on validation
+          predictions before the test set is touched once.
+        </p>
+      </div>
+
+      <p class="muted" style="margin-top: 1rem;">
+        The motivation for the hybrid is tied directly to limitation (2)/(3)
+        above: single-model detectors plateau, and probability quality differs
+        by algorithm [8] — so averaging two partially uncorrelated probability
+        sources is a cheap, principled way to look for a small gain.
+      </p>
+    </div>
+
+    <!-- ================================================================== -->
+    <div class="card">
+      <h2>Proposed Algorithm — MLP Probability-Blend Hybrid</h2>
+      <p>
+        <strong>Motivation.</strong> The strongest traditional baseline (Random
+        Forest) estimates phishing probability as the fraction of trees voting
+        “phishing”. A small MLP trained on the same 19 standardized features
+        learns a smooth non-linear mapping instead of averaging axis-aligned
+        tree votes, so its errors are not identical to the forest's. Blending
+        the two probabilities averages two partially uncorrelated error patterns
+        — the mechanism documented for probability ensembles by Niculescu-Mizil
+        and Caruana [8] — without retraining either model or changing the
+        feature set.
+      </p>
+
+      <h3 style="margin-top: 1.2rem;">Architecture</h3>
+      <ol class="method-flow" style="padding-left: 1.25rem;">
+        <li><strong>Feature vector</strong> — the same 19 numeric URL features, standardized with a scaler fit on training data only.</li>
+        <li><strong>Baseline branch</strong> — Random Forest (100 trees, <code>max_depth=20</code>) outputs <code>p_RF</code>.</li>
+        <li><strong>MLP branch</strong> — multilayer perceptron with hidden layers (32, 16), ReLU, Adam, early stopping, outputs <code>p_MLP</code>.</li>
+        <li><strong>Weighted average</strong> — <code>p_hybrid = w·p_MLP + (1−w)·p_RF</code>, with <code>w</code> chosen on validation F1.</li>
+        <li><strong>Decision</strong> — predict phishing when <code>p_hybrid ≥ t</code>, with <code>t</code> also chosen on validation data.</li>
+      </ol>
+
+      <p style="margin-top: 1rem;"><strong>Weighted-average formula:</strong></p>
+      <div class="code-block">p_hybrid(x) = w * p_MLP(x) + (1 - w) * p_RF(x),   w in [0, 1]
+phishing  <=>  p_hybrid(x) >= t</div>
+
+      <p style="margin-top: 1.2rem;"><strong>Workflow in pseudocode:</strong></p>
+      <div class="code-block">TRAIN (all choices made on TRAINING data only):
+  1. deduplicate rows; split train/test with GroupShuffleSplit(seed=42,
+     groups = hash of feature row)          # identical split for all models
+  2. for each model m in {10 traditional + MLP}:
+         select hyperparameters by 3-fold StratifiedGroupKFold, scoring = F1
+         refit m on ALL training rows
+  3. baseline <- model with highest mean CV F1
+  4. OOF_baseline, OOF_MLP <- out-of-fold probabilities on training rows
+  5. for w in {0.00, 0.05, ..., 1.00}:
+         t_w <- threshold maximising F1 of (w*OOF_MLP + (1-w)*OOF_baseline)
+         keep w with the best validation F1
+  6. t_hybrid  <- F1-optimal threshold on validation blends
+     t_matched <- threshold whose VALIDATION FPR ~= baseline's validation FPR
+
+EVALUATE (test set touched once):
+  7. p_base, p_mlp, p_hybrid <- probabilities on the held-out test rows
+  8. report accuracy, precision, recall, F1, ROC-AUC, PR-AUC (average
+     precision), FPR, confusion matrix and fit time for baseline and hybrid,
+     at t = 0.5, at the validation-tuned thresholds, and at matched FPR</div>
+
+      <p class="muted" style="margin-top: 1rem;">
+        If the selected baseline only produced scores rather than probabilities
+        (as Linear SVM does), it would be wrapped in
+        <code>CalibratedClassifierCV(method='sigmoid', cv=3)</code> fit on
+        training folds before blending. In this run the selected baseline was
+        the Random Forest, which natively returns vote fractions; the Linear SVM
+        in the comparison table was calibrated this way so its ROC-AUC and
+        PR-AUC could be computed on the same footing as every other model.
+      </p>
+    </div>
+
+    <!-- ================================================================== -->
+    <div class="card">
+      <h2>Dataset and Preprocessing</h2>
+      <p>
+        <strong>Source:</strong> Web Page Phishing Dataset by
+        <strong>Daniel Fernandon</strong> on Kaggle —
+        <a class="ref-link" href="https://www.kaggle.com/datasets/danielfernandon/web-page-phishing-dataset" target="_blank" rel="noopener">View the dataset on Kaggle</a>.
+        This is the same dataset used in my earlier
+        <a class="ref-link" href="phishing-detection.html">phishing detection</a>
+        and <a class="ref-link" href="ai-research.html">AI research</a> projects.
+      </p>
+      <table class="research-table">
+        <thead>
+          <tr><th>Property</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Raw rows × columns</td><td class="num">100,077 × 20 (19 features + label)</td></tr>
+          <tr><td>Exact duplicate rows removed</td><td class="num">78,186</td></tr>
+          <tr><td>Cleaned rows used for modeling</td><td class="num">21,891</td></tr>
+          <tr><td>Class counts (cleaned)</td><td class="num">6,019 legitimate (0) / 15,872 phishing (1)</td></tr>
+          <tr><td>Label semantics</td><td><strong>0 = legitimate, 1 = phishing = positive class</strong></td></tr>
+          <tr><td>Feature type</td><td>19 integer URL-structure features (url_length, n_dots, n_hypens, n_slash, n_redirection, …)</td></tr>
+          <tr><td>Missing values</td><td class="num">0</td></tr>
+          <tr><td>Train / test rows</td><td class="num">17,523 / 4,368 (80/20, seed 42)</td></tr>
+          <tr><td>Phishing share of test set</td><td class="num">73.83%</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top: 1.4rem;">Preprocessing (fit on training data only)</h3>
+      <ul>
+        <li><strong>Deduplication before splitting</strong> — 78,186 exact duplicate rows removed so a duplicated row cannot appear on both sides of the split.</li>
+        <li><strong>Scaling inside the pipeline</strong> — <code>StandardScaler</code> is part of each model's <code>Pipeline</code>, so during cross-validation it is fit on the training folds and only applied to the validation folds. Models that do not need scaling (trees, ensembles, naive Bayes) do not get it.</li>
+        <li><strong>Group-aware split</strong> — <code>GroupShuffleSplit(test_size=0.2, random_state=42)</code> with groups = hash of the 19-feature row: identical feature vectors always stay on the same side.</li>
+        <li><strong>Leakage check, measured:</strong> <strong>0 groups shared</strong> between train and test (asserted during the run).</li>
+        <li><strong>What cannot be checked:</strong> the dataset contains <em>no raw URL or domain column</em>, so <strong>shared-domain leakage cannot be assessed</strong> with this data. It is recorded as a limitation, not assumed to be absent.</li>
+      </ul>
+    </div>
+
+    <!-- ================================================================== -->
+    <div class="card">
+      <h2>Experimental Design</h2>
+      <ol class="objective-list">
+        <li><strong>One seeded split for every model.</strong> The same 17,523/4,368 group split (seed 42) — deliberately identical to Assignment 6, so my earlier figures remain comparable and verifiable.</li>
+        <li><strong>Tuning on training folds only.</strong> 3-fold <code>StratifiedGroupKFold</code> (shuffled, seed 42) with <code>scoring='f1'</code> and a small grid per model; groups carried through the folds. The test set is scored once, after all choices are frozen.</li>
+        <li><strong>Phishing is the positive class</strong> everywhere (label 1), so precision/recall/F1 refer to catching phishing sites.</li>
+        <li><strong>Baseline selection by validation F1</strong>, not by test performance — the highest mean CV F1 among the ten traditional classifiers becomes “the strongest traditional baseline”.</li>
+        <li><strong>Hybrid selection on validation data.</strong> Out-of-fold probabilities from the same 3 folds give the blend weight <code>w</code> (grid 0.00–1.00 step 0.05, maximizing validation F1), the F1-optimal thresholds, and a matched-FPR threshold.</li>
+        <li><strong>Metrics:</strong> accuracy, precision, recall, F1, ROC-AUC, PR-AUC, false positive rate = FP/(FP+TN), confusion counts, and wall-clock fit time. <strong>PR-AUC is reported as average precision</strong> (<code>sklearn.metrics.average_precision_score</code>, step-wise summation of the precision–recall curve).</li>
+        <li><strong>All ten requested classifiers were feasible on this Mac</strong> — no model was unsuitable and no replacement was needed. A Dummy “always say phishing” classifier is included only as a floor reference (it is not one of the ten).</li>
+        <li><strong>Environment:</strong> Python 3.13.3, scikit-learn 1.9.1, pandas 3.0.6, numpy 2.5.4, matplotlib 3.11.2, <code>random_state=42</code> throughout, ~59 s total runtime.</li>
+      </ol>
+    </div>
+
+    <!-- ================================================================== -->
+    <div class="card">
+      <h2>Results</h2>
+
+      <h3 style="margin-top: 1rem;">Prior-figure verification</h3>
+      <p>
+        Both earlier figures were re-trained with their original configurations
+        in the same run and compared against the reported values:
+        <span class="result-good">Decision Tree 81.4102564103% (reference 81.41%, delta = 0.0)</span> and
+        <span class="result-good">Random Forest 82.5778388278% (reference 82.58%, delta = 0.0)</span> —
+        exact matches, so the baseline is confirmed before anything new is built on it.
+      </p>
+
+      <h3 style="margin-top: 1.4rem;">Ten traditional classifiers + MLP (held-out test set, threshold 0.5)</h3>
+      <table class="research-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th class="num">Accuracy</th>
+            <th class="num">Precision</th>
+            <th class="num">Recall</th>
+            <th class="num">F1 (phishing)</th>
+            <th class="num">ROC-AUC</th>
+            <th class="num">PR-AUC (AP)</th>
+            <th class="num">FPR</th>
+            <th class="num">Val F1 (3-fold)</th>
+            <th class="num">Fit time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Histogram Gradient Boosting</td>
+            <td class="num">0.8317</td><td class="num">0.8719</td><td class="num">0.9051</td>
+            <td class="num">0.8882</td><td class="num">0.8980</td><td class="num">0.9629</td>
+            <td class="num">0.3753</td><td class="num">0.8809</td><td class="num">2.45 s</td>
+          </tr>
+          <tr>
+            <td>Extra Trees</td>
+            <td class="num">0.8203</td><td class="num">0.8252</td><td class="num">0.9600</td>
+            <td class="num">0.8875</td><td class="num">0.8855</td><td class="num">0.9575</td>
+            <td class="num">0.5739</td><td class="num">0.8824</td><td class="num">3.83 s</td>
+          </tr>
+          <tr>
+            <td><strong>Random Forest ★ baseline</strong></td>
+            <td class="num">0.8292</td><td class="num">0.8649</td><td class="num">0.9110</td>
+            <td class="num">0.8873</td><td class="num">0.8978</td><td class="num">0.9623</td>
+            <td class="num">0.4016</td><td class="num"><strong>0.8827</strong></td><td class="num">4.44 s</td>
+          </tr>
+          <tr>
+            <td>KNN</td>
+            <td class="num">0.8239</td><td class="num">0.8710</td><td class="num">0.8940</td>
+            <td class="num">0.8823</td><td class="num">0.8850</td><td class="num">0.9549</td>
+            <td class="num">0.3736</td><td class="num">0.8713</td><td class="num">3.75 s</td>
+          </tr>
+          <tr>
+            <td>MLP (hybrid component)</td>
+            <td class="num">0.8201</td><td class="num">0.8635</td><td class="num">0.8983</td>
+            <td class="num">0.8805</td><td class="num">0.8841</td><td class="num">0.9577</td>
+            <td class="num">0.4007</td><td class="num">0.8718</td><td class="num">12.42 s</td>
+          </tr>
+          <tr>
+            <td>Decision Tree</td>
+            <td class="num">0.8141</td><td class="num">0.8618</td><td class="num">0.8912</td>
+            <td class="num">0.8762</td><td class="num">0.8623</td><td class="num">0.9336</td>
+            <td class="num">0.4033</td><td class="num">0.8666</td><td class="num">0.78 s</td>
+          </tr>
+          <tr>
+            <td>AdaBoost</td>
+            <td class="num">0.7901</td><td class="num">0.8333</td><td class="num">0.8946</td>
+            <td class="num">0.8629</td><td class="num">0.8438</td><td class="num">0.9400</td>
+            <td class="num">0.5048</td><td class="num">0.8589</td><td class="num">3.69 s</td>
+          </tr>
+          <tr>
+            <td>LDA</td>
+            <td class="num">0.7777</td><td class="num">0.7939</td><td class="num">0.9439</td>
+            <td class="num">0.8624</td><td class="num">0.8127</td><td class="num">0.9275</td>
+            <td class="num">0.6912</td><td class="num">0.8526</td><td class="num">0.47 s</td>
+          </tr>
+          <tr>
+            <td>Logistic Regression</td>
+            <td class="num">0.7850</td><td class="num">0.8319</td><td class="num">0.8884</td>
+            <td class="num">0.8592</td><td class="num">0.8377</td><td class="num">0.9399</td>
+            <td class="num">0.5066</td><td class="num">0.8520</td><td class="num">8.76 s</td>
+          </tr>
+          <tr>
+            <td>Linear SVM (sigmoid-calibrated)</td>
+            <td class="num">0.7823</td><td class="num">0.8350</td><td class="num">0.8788</td>
+            <td class="num">0.8563</td><td class="num">0.8370</td><td class="num">0.9397</td>
+            <td class="num">0.4899</td><td class="num">0.8490</td><td class="num">1.60 s</td>
+          </tr>
+          <tr>
+            <td>Gaussian Naive Bayes</td>
+            <td class="num">0.4492</td><td class="num">0.9555</td><td class="num">0.2664</td>
+            <td class="num">0.4166</td><td class="num">0.7893</td><td class="num">0.9078</td>
+            <td class="num">0.0350</td><td class="num">0.4143</td><td class="num">0.27 s</td>
+          </tr>
+          <tr>
+            <td>Dummy — always “phishing” (floor)</td>
+            <td class="num">0.7383</td><td class="num">0.7383</td><td class="num">1.0000</td>
+            <td class="num">0.8495</td><td class="num">0.5000</td><td class="num">0.7383</td>
+            <td class="num">1.0000</td><td class="num">—</td><td class="num">0.00 s</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top: 0.8rem;">
+        Rows are sorted by test F1 (the Dummy floor row is listed last).
+        <strong>Strongest traditional baseline (selected by validation F1):
+        Random Forest</strong> — CV F1 0.8827. Its final test performance:
+        accuracy 0.8292, precision 0.8649, recall 0.9110, F1 0.8873, ROC-AUC
+        0.8978, PR-AUC (average precision) 0.9623, FPR 0.4016
+        (TN 684 / FP 459 / FN 287 / TP 2938). The Dummy row shows why F1 alone
+        is not enough: “always say phishing” scores F1 0.8495 while getting
+        73.8% of rows right by accident.
+      </p>
+
+      <figure class="viz-figure">
+        <img src="Assignment9/results/model_comparison.png"
+             alt="Horizontal grouped bar chart comparing accuracy and phishing F1 for eleven models on the held-out test set. Histogram Gradient Boosting leads on accuracy at 0.832 and F1 0.888, followed closely by Random Forest at 0.829 and 0.887, Extra Trees, KNN and MLP near 0.82 accuracy. Gaussian Naive Bayes is far below the others at 0.449 accuracy and 0.417 F1. An orange dashed line marks the always-say-phishing floor at 73.83 percent."
+             loading="lazy" width="1450" height="760">
+        <figcaption>
+          <strong>Figure 1 — Model comparison.</strong> Accuracy (purple) and
+          phishing F1 (teal) for all eleven trained models on the one shared
+          test set (the always-phishing Dummy floor is not plotted); the
+          dashed orange line is the “always say phishing” floor (73.83% of this
+          test set). The top five models sit within 1.2 accuracy points of each
+          other (0.8201–0.8317) with Decision Tree just behind at 0.8141;
+          Gaussian Naive Bayes is the clear outlier.
+        </figcaption>
+      </figure>
+
+      <h3 style="margin-top: 1.6rem;">Hybrid vs baseline (held-out test set)</h3>
+      <p>
+        The blend weight was chosen on validation data as
+        <strong>w = 0.25</strong> (25% MLP, 75% Random Forest) — see Figure 5
+        for the full sweep. Thresholds: baseline validation-tuned
+        <strong>t = 0.4482</strong>, hybrid validation-tuned
+        <strong>t = 0.4339</strong>, hybrid matched-FPR <strong>t = 0.4429</strong>
+        (target: the baseline's validation FPR of 0.4779).
+      </p>
+      <table class="research-table">
+        <thead>
+          <tr>
+            <th>Configuration</th>
+            <th class="num">Accuracy</th>
+            <th class="num">Precision</th>
+            <th class="num">Recall (phishing)</th>
+            <th class="num">F1 (phishing)</th>
+            <th class="num">ROC-AUC</th>
+            <th class="num">PR-AUC (AP)</th>
+            <th class="num">FPR</th>
+            <th class="num">TN / FP / FN / TP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Baseline, t = 0.5</td>
+            <td class="num">0.8292</td><td class="num">0.8649</td><td class="num">0.9110</td>
+            <td class="num">0.8873</td><td class="num">0.8978</td><td class="num">0.9623</td>
+            <td class="num">0.4016</td><td class="num">684 / 459 / 287 / 2938</td>
+          </tr>
+          <tr>
+            <td>Baseline, validation-tuned t = 0.4482</td>
+            <td class="num">0.8288</td><td class="num">0.8428</td><td class="num">0.9442</td>
+            <td class="num">0.8906</td><td class="num">0.8978</td><td class="num">0.9623</td>
+            <td class="num">0.4969</td><td class="num">575 / 568 / 180 / 3045</td>
+          </tr>
+          <tr>
+            <td>MLP alone, validation-tuned t = 0.3952</td>
+            <td class="num">0.8127</td><td class="num">0.8305</td><td class="num">0.9377</td>
+            <td class="num">0.8809</td><td class="num">0.8841</td><td class="num">0.9577</td>
+            <td class="num">0.5398</td><td class="num">526 / 617 / 201 / 3024</td>
+          </tr>
+          <tr>
+            <td><strong>Hybrid, t = 0.5</strong></td>
+            <td class="num"><strong>0.8304</strong></td><td class="num">0.8666</td><td class="num">0.9104</td>
+            <td class="num">0.8879</td><td class="num">0.8999</td><td class="num">0.9634</td>
+            <td class="num"><strong>0.3955</strong></td><td class="num">691 / 452 / 289 / 2936</td>
+          </tr>
+          <tr>
+            <td><strong>Hybrid, validation-tuned t = 0.4339</strong></td>
+            <td class="num"><strong>0.8304</strong></td><td class="num">0.8401</td><td class="num"><strong>0.9513</strong></td>
+            <td class="num"><strong>0.8922</strong></td><td class="num">0.8999</td><td class="num">0.9634</td>
+            <td class="num">0.5109</td><td class="num">559 / 584 / 157 / 3068</td>
+          </tr>
+          <tr>
+            <td><strong>Hybrid, matched-FPR t = 0.4429</strong></td>
+            <td class="num">0.8304</td><td class="num">0.8421</td><td class="num">0.9479</td>
+            <td class="num">0.8919</td><td class="num">0.8999</td><td class="num">0.9634</td>
+            <td class="num">0.5013</td><td class="num">570 / 573 / 168 / 3057</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top: 0.8rem;">
+        ROC-AUC and PR-AUC are threshold-independent, so they are identical
+        across threshold rows of the same model (baseline 0.8978 / 0.9623 vs
+        hybrid 0.8999 / 0.9634). The matched-FPR row is the fairest head-to-head:
+        the hybrid's validation threshold was chosen to reproduce the baseline's
+        validation FPR, and on the test set the actual rates came out at
+        <strong>0.5013 (hybrid) vs 0.4969 (baseline)</strong> — close but not
+        identical, and reported as measured.
+      </p>
+
+      <figure class="viz-figure">
+        <img src="Assignment9/results/confusion_matrix_baseline.png"
+             alt="Confusion matrix for the Random Forest baseline at its validation-tuned threshold on the held-out test set: 575 legitimate correctly identified, 568 legitimate falsely flagged as phishing, 180 phishing missed, and 3045 phishing correctly caught."
+             loading="lazy" width="760" height="640">
+        <figcaption>
+          <strong>Figure 2 — Strongest traditional baseline (Random Forest),
+          validation-tuned threshold t = 0.4482.</strong> Of 3,225 phishing test
+          rows it catches 3,045 (recall 0.9442); of 1,143 legitimate rows it
+          wrongly flags 568 (FPR 0.4969). The 180 missed phishing sites are the
+          false negatives — the errors that matter most in deployment.
+        </figcaption>
+      </figure>
+
+      <figure class="viz-figure">
+        <img src="Assignment9/results/confusion_matrix_hybrid.png"
+             alt="Confusion matrix for the hybrid model at its validation-tuned threshold on the held-out test set: 559 legitimate correctly identified, 584 legitimate falsely flagged as phishing, 157 phishing missed, and 3068 phishing correctly caught."
+             loading="lazy" width="760" height="640">
+        <figcaption>
+          <strong>Figure 3 — Hybrid (w = 0.25), validation-tuned threshold t =
+          0.4339.</strong> Compared with Figure 2 the hybrid misses
+          <strong>157 vs 180</strong> phishing sites (23 fewer false negatives,
+          recall 0.9513 vs 0.9442) but falsely flags <strong>584 vs 568</strong>
+          legitimate sites (16 more false positives, FPR 0.5109 vs 0.4969).
+          That trade is the whole story of the hybrid: better catch rate, slightly
+          more false alarms.
+        </figcaption>
+      </figure>
+
+      <figure class="viz-figure">
+        <img src="Assignment9/results/pr_curve.png"
+             alt="Precision-recall curves for the test set with phishing as the positive class. Random Forest reaches average precision 0.9623, the MLP alone 0.9577, and the hybrid 0.9634. All three curves stay near precision 1.0 until recall about 0.5, then decline gradually to precision about 0.74 at recall 1.0, which is the class prevalence line."
+             loading="lazy" width="720" height="540">
+        <figcaption>
+          <strong>Figure 4 — Precision–recall curves from the actual test
+          predictions</strong> (positive class = phishing; dotted line =
+          prevalence 0.738). Average precision: hybrid
+          <strong>0.9634</strong> &gt; baseline <strong>0.9623</strong> &gt;
+          MLP <strong>0.9577</strong>. The hybrid curve sits marginally above
+          the baseline across most of the recall range — consistent with a small
+          rather than a transformative gain.
+        </figcaption>
+      </figure>
+
+      <figure class="viz-figure">
+        <img src="Assignment9/results/blend_weight_sweep.png"
+             alt="Line chart of validation F1 against the MLP blend weight from 0.0 to 1.0. The curve rises from about 0.8857 at weight 0 to a peak of 0.8860 at weight 0.25, then declines steadily to about 0.876 at weight 1.0. A dashed vertical line marks the selected weight of 0.25."
+             loading="lazy" width="720" height="460">
+        <figcaption>
+          <strong>Figure 5 — Blend-weight selection on validation data only.</strong>
+          Validation F1 peaks at <strong>w = 0.25</strong> (0.8860) and falls as
+          the MLP is given more weight — the MLP alone is weaker than the
+          baseline, so it can only contribute a minority share. The test set was
+          never used to pick <code>w</code>.
+        </figcaption>
+      </figure>
+
+      <h3 style="margin-top: 1.6rem;">Did the hybrid help?</h3>
+      <div class="callout">
+        <p>
+          <strong>Yes — but only slightly, and not for free.</strong> Measured on
+          the held-out test set against the validation-tuned baseline:
+        </p>
+        <ul style="margin-bottom: 0.4rem;">
+          <li>F1: <span class="result-good">0.8922 vs 0.8906 (+0.0016)</span></li>
+          <li>Phishing recall: <span class="result-good">0.9513 vs 0.9442 (+0.0071)</span> — 23 fewer missed phishing sites</li>
+          <li>ROC-AUC: <span class="result-good">0.8999 vs 0.8978 (+0.0021)</span>; PR-AUC: <span class="result-good">0.9634 vs 0.9623 (+0.0010)</span></li>
+          <li>At matched FPR: F1 <span class="result-good">0.8919 vs 0.8906 (+0.0013)</span></li>
+          <li>False positive rate: <span class="result-warn">0.5109 vs 0.4969 (+0.0140)</span> — 16 more legitimate sites falsely flagged</li>
+          <li>At the default t = 0.5 the hybrid is the better all-round operating point: F1 0.8879 vs 0.8873 <em>and</em> FPR 0.3955 vs 0.4016</li>
+        </ul>
+        <p style="margin-bottom: 0;">
+          Reported plainly: the hybrid wins on every ranking metric and on F1,
+          but the margin is under two tenths of a point, and at the tuned
+          threshold it buys that margin with a higher false-positive rate. It is
+          an improvement, not a breakthrough.
+        </p>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <div class="card">
+      <h2>Discussion</h2>
+
+      <h3 style="margin-top: 1rem;">Why the models differed</h3>
+      <ul>
+        <li><strong>Tree ensembles led because the decision boundary is
+          non-linear and interaction-heavy.</strong> URL features like
+          <code>n_dots</code>, <code>n_slash</code> and <code>n_redirection</code>
+          only become informative in combination (many dots <em>plus</em> many
+          redirects). Random Forest, Extra Trees and Histogram Gradient
+          Boosting held the top three validation-F1 spots among the traditional
+          models (0.8809–0.8827, within 0.002 of each other), with KNN next at
+          0.8713 — all four able to capture local and interaction
+          structure.</li>
+        <li><strong>Linear models trailed the leaders by roughly 4.4–5.4
+          accuracy points.</strong> Logistic Regression, Linear SVM and LDA fit
+          a single linear boundary over 19 counts; they cannot express the
+          interactions, so they cluster at 0.778–0.785 accuracy versus 0.8317
+          for the best model. LDA also showed the highest FPR (0.6912) —
+          its Gaussian class assumptions fit these heavily skewed count features
+          poorly.</li>
+        <li><strong>Gaussian Naive Bayes collapsed to 44.9% accuracy</strong>
+          despite respectable ROC-AUC (0.7893) and precision (0.9555): it
+          assumes independent Gaussian features, and these are correlated,
+          non-negative integer counts. Its probabilities are systematically
+          miscalibrated, so the 0.5 threshold almost never fires (recall only
+          0.2664, FPR 0.0350). This is a clean example of a model whose
+          <em>ranking</em> is usable but whose <em>threshold</em> is not — and
+          why reporting only accuracy would have hidden it.</li>
+        <li><strong>The spread among the top six is small</strong> (0.8141–0.8317
+          accuracy, under two points): on this dataset, with this feature set,
+          most competent non-linear learners land within about 1.8 accuracy
+          points of each other. The dataset, not the algorithm, is the binding
+          constraint.</li>
+      </ul>
+
+      <h3 style="margin-top: 1.4rem;">Does the hybrid improve performance, and by how much?</h3>
+      <p>
+        Yes, marginally: <strong>+0.0016 F1</strong> at validation-tuned
+        thresholds, <strong>+0.0013 F1 at matched FPR</strong>,
+        <strong>+0.0021 ROC-AUC</strong>, <strong>+0.0010 average precision</strong>,
+        and phishing recall up from 0.9442 to 0.9513 (23 fewer missed sites out
+        of 3,225). The MLP alone is <em>weaker</em> than the baseline
+        (F1 0.8809 vs 0.8906), which is exactly why validation chose a small
+        weight (w = 0.25) — the blend only works because the MLP is wrong on
+        different rows than the forest, not because it is better. The gain is
+        real but small enough that I would not claim it without also reporting
+        the false-positive cost (+0.0140 FPR at the tuned threshold).
+      </p>
+
+      <h3 style="margin-top: 1.4rem;">What errors remain</h3>
+      <ul>
+        <li><strong>False negatives:</strong> 157 phishing sites still slip
+          through the hybrid (180 for the baseline). At the default t = 0.5 the
+          hybrid misses 289.</li>
+        <li><strong>False positives:</strong> 584 legitimate sites are flagged
+          at the tuned threshold (452 at t = 0.5). A FPR near 0.40–0.50 means
+          roughly 4–5 legitimate URLs in 10 are blocked — far too high for
+          production without a second-stage check. This is the single biggest
+          practical weakness of the whole approach, and it affects
+          <em>every</em> model in the table, not just the hybrid.</li>
+        <li><strong>Class balance:</strong> the test set is 73.83% phishing, so
+          accuracy and F1 are inflated relative to the real web, where phishing
+          is the minority class. The Dummy classifier's F1 of 0.8495 is the
+          warning.</li>
+      </ul>
+
+      <h3 style="margin-top: 1.4rem;">Computational cost</h3>
+      <p>
+        The full experiment — 11 models, 3-fold tuning, out-of-fold predictions,
+        the 21-point weight sweep and five charts — ran in
+        <strong>~59 seconds</strong> on this Mac. Single-model fit times range
+        from <strong>0.27 s</strong> (Gaussian NB) to <strong>12.42 s</strong>
+        (MLP); the Random Forest baseline takes <strong>4.44 s</strong>. The
+        hybrid adds no meaningful deployment cost: blending two probability
+        outputs is one multiply-add per prediction, and both models are already
+        trained. In other words the hybrid's accuracy gain is essentially free —
+        but so is raising the baseline's recall by simply lowering its threshold,
+        which is the honest caveat.
+      </p>
+
+      <h3 style="margin-top: 1.4rem;">Limitations</h3>
+      <ol class="objective-list">
+        <li><strong>No domain-level leakage check is possible.</strong> The dataset has no raw URL or domain column, so I can verify that <em>identical feature vectors</em> do not cross the split (0 shared groups) but not that the same <em>domain</em> does not. Documented rather than assumed.</li>
+        <li><strong>Single split, single dataset.</strong> One seeded 80/20 split and one dataset; the 3-fold CV gives a validation signal but the test-set differences between models are within what one split could plausibly produce.</li>
+        <li><strong>Small hybrid gain.</strong> +0.0016 F1 is close to run-to-run noise; it should be confirmed across multiple seeds before being treated as a dependable improvement.</li>
+        <li><strong>Test-set prevalence (73.83% phishing)</strong> does not reflect deployment prevalence, so predictive values here overstate real-world precision.</li>
+        <li><strong>Features are URL structure only</strong> — no page content, certificates, or host reputation, which limits the ceiling for every model compared.</li>
+        <li><strong>Threshold tuning was done for F1</strong>, not for an operational cost ratio; a deployment that penalizes false positives heavily would choose different thresholds and might reverse the hybrid's apparent edge.</li>
+      </ol>
+
+      <h3 style="margin-top: 1.4rem;">Follow-up experiments that would increase confidence</h3>
+      <ol class="objective-list">
+        <li><strong>Repeated seeded splits</strong> (e.g., 10 × GroupShuffleSplit) reporting mean ± std for every model and for the hybrid delta — the direct test of whether +0.0016 survives sampling noise.</li>
+        <li><strong>Nested cross-validation</strong> so hyperparameter selection and performance estimation use separate fold structures.</li>
+        <li><strong>A domain-aware split</strong> on a dataset that carries raw URLs, closing limitation 1 properly.</li>
+        <li><strong>Calibration curves (reliability diagrams)</strong> for the baseline, MLP and hybrid — the mechanism claimed by the hybrid is probability quality, so it should be measured directly with Brier score and ECE.</li>
+        <li><strong>Cost-sensitive threshold selection</strong> at a fixed operational FPR (e.g., 5% or 10%), which is the setting a real blocking system would use.</li>
+        <li><strong>Additional blend partners</strong> (Histogram Gradient Boosting was within 0.0018 validation F1 of the Random Forest) and stacking with a logistic meta-learner instead of a fixed weighted average.</li>
+      </ol>
+    </div>
+
+    <!-- ================================================================== -->
+    <div class="card">
+      <h2>Conclusion</h2>
+      <p>
+        Assignment 9 answered its questions with measured numbers. On one shared,
+        duplicate-aware, seeded split of the Web Page Phishing Dataset,
+        <strong>ten traditional classifiers were compared fairly</strong> —
+        every one of them ran on this Mac, no substitutions were needed — and
+        <strong>Random Forest was selected as the strongest baseline by
+        validation F1 (0.8827)</strong>, finishing at 82.92% accuracy, 0.8873
+        F1, 0.9110 phishing recall, 0.4016 FPR, 0.8978 ROC-AUC and 0.9623
+        average precision on the held-out test set. My earlier reported figures
+        were re-verified in the same run: <strong>81.41% (Decision Tree)</strong>
+        and <strong>82.58% (Random Forest)</strong>, both exact matches.
+      </p>
+      <p>
+        The <strong>proposed hybrid</strong> — a weighted blend of the Random
+        Forest's and a small MLP's phishing probabilities, with the weight
+        (w = 0.25) and all thresholds chosen on validation predictions —
+        <strong>improved test F1 to 0.8922 (+0.0016), phishing recall to 0.9513
+        (+0.0071, 23 fewer missed sites), ROC-AUC to 0.8999 (+0.0021) and still
+        led by +0.0013 F1 at a matched false-positive rate</strong>. The honest
+        verdict is that the hybrid helped <em>slightly</em>: the gain is real and
+        consistent across metrics, but small, and at the tuned threshold it costs
+        +0.0140 in false positive rate. The larger lesson from the comparison is
+        that <strong>the choice of operating threshold moves these numbers far
+        more than the choice among the top six classifiers</strong> — Gaussian
+        Naive Bayes's 44.9% accuracy next to its 0.789 ROC-AUC makes the same
+        point from the other direction.
+      </p>
+      <p class="muted">
+        Follow-up work — repeated seeded splits, nested CV, calibration
+        measurement and a domain-aware split — is listed in the Discussion and
+        would establish whether the hybrid's small margin is dependable.
+      </p>
+      <div class="project-actions">
+        <a class="project-btn project-btn-primary" href="Assignment9/results/assignment9_results.json" target="_blank" rel="noopener">Raw Results (JSON)</a>
+        <a class="project-btn project-btn-secondary" href="https://github.com/joselync12/Phishing-Website-Detection" target="_blank" rel="noopener">Dataset Project on GitHub</a>
+        <a class="project-btn project-btn-secondary" href="phishing-detection.html">Earlier Phishing Project</a>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <div class="card">
+      <h2>References</h2>
+      <p class="muted">
+        Every entry below was verified against its DOI resolver and publisher
+        metadata (Crossref) on 2026-11-19; each DOI link resolves to the
+        publisher's page (IEEE Xplore, ACM Digital Library, Springer Link,
+        ScienceDirect, MDPI).
+      </p>
+      <ol class="refs">
+        <li>
+          L. Tang and Q. H. Mahmoud, “A Survey of Machine Learning-Based Solutions
+          for Phishing Website Detection,” <em>Machine Learning and Knowledge
+          Extraction</em>, vol. 3, no. 3, pp. 672–694, 2021.
+          <a class="ref-link" href="https://doi.org/10.3390/make3030034" target="_blank" rel="noopener">doi:10.3390/make3030034</a>
+        </li>
+        <li>
+          S. Abu-Nimeh, D. Nappa and X. Wang, “A comparison of machine learning
+          techniques for phishing detection,” in <em>Proc. Anti-Phishing Working
+          Groups 2nd Annual eCrime Researchers Summit</em>, ACM, 2007, pp. 60–69.
+          <a class="ref-link" href="https://doi.org/10.1145/1299015.1299021" target="_blank" rel="noopener">doi:10.1145/1299015.1299021</a>
+        </li>
+        <li>
+          M. Abutaha, M. Ababneh and K. Mahmoud, “URL Phishing Detection using
+          Machine Learning Techniques based on URLs Lexical Analysis,” in
+          <em>2021 12th Int. Conf. on Information and Communication Systems
+          (ICICS)</em>, IEEE, 2021, pp. 147–152.
+          <a class="ref-link" href="https://doi.org/10.1109/ICICS52457.2021.9464539" target="_blank" rel="noopener">doi:10.1109/ICICS52457.2021.9464539</a>
+        </li>
+        <li>
+          A. Pandey, N. Gill, K. S. P. Nadendla and I. S. Thaseen,
+          “Identification of Phishing Attack in Websites Using Random Forest-SVM
+          Hybrid Model,” in <em>Intelligent Systems Design and Applications</em>
+          (Advances in Intelligent Systems and Computing), Springer, 2019,
+          pp. 120–128.
+          <a class="ref-link" href="https://doi.org/10.1007/978-3-030-16660-1_12" target="_blank" rel="noopener">doi:10.1007/978-3-030-16660-1_12</a>
+        </li>
+        <li>
+          E. Zhu, Y. Ju, Z. Chen, L. Liu and X. Fang, “DTOF-ANN: An Artificial
+          Neural Network phishing detection model based on Decision Tree and
+          Optimal Features,” <em>Applied Soft Computing</em>, vol. 95, art.
+          106505, 2020.
+          <a class="ref-link" href="https://doi.org/10.1016/j.asoc.2020.106505" target="_blank" rel="noopener">doi:10.1016/j.asoc.2020.106505</a>
+        </li>
+        <li>
+          Y. Li, Z. Yang, X. Chen and H. Yuan, “A stacking model using URL and
+          HTML features for phishing webpage detection,” <em>Future Generation
+          Computer Systems</em>, vol. 94, pp. 27–39, 2019.
+          <a class="ref-link" href="https://doi.org/10.1016/j.future.2018.11.004" target="_blank" rel="noopener">doi:10.1016/j.future.2018.11.004</a>
+        </li>
+        <li>
+          A. Taha, “Intelligent Ensemble Learning Approach for Phishing Website
+          Detection Based on Weighted Soft Voting,” <em>Mathematics</em>, vol. 9,
+          no. 21, art. 2799, 2021.
+          <a class="ref-link" href="https://doi.org/10.3390/math9212799" target="_blank" rel="noopener">doi:10.3390/math9212799</a>
+        </li>
+        <li>
+          A. Niculescu-Mizil and R. Caruana, “Predicting good probabilities with
+          supervised learning,” in <em>Proc. 22nd Int. Conf. on Machine Learning
+          (ICML ’05)</em>, ACM, 2005, pp. 625–632.
+          <a class="ref-link" href="https://doi.org/10.1145/1102351.1102430" target="_blank" rel="noopener">doi:10.1145/1102351.1102430</a>
+        </li>
+        <li>
+          N. P. Mankar, P. E. Sakunde and S. Zurange, “Comparative Evaluation of
+          Machine Learning Models for Malicious URL Detection,” in <em>2024 MIT
+          Art, Design and Technology School of Computing Int. Conf.
+          (MITADTSoCiCon)</em>, IEEE, 2024, pp. 1–7.
+          <a class="ref-link" href="https://doi.org/10.1109/MITADTSoCiCon60330.2024.10575452" target="_blank" rel="noopener">doi:10.1109/MITADTSoCiCon60330.2024.10575452</a>
+        </li>
+        <li>
+          E. S. Boakai, S. L. Bajeja and M. Shabaz, “Comparative Evaluation of
+          Machine Learning Models for Phishing Website Detection Using
+          URL-Based Features,” <em>IEEE Communications Standards Magazine</em>,
+          vol. 10, no. 3, pp. 50–57, 2026.
+          <a class="ref-link" href="https://doi.org/10.1109/mcomstd.2025.3626765" target="_blank" rel="noopener">doi:10.1109/mcomstd.2025.3626765</a>
+        </li>
+        <li>
+          <strong>Dataset:</strong> D. Fernandon, “Web Page Phishing Dataset,”
+          Kaggle, 2023.
+          <a class="ref-link" href="https://www.kaggle.com/datasets/danielfernandon/web-page-phishing-dataset" target="_blank" rel="noopener">kaggle.com/datasets/danielfernandon/web-page-phishing-dataset</a>
+        </li>
+      </ol>
+    </div>
+
+    <!-- ================================================================== -->
+    <div class="card">
+      <h2>Reproduction Instructions</h2>
+      <p>
+        Everything on this page is regenerable from one script. The committed
+        outputs are <code>Assignment9/results/assignment9_results.json</code>
+        (all numbers) and five PNG charts.
+      </p>
+      <p><strong>Dependencies</strong> (also in <code>Assignment9/requirements.txt</code>):</p>
+      <div class="code-block">pandas &gt;= 2.0
+numpy &gt;= 1.26
+scikit-learn &gt;= 1.4
+matplotlib &gt;= 3.8
+# tested with: Python 3.13.3, scikit-learn 1.9.1, pandas 3.0.6, numpy 2.5.4</div>
+
+      <p style="margin-top: 1.2rem;"><strong>Dataset setup:</strong></p>
+      <div class="code-block">1. Download web-page-phishing.csv from
+   https://www.kaggle.com/datasets/danielfernandon/web-page-phishing-dataset
+2. Place it at:
+   Midterm/Phishing-Website-Detection/data/web-page-phishing.csv
+   (or next to run_experiments.py — the script checks both paths)</div>
+
+      <p style="margin-top: 1.2rem;"><strong>Exact commands (local, macOS):</strong></p>
+      <div class="code-block">cd Assignment9
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python3 run_experiments.py</div>
+
+      <p style="margin-top: 1.2rem;"><strong>Google Colab:</strong></p>
+      <div class="code-block">upload web-page-phishing.csv and run_experiments.py, then:
+!python run_experiments.py</div>
+
+      <p style="margin-top: 1.2rem;"><strong>What the run prints and writes:</strong></p>
+      <div class="code-block">stdout: dataset counts, leakage assertion (groups shared = 0),
+        prior-figure verification (81.41% / 82.58% deltas), per-model table,
+        baseline selection, blend weight + thresholds, hybrid deltas, chart paths
+results/: assignment9_results.json, model_comparison.png,
+        confusion_matrix_baseline.png, confusion_matrix_hybrid.png,
+        pr_curve.png, blend_weight_sweep.png
+runtime: ~60 seconds, deterministic (random_state = 42 everywhere)</div>
+
+      <p class="muted" style="margin-top: 1.2rem;">
+        The machine-readable source of truth for every figure in the Results
+        section is the JSON file; the charts are generated from the same run in
+        the same process, so page, charts and paper cannot drift apart.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Joselyn | Information Technology | Kean University</p>
+  </footer>
+
+  <!-- Theme Switcher -->
+  <button class="theme-toggle" aria-label="Change theme">🎨</button>
+  <div class="theme-panel">
+    <button class="theme-option active" data-theme="purple" aria-label="Purple Galaxy">
+      <span class="theme-preview purple"></span>
+      Purple Galaxy
+    </button>
+    <button class="theme-option" data-theme="pink" aria-label="Pink Galaxy">
+      <span class="theme-preview pink"></span>
+      Pink Galaxy
+    </button>
+    <button class="theme-option" data-theme="blue" aria-label="Blue Galaxy">
+      <span class="theme-preview blue"></span>
+      Blue Galaxy
+    </button>
+  </div>
+
+  <!-- Chatbox -->
+  <button class="chatbox-toggle" aria-label="Open chat">💬</button>
+  <div class="chatbox-panel">
+    <div class="chatbox-header">
+      <div class="chatbox-title">
+        <img class="chatbox-avatar" src="assets/img/dawn.png" alt="Mission Comms avatar" width="34" height="34" onerror="this.style.display='none'">
+        <h3>Mission Comms</h3>
+      </div>
+      <button class="chatbox-close" aria-label="Close chat">&times;</button>
+    </div>
+    <div class="chatbox-messages"></div>
+    <div class="chatbox-input-area">
+      <input type="text" class="chatbox-input" placeholder="Ask me something...">
+      <button class="chatbox-mic" type="button" aria-label="Use microphone">🎤</button>
+      <button class="chatbox-send">Send</button>
+    </div>
+    <div class="chatbox-status" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Digital Person Panel -->
+  <button class="dp-toggle" aria-label="Open digital person"><img class="dp-toggle-avatar" src="assets/img/dawn.png" alt="" aria-hidden="true"></button>
+  <div class="dp-panel">
+    <div class="dp-panel-header">
+      <img class="dp-panel-avatar" id="dp-panel-avatar" alt="Dawn" hidden>
+      <div class="dp-panel-title">
+        <h3>Dawn</h3>
+        <span class="dp-panel-avatar-status" id="dp-panel-avatar-status"></span>
+      </div>
+      <button class="dp-panel-close" aria-label="Close digital person">&times;</button>
+    </div>
+    <div class="dp-panel-messages" id="dp-panel-messages"></div>
+    <div class="dp-panel-input-area">
+      <input type="text" class="dp-panel-input" id="dp-panel-input" placeholder="Ask your digital person...">
+      <button class="dp-panel-mic" id="dp-panel-mic" type="button" aria-label="Use microphone">🎤</button>
+      <button class="dp-panel-send" id="dp-panel-send">Ask</button>
+    </div>
+    <div class="dp-panel-status" role="status" aria-live="polite" id="dp-panel-status"></div>
+  </div>
+
+  <script src="assignment-knowledge.js"></script>
+  <script src="script.js"></script>
+  <script src="digital-person.js"></script>
+</body>
+</html>

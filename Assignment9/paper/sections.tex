@@ -1,0 +1,559 @@
+% ============================================================
+% Assignment 9 — paste-ready IEEE-style sections
+%
+% This file contains the complete body of the paper as
+% \section/\subsection blocks plus tables and figure
+% environments, ready to paste between
+%   \begin{document} ... \end{document}
+% of an IEEEtran template (conference or journal).
+%
+% Requires (already standard on Overleaf):
+%   \usepackage{graphicx}  \usepackage{booktabs}
+%   \usepackage{amsmath}   \usepackage{url}
+%   \usepackage{hyperref}  (optional)
+% and the bibliography file references.bib in the same folder.
+% Figures: upload the five PNGs from ../results/ into the
+% Overleaf project root (paths below assume that).
+% ============================================================
+
+% ---------------------------- TITLE ----------------------------
+\title{Fair Comparison of Ten Classical Classifiers and a
+Probability-Blend Hybrid for Phishing Website Detection}
+
+\author{Joselyn~Carvajal
+\thanks{TECH~3498, Assignment~9.}}
+
+\maketitle
+
+% --------------------------- ABSTRACT ---------------------------
+\begin{abstract}
+Phishing websites remain one of the most common attacks against
+ordinary users, and machine-learning detectors built on lexical URL
+features are a cheap first line of defence. This assignment asks a
+narrow but important question: \emph{when several classifiers are
+compared honestly, how much do they really differ, and can a small
+hybrid model push the frontier further?} We compare ten classical
+classifiers plus a multilayer perceptron (MLP) on the Web Page
+Phishing Dataset (100{,}077 raw rows, reduced to 21{,}891 after
+removing 78{,}186 exact duplicates; 19 numeric URL features) under
+one shared, duplicate-aware, seeded split with a single held-out
+test set of 4{,}368 rows. All preprocessing is fit on training data
+only, all tuning uses 3-fold stratified group cross-validation on
+the training folds, and phishing is the positive class throughout.
+Two figures from an earlier assignment are re-verified exactly:
+Decision Tree 81.41\% and Random Forest 82.58\% accuracy
+($\Delta = 0.0$). Random Forest is selected as the strongest
+baseline by validation F1 (0.8827) and reaches 82.92\% accuracy,
+0.8873 F1, 0.9110 phishing recall, 0.4016 false-positive rate,
+0.8978 ROC-AUC and 0.9623 average precision on the held-out test
+set. The proposed hybrid blends the baseline's phishing
+probability with a small MLP's,
+$p_{\text{hybrid}} = 0.25\,p_{\text{MLP}} + 0.75\,p_{\text{RF}}$,
+with weight and thresholds chosen on validation data only. On the
+test set the hybrid improves F1 to 0.8922 ($+0.0016$) and ROC-AUC
+to 0.8999 ($+0.0021$), and it still leads by $+0.0013$ F1 at a
+matched false-positive rate --- but its test FPR is higher (0.5013
+vs.\ 0.4969). The gain is real but small, and we report it as
+such: blending helps slightly at the cost of a small increase in
+false positives.
+\end{abstract}
+
+% =========================== I. INTRODUCTION ===========================
+\section{Introduction}
+\label{sec:intro}
+
+Phishing websites imitate legitimate pages to steal credentials,
+session tokens and payment details. Defences that inspect the URL
+itself --- before a page ever loads --- are attractive because they
+are fast, cheap and work offline. Machine-learning classifiers
+trained on lexical URL features (lengths, character counts,
+redirection markers) have been studied for nearly two decades
+\cite{TangMahmoud2021,AbuNimeh2007,Abutaha2021} and remain competitive against
+heavier content- and graph-based detectors for a first-pass filter
+\cite{Boakai2026,Mankar2024}.
+
+Earlier coursework in this project trained a Decision Tree and a
+Random Forest on this dataset and reported 81.41\% and 82.58\%
+accuracy respectively. Those results, however, came from a
+two-model comparison on a single split with accuracy as the primary
+yardstick. Assignment~9 asks three harder questions:
+
+\begin{enumerate}
+  \item \textbf{How do ten standard classifiers actually compare
+        under one fair protocol?} Logistic Regression, Decision
+        Tree, Random Forest, Linear SVM, KNN, Gaussian Naive Bayes,
+        Histogram Gradient Boosting, Extra Trees, LDA and AdaBoost
+        are trained on the identical split, with identical tuning
+        and identical metric definitions.
+  \item \textbf{Which baseline is genuinely strongest?} Model
+        selection uses validation F1 on training folds only; the
+        held-out test set is touched once, at the end.
+  \item \textbf{Can a proposed hybrid beat that baseline?} We blend
+        the selected baseline's phishing probability with a small
+        MLP's probability, choosing the blend weight and decision
+        thresholds on validation data, and compare against the
+        baseline on the same held-out test set --- including a
+        matched-false-positive-rate comparison.
+\end{enumerate}
+
+All code, seeds and splits are fixed
+(\texttt{random\_state=42}), so every number in this paper is
+reproducible from a single command. Where evidence is missing (for
+example, domain-level leakage cannot be checked because the
+dataset has no URL column) we say so explicitly rather than
+implying a check we did not run.
+
+% ====================== II. RELATED WORK ==========================
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Comparative evaluations of classical classifiers}
+Abu-Nimeh \emph{et al.}~\cite{AbuNimeh2007} compared seven
+classifiers on lexical URL features and found that no single
+technique dominated; ensembles were competitive but the margin
+between methods was modest --- a pattern we reproduce here.
+Tang and Mahmoud~\cite{TangMahmoud2021} surveyed ML-based phishing
+website detection and noted that reported accuracies are hard to
+compare across papers because datasets, splits and metrics differ.
+Mankar \emph{et al.}~\cite{Mankar2024} evaluated decision trees,
+random forests, KNN and naive Bayes on 500{,}000+ URLs and found
+that ``ensemble models random forest and extra trees deliver the
+best performance\ldots however, class imbalance remains a challenge
+with minority malicious types often having lower precision.''
+Boakai \emph{et al.}~\cite{Boakai2026} compared nine classifiers
+on URL-based features in 2026 and again found tree ensembles
+ahead of linear models. These studies share a limitation: each
+evaluates its own pipeline on its own split, so cross-paper
+accuracy numbers are not directly comparable.
+
+\subsection{Ensembles and hybrids}
+Pandey \emph{et al.}~\cite{Pandey2019} combined Random Forest and
+SVM in a hybrid model, and Li \emph{et al.}~\cite{Li2019} used
+stacking over URL and HTML features. Taha~\cite{Taha2021} weighted
+a soft-voting ensemble of several classifiers. Zhu
+\emph{et al.}~\cite{Zhu2020} coupled a decision tree with an ANN
+(DTOF-ANN) on optimally selected features. These works establish
+that \emph{combining} models can beat any single member --- but
+most combine models at the \emph{label} level or require
+feature/HTML content our dataset does not have.
+
+\subsection{The gap}
+Two gaps motivate this assignment. First, no published comparison
+we verified holds \emph{everything} constant --- same cleaned
+rows, same duplicate-aware split, same folds, same metric code ---
+across ten classical classifiers plus an MLP on this specific
+dataset, so the honest size of the differences is unknown.
+Second, hybrid work such as
+\cite{Pandey2019,Zhu2020,Li2019,Taha2021} either needs features we
+do not have or blends at the label level; \emph{probability-level}
+blending with the weight tuned on validation data, evaluated at
+both tuned and matched-FPR thresholds, is untested here. Our
+proposed hybrid addresses that gap, and --- following the
+calibration literature of Niculescu-Mizil and
+Caruana~\cite{NiculescuMizil2005} --- we treat calibrated
+probabilities, not hard labels, as the quantity being blended.
+
+% ==================== III. PROPOSED ALGORITHM ======================
+\section{Proposed Algorithm: Probability-Blend Hybrid}
+\label{sec:method}
+
+\subsection{Motivation}
+The strongest classical baseline (Random Forest, selected below)
+models non-linear feature interactions but can be poorly
+calibrated near the decision boundary; a small MLP learns smooth
+non-linear combinations of the same 19 counts and makes different
+errors on different rows. Because the two error patterns are
+partially uncorrelated, averaging their \emph{phishing
+probabilities} can reduce variance without retraining either
+model. This is the same intuition behind classifier combination
+\cite{Taha2021,Zhu2020}, but applied at the score level and tuned
+on validation data only.
+
+\subsection{Architecture and formula}
+Let $p_{\text{RF}}(x)$ be the Random Forest's predicted
+probability that $x$ is phishing and $p_{\text{MLP}}(x)$ the
+MLP's (hidden layers 32$\times$16, ReLU, Adam, early stopping).
+The hybrid score is the weighted average
+\begin{equation}
+  p_{\text{hybrid}}(x) = w \cdot p_{\text{MLP}}(x)
+                       + (1 - w) \cdot p_{\text{RF}}(x),
+  \qquad w \in [0, 1].
+  \label{eq:blend}
+\end{equation}
+A row is predicted phishing when $p_{\text{hybrid}}(x) \ge t$.
+
+\subsection{Selection procedure (training data only)}
+\begin{enumerate}
+  \item Produce out-of-fold (OOF) probabilities for both models
+        with 3-fold stratified group CV on the 17{,}523 training
+        rows.
+  \item Sweep $w \in \{0.00, 0.05, \ldots, 1.00\}$; for each $w$,
+        choose the threshold $t$ maximising OOF F1; pick the
+        $w^\*$ with the best OOF F1.
+  \item Retrain both models on all training rows, compute the
+        baseline's own OOF-optimal threshold $t_{\text{base}}$, the
+        MLP's $t_{\text{MLP}}$, the hybrid's $t_{\text{hyb}}$, and
+        a matched-FPR threshold $t_{\text{match}}$ whose OOF FPR
+        equals the baseline's tuned OOF FPR (target 0.4779).
+  \item Evaluate once on the held-out test set.
+\end{enumerate}
+
+\subsection{Workflow (pseudocode)}
+\begin{verbatim}
+load CSV, drop exact duplicate rows            # 100,077 -> 21,891
+split GroupShuffleSplit(test_size=0.2, seed=42) # groups = feature hash
+folds = StratifiedGroupKFold(3, shuffle, seed=42) on train only
+for clf in [LR, DT, RF, SVM, KNN, GNB, HistGB,
+            ExtraTrees, LDA, AdaBoost, MLP]:
+    best = GridSearchCV(clf, grid, cv=folds, scoring=f1)
+    fit best on train; predict test -> metrics
+select baseline = argmax(mean CV F1)            # Random Forest
+rf_oof, mlp_oof = out_of_fold_proba(folds)
+for w in 0.00 .. 1.00 step 0.05:
+    t_w = argmax_t F1(w*mlp_oof + (1-w)*rf_oof)
+    score[w] = F1 at t_w
+w*    = argmax_w score[w]                       # 0.25
+t_hyb = argmax_t F1(w*mlp_oof + (1-w)*rf_oof)   # 0.4339
+t_match = t with OOF FPR == baseline tuned FPR  # 0.4429
+evaluate baseline & hybrid on held-out test
+\end{verbatim}
+
+% ================= IV. DATASET AND PREPROCESSING ==================
+\section{Dataset and Preprocessing}
+\label{sec:dataset}
+
+\textbf{Source.} Web Page Phishing Dataset by Daniel Fernandon on
+Kaggle~\cite{FernandonDataset}: 100{,}077 rows $\times$ 20
+columns --- 19 numeric, integer URL-structure features
+(\texttt{url\_length}, \texttt{n\_dots}, \texttt{n\_hypens},
+\texttt{n\_slash}, \texttt{n\_redirection}, \ldots) plus a binary
+label (\texttt{0} = legitimate, \texttt{1} = phishing; phishing is
+the positive class). No missing values.
+
+\textbf{Cleaning.} 78{,}186 exact duplicate rows were removed
+\emph{before} any splitting, leaving 21{,}891 rows (6{,}019
+legitimate / 15{,}872 phishing). Duplicates were removed first
+precisely so that identical feature vectors could not straddle the
+train/test boundary.
+
+\textbf{Split.} \texttt{GroupShuffleSplit(test\_size=0.2,
+random\_state=42)} --- identical to Assignment~6 --- yields
+17{,}523 training and 4{,}368 test rows (test set 73.83\%
+phishing). Groups are hashes of the 19-feature vector; \textbf{0
+groups are shared between train and test}. A domain-level leakage
+check is \textbf{not possible}: the dataset contains no raw URL or
+domain column. This is documented as a limitation, not glossed
+over.
+
+\textbf{Preprocessing.} The features are raw integer counts, so no
+scaling is required for tree models; a \texttt{StandardScaler} is
+fit inside the training folds for the models that need it (LR,
+SVM, KNN, LDA, MLP). Every scaler, imputer and calibrator is fit
+on training data only.
+
+% ===================== V. EXPERIMENTAL DESIGN =====================
+\section{Experimental Design}
+\label{sec:experiments}
+
+\textbf{Models.} The ten required classifiers --- Logistic
+Regression, Decision Tree, Random Forest, Linear SVM, KNN,
+Gaussian Naive Bayes, Histogram Gradient Boosting, Extra Trees,
+LDA, AdaBoost --- plus an MLP (the hybrid component) and a Dummy
+most-frequent classifier as a floor reference. All ten ran on the
+first try; no model had to be substituted. Linear SVM has no
+native \texttt{predict\__proba}, so it is wrapped in
+\texttt{CalibratedClassifierCV(method='sigmoid', cv=3)}, fit
+inside the training folds only.
+
+\textbf{Fairness protocol.} One seeded split shared by every
+model; one held-out test set used exactly once per model at the
+end; identical metric code (phishing = positive class);
+preprocessing fit on training folds only; hyper-parameters chosen
+by grid search with 3-fold \texttt{StratifiedGroupKFold}
+(\texttt{shuffle=True}, \texttt{random\_state=42}) over training
+data only, optimising F1.
+
+\textbf{Metrics.} Accuracy, phishing precision/recall/F1,
+ROC-AUC, PR-AUC reported as \textbf{average precision}
+(\texttt{average\_precision\_score}, step-wise), FPR
+$= \text{FP}/(\text{FP}+\text{TN})$, and fit time.
+
+\textbf{Environment.} Python 3.13.3, scikit-learn 1.9.1, pandas
+3.0.6, NumPy 2.5.4, Matplotlib 3.11.2; full run 58.9 s.
+
+% ========================== VI. RESULTS ==========================
+\section{Results}
+\label{sec:results}
+
+\subsection{Prior-figure verification}
+Both earlier figures reproduce exactly under the Assignment~9
+protocol: Decision Tree
+81.4102564103\% (reference 81.41\%, $\Delta = 0.0$) and Random
+Forest 82.5778388278\% (reference 82.58\%, $\Delta = 0.0$).
+
+\subsection{Ten-classifier comparison}
+Table~\ref{tab:models} reports every model on the shared test set
+at threshold 0.5; Figure~\ref{fig:models} shows accuracy vs.\
+F1. Test-set confusion counts are consistent with the reported
+rates (e.g.\ Random Forest: 684/459/287/2938).
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Held-out test metrics (threshold 0.5). Rows sorted by
+test F1; Dummy floor last. All metrics are for the phishing
+(positive) class except Acc. Val-F1 = mean 3-fold CV F1 on
+training data only (the selection criterion, in bold for the
+selected baseline); Fit = training seconds.}
+\label{tab:models}
+\begin{tabular}{lcccccccc}
+\toprule
+Model & Acc. & Prec. & Rec. & F1 & ROC & AP & FPR & Val-F1 & Fit (s) \\
+\midrule
+Hist.\ Gradient Boost. & 0.8317 & 0.8719 & 0.9051 & 0.8882 & 0.8980 & 0.9629 & 0.3753 & 0.8809 & 2.45 \\
+Extra Trees            & 0.8203 & 0.8252 & 0.9600 & 0.8875 & 0.8855 & 0.9575 & 0.5739 & 0.8824 & 3.83 \\
+\textbf{Random Forest (base.)} & 0.8292 & 0.8649 & 0.9110 & 0.8873 & 0.8978 & 0.9623 & 0.4016 & \textbf{0.8827} & 4.44 \\
+KNN                    & 0.8239 & 0.8710 & 0.8940 & 0.8823 & 0.8850 & 0.9549 & 0.3736 & 0.8713 & 3.75 \\
+MLP                    & 0.8201 & 0.8635 & 0.8983 & 0.8805 & 0.8841 & 0.9577 & 0.4007 & 0.8718 & 12.42 \\
+Decision Tree          & 0.8141 & 0.8618 & 0.8912 & 0.8762 & 0.8623 & 0.9336 & 0.4033 & 0.8666 & 0.78 \\
+AdaBoost               & 0.7901 & 0.8333 & 0.8946 & 0.8629 & 0.8438 & 0.9400 & 0.5048 & 0.8589 & 3.69 \\
+LDA                    & 0.7777 & 0.7939 & 0.9439 & 0.8624 & 0.8127 & 0.9275 & 0.6912 & 0.8526 & 0.47 \\
+Logistic Regression    & 0.7850 & 0.8319 & 0.8884 & 0.8592 & 0.8377 & 0.9399 & 0.5066 & 0.8520 & 8.76 \\
+Linear SVM (calib.)    & 0.7823 & 0.8350 & 0.8788 & 0.8563 & 0.8370 & 0.9397 & 0.4899 & 0.8490 & 1.60 \\
+Gaussian NB            & 0.4492 & 0.9555 & 0.2664 & 0.4166 & 0.7893 & 0.9078 & 0.0350 & 0.4143 & 0.27 \\
+Dummy (floor)          & 0.7383 & 0.7383 & 1.0000 & 0.8495 & 0.5000 & 0.7383 & 1.0000 & ---    & 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{model_comparison.png}
+\caption{Accuracy and phishing F1 for all eleven trained models
+on the shared test set (Dummy floor not plotted); dashed line =
+always-phishing floor (73.83\%). Top five models sit within 1.2
+accuracy points (0.8201--0.8317); Gaussian Naive Bayes is the
+outlier.}
+\label{fig:models}
+\end{figure}
+
+\textbf{Strongest baseline (selected by validation F1):} Random
+Forest, mean 3-fold CV F1 0.8827 --- test accuracy 82.92\%, F1
+0.8873, recall 0.9110, FPR 0.4016, ROC-AUC 0.8978, AP 0.9623.
+Selection used training-fold CV only; the test set played no part.
+
+\textbf{Why the models differ.} Tree ensembles lead because the
+decision boundary is non-linear and interaction-heavy: features
+like \texttt{n\_dots} and \texttt{n\_redirection} are only
+informative in combination. Random Forest, Extra Trees and
+Histogram Gradient Boosting hold the top three validation-F1 spots
+among the classical models (0.8809--0.8827, within 0.002), with
+KNN next at 0.8713. Linear models (LR, SVM, LDA) trail by roughly
+4.4--5.4 accuracy points, clustering at 0.778--0.785: one linear
+boundary cannot express those interactions. Gaussian Naive Bayes
+collapses to 44.9\% accuracy despite 0.789 ROC-AUC --- its
+precision (0.9555) and recall (0.2664) show a badly placed default
+threshold, not a useless ranking. LDA has the highest FPR
+(0.6912), consistent with Gaussian class assumptions fitting
+skewed counts poorly. The Dummy's 0.8495 F1 (73.83\% of rows
+right by always saying ``phishing'') is the honest floor every
+model must clear.
+
+\subsection{Proposed hybrid vs.\ baseline}
+Equation~\ref{eq:blend} with $w = 0.25$ (OOF-F1-optimal; sweep in
+Figure~\ref{fig:sweep}), thresholds
+$t_{\text{base}} = 0.4482$, $t_{\text{MLP}} = 0.3952$,
+$t_{\text{hyb}} = 0.4339$, and matched-FPR
+$t_{\text{match}} = 0.4429$ (target validation FPR 0.4779).
+Table~\ref{tab:hybrid} compares all configurations on the
+held-out test set.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Hybrid vs.\ baseline on the held-out test set. CM =
+TN/FP/FN/TP. ROC-AUC and AP are threshold-independent, so they
+repeat across threshold rows of the same model. Bold follows the
+project web page: hybrid-leading values at each comparison point.}
+\label{tab:hybrid}
+\begin{tabular}{lccccccc}
+\toprule
+Configuration & Acc. & Prec. & Rec. & F1 & ROC & AP & FPR \\
+\midrule
+Baseline, $t=0.5$           & 0.8292 & 0.8649 & 0.9110 & 0.8873 & 0.8978 & 0.9623 & 0.4016 \\
+Baseline, $t=0.4482$        & 0.8288 & 0.8428 & 0.9442 & 0.8906 & 0.8978 & 0.9623 & 0.4969 \\
+MLP alone, $t=0.3952$       & 0.8127 & 0.8305 & 0.9377 & 0.8809 & 0.8841 & 0.9577 & 0.5398 \\
+\textbf{Hybrid, $t=0.5$}   & \textbf{0.8304} & 0.8666 & 0.9104 & 0.8879 & 0.8999 & 0.9634 & \textbf{0.3955} \\
+\textbf{Hybrid, $t=0.4339$} & \textbf{0.8304} & 0.8401 & \textbf{0.9513} & \textbf{0.8922} & 0.8999 & 0.9634 & 0.5109 \\
+\textbf{Hybrid, matched $t=0.4429$} & 0.8304 & 0.8421 & 0.9479 & 0.8919 & 0.8999 & 0.9634 & 0.5013 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\centering
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Configuration & TN & FP & FN & TP \\
+\midrule
+Baseline, $t=0.5$            & 684 & 459 & 287 & 2938 \\
+Baseline, $t=0.4482$         & 575 & 568 & 180 & 3045 \\
+MLP alone, $t=0.3952$        & 526 & 617 & 201 & 3024 \\
+Hybrid, $t=0.5$              & 691 & 452 & 289 & 2936 \\
+Hybrid, $t=0.4339$           & 559 & 584 & 157 & 3068 \\
+Hybrid, matched $t=0.4429$   & 570 & 573 & 168 & 3057 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\columnwidth]{blend_weight_sweep.png}
+\caption{OOF validation F1 vs.\ MLP blend weight $w$: rises from
+0.8857 ($w{=}0$) to a peak of 0.8860 at $w = 0.25$, then declines
+to 0.8756 at $w = 1$. Dashed line marks the selected weight.}
+\label{fig:sweep}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\columnwidth]{confusion_matrix_baseline.png}
+\caption{Baseline (Random Forest) at $t = 0.4482$: of 3{,}225
+phishing test rows it catches 3{,}045 (recall 0.9442); of
+1{,}143 legitimate rows it wrongly flags 568 (FPR 0.4969). 180
+phishing sites missed.}
+\label{fig:cm-base}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\columnwidth]{confusion_matrix_hybrid.png}
+\caption{Hybrid at $t = 0.4339$: 157 phishing missed (vs.\
+180\ baseline) but 584 legitimate flagged (vs.\ 568); recall
+0.9513 vs.\ 0.9442, FPR 0.5109 vs.\ 0.4969.}
+\label{fig:cm-hyb}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\columnwidth]{pr_curve.png}
+\caption{PR curves from actual test predictions: hybrid AP 0.9634
+vs.\ baseline AP 0.9623 vs.\ MLP AP 0.9577 (positive-class
+prevalence 0.738).}
+\label{fig:pr}
+\end{figure}
+
+\textbf{Does the hybrid help?} Yes --- slightly, and with a cost
+(Figures~\ref{fig:cm-base} and~\ref{fig:cm-hyb} show the two
+confusion matrices; Figure~\ref{fig:pr} shows the PR curves):
+\begin{itemize}
+  \item At validation-tuned thresholds: F1 $0.8922$ vs.\
+        $0.8906$ ($+0.0016$), recall $0.9513$ vs.\ $0.9442$
+        ($+0.0071$; 23 fewer missed phishing sites), ROC-AUC
+        $+0.0021$, AP $+0.0010$ --- but FPR $0.5109$ vs.\
+        $0.4969$ ($+0.0140$).
+  \item At a \emph{matched} validation FPR ($t = 0.4429$): F1
+        $0.8919$ vs.\ $0.8906$ ($+0.0013$) with test FPR $0.5013$
+        vs.\ $0.4969$.
+  \item At default $t = 0.5$: hybrid F1 $0.8879$ vs.\ $0.8873$
+        and FPR $0.3955$ vs.\ $0.4016$ --- the hybrid wins on
+        both at the default threshold.
+\end{itemize}
+We report the gain as measured: real but small
+($\Delta$F1 $\approx 0.0016$), purchased with a small
+false-positive increase at tuned thresholds.
+
+% ========================= VII. DISCUSSION =========================
+\section{Discussion}
+\label{sec:discussion}
+
+\textbf{Magnitude.} The hybrid's improvement is about 0.16 F1
+points at tuned thresholds and 0.13 at matched FPR --- real, but
+an order of magnitude smaller than the gaps between model
+\emph{families} (linear vs.\ ensemble: 4--5 accuracy points). On
+this dataset the algorithm choice matters far more than the
+blending trick.
+
+\textbf{Remaining errors.} At the tuned hybrid threshold, 157
+phishing sites still slip through and 584 legitimate URLs are
+wrongly flagged. With a 73.83\%-phishing test set, an FPR near
+0.40--0.51 means roughly 4--5 legitimate URLs in 10 are blocked:
+in deployment, recall gains must be weighed against user-facing
+breakage.
+
+\textbf{Computational cost.} The full 13-model experiment runs in
+59 s. Fit times span 0.27 s (Gaussian NB) to 12.42 s (MLP); the
+Random Forest baseline takes 4.44 s. The hybrid adds the MLP's
+cost plus a 21-point weight sweep --- cheap, but nonzero.
+
+\textbf{Limitations.}
+\begin{enumerate}
+  \item \textbf{No domain-level leakage check:} the dataset has
+        no URL/domain column, so shared-domain leakage across the
+        split could not be assessed (duplicate-row leakage was
+        checked: 0 shared groups).
+  \item \textbf{One seeded split:} results are exact for this
+        split; variance across other seeds is unmeasured.
+  \item \textbf{Class imbalance:} 72.5\% of cleaned rows are
+        phishing; accuracy is therefore a weak summary and we
+        report F1/PR-AUC alongside it.
+  \item \textbf{Feature poverty:} 19 lexical counts, no page
+        content, no WHOIS, no host-based features.
+  \item \textbf{Hybrid gain within noise:} with a single test
+        set, a $+0.0016$ F1 delta could vanish under a different
+        seed; we do not claim statistical significance.
+\end{enumerate}
+
+\textbf{Follow-up experiments.}
+\begin{enumerate}
+  \item Repeat over 10 $\times$ \texttt{GroupShuffleSplit} seeds
+        and report mean $\pm$ std (tests whether $+0.0016$
+        survives seed noise).
+  \item Calibrate the baseline (isotonic/sigmoid) before blending
+        --- calibration quality directly limits
+        Eq.~\ref{eq:blend}.
+  \item Blend partners: Histogram Gradient Boosting was within
+        0.0018 validation F1 of the Random Forest; try it as the
+        baseline member, and try stacking with a logistic
+        meta-learner instead of a fixed weight.
+  \item Per-class thresholding at a business FPR cap (e.g.\
+        FPR $\le 0.10$) rather than F1-optimal thresholds.
+  \item Add host-based features (domain age, HTTPS, subdomain
+        count) if a richer dataset becomes available.
+\end{enumerate}
+
+% ========================= VIII. CONCLUSION ========================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Under one fair, duplicate-aware, seeded protocol, ten classical
+classifiers plus an MLP separate into three tiers: tree ensembles
+(Hist.\ Gradient Boosting, Random Forest, Extra Trees, KNN;
+82.0--83.2\% accuracy, F1 0.882--0.888), a linear band (LR, SVM,
+LDA, AdaBoost; 77.8--79.0\%), and Gaussian Naive Bayes as a
+miscalibrated outlier. Both earlier figures re-verify exactly
+(81.41\% / 82.58\%, $\Delta = 0.0$). Random Forest is the
+strongest baseline by validation F1 (0.8827), reaching 82.92\%
+accuracy and 0.8873 F1 on the held-out test set.
+
+The proposed probability-blend hybrid
+($w = 0.25$ MLP, tuned on OOF predictions) improves test F1 to
+0.8922 ($+0.0016$), recall to 0.9513 ($+0.0071$, 23 fewer missed
+sites) and ROC-AUC to 0.8999 ($+0.0021$), and still leads by
+$+0.0013$ F1 at matched FPR --- but at tuned thresholds its FPR is
+0.5109 vs.\ 0.4969. The honest verdict: \emph{the hybrid helps
+slightly, at a small false-positive cost; model family choice
+dominates the blend.} Future work should quantify the gain across
+multiple seeds before treating it as more than marginal.
+
+% =========================== REFERENCES ===========================
+% Paste into your .tex after this file (or \bibliographystyle
+% with the references.bib supplied alongside):
+%   \bibliographystyle{IEEEtran}
+%   \bibliography{references}
+% Or, if your template uses a manual thebibliography, generate
+% numbered entries with:
+%   bibtex-style output from references.bib, or
+%   Google Scholar "Cite > BibTeX" for the same 10 DOIs.

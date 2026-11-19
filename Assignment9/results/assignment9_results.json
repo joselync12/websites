@@ -1,0 +1,623 @@
+{
+  "metadata": {
+    "assignment": 9,
+    "title": "Assignment 9 \u2014 Phishing Website Detection",
+    "generated_utc": "2026-11-19T01:44:42.213814+00:00",
+    "python": "3.13.3",
+    "scikit_learn": "1.9.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "random_state": 42,
+    "cv": "3-fold StratifiedGroupKFold(shuffle=True, random_state=42) on training data only",
+    "test_split": "GroupShuffleSplit(test_size=0.2, random_state=42) \u2014 identical to Assignment 6",
+    "positive_class": "phishing (label 1)",
+    "pr_auc_method": "average precision (sklearn average_precision_score, step-wise)",
+    "fpr_definition": "FP / (FP + TN)",
+    "total_run_seconds": 58.94365571899834
+  },
+  "dataset": {
+    "dataset_file": "Midterm/Phishing-Website-Detection/data/web-page-phishing.csv",
+    "dataset_source": "https://www.kaggle.com/datasets/danielfernandon/web-page-phishing-dataset",
+    "original_rows": 100077,
+    "duplicate_rows_removed": 78186,
+    "cleaned_rows": 21891,
+    "features": 19,
+    "feature_order": [
+      "url_length",
+      "n_dots",
+      "n_hypens",
+      "n_underline",
+      "n_slash",
+      "n_questionmark",
+      "n_equal",
+      "n_at",
+      "n_and",
+      "n_exclamation",
+      "n_space",
+      "n_tilde",
+      "n_comma",
+      "n_plus",
+      "n_asterisk",
+      "n_hastag",
+      "n_dollar",
+      "n_percent",
+      "n_redirection"
+    ],
+    "class_counts_cleaned": {
+      "0": 6019,
+      "1": 15872
+    },
+    "label_semantics": {
+      "0": "legitimate",
+      "1": "phishing (POSITIVE CLASS)"
+    },
+    "train_rows": 17523,
+    "test_rows": 4368,
+    "test_phishing_share": 0.7383241758241759,
+    "leakage_checks": {
+      "duplicate_rows_removed_before_split": 78186,
+      "group_definition": "hash of the 19-feature row (identical feature vectors = one group)",
+      "groups_shared_between_train_and_test": 0,
+      "domain_level_leakage_check": "NOT POSSIBLE \u2014 the dataset contains only numeric URL features, no raw URL or domain column. Documented as a limitation."
+    }
+  },
+  "prior_figure_verification": {
+    "decision_tree": {
+      "reference_accuracy": 0.8141025641025641,
+      "actual_accuracy_this_run": 0.8141025641025641,
+      "delta": 0.0,
+      "exact_match": true
+    },
+    "random_forest": {
+      "reference_accuracy": 0.8257783882783882,
+      "actual_accuracy_this_run": 0.8257783882783882,
+      "delta": 0.0,
+      "exact_match": true
+    }
+  },
+  "model_comparison": [
+    {
+      "accuracy": 0.7850274725274725,
+      "precision_phishing": 0.8318815331010453,
+      "recall_phishing": 0.8883720930232558,
+      "f1_phishing": 0.8591992802519118,
+      "roc_auc": 0.8377478009047319,
+      "pr_auc_average_precision": 0.9399454223544531,
+      "false_positive_rate": 0.5065616797900262,
+      "tn": 564,
+      "fp": 579,
+      "fn": 360,
+      "tp": 2865,
+      "model": "Logistic Regression",
+      "best_params": {
+        "clf__C": 0.1
+      },
+      "cv_f1_mean": 0.8519844887972227,
+      "cv_f1_std": 0.0003105328352450672,
+      "fit_seconds": 8.755070612001873,
+      "predict_seconds": 0.005324075998942135,
+      "is_traditional_classifier": true
+    },
+    {
+      "accuracy": 0.8141025641025641,
+      "precision_phishing": 0.8617691154422789,
+      "recall_phishing": 0.8911627906976745,
+      "f1_phishing": 0.876219512195122,
+      "roc_auc": 0.8623272090988624,
+      "pr_auc_average_precision": 0.9335814316776581,
+      "false_positive_rate": 0.40332458442694663,
+      "tn": 682,
+      "fp": 461,
+      "fn": 351,
+      "tp": 2874,
+      "model": "Decision Tree",
+      "best_params": {
+        "max_depth": 10
+      },
+      "cv_f1_mean": 0.8665961121117794,
+      "cv_f1_std": 0.0028707761690019745,
+      "fit_seconds": 0.7790089860027365,
+      "predict_seconds": 0.0021961569982522633,
+      "is_traditional_classifier": true
+    },
+    {
+      "accuracy": 0.8292124542124543,
+      "precision_phishing": 0.8648807771563144,
+      "recall_phishing": 0.9110077519379844,
+      "f1_phishing": 0.8873452129266083,
+      "roc_auc": 0.8978228109083264,
+      "pr_auc_average_precision": 0.9623284770966656,
+      "false_positive_rate": 0.4015748031496063,
+      "tn": 684,
+      "fp": 459,
+      "fn": 287,
+      "tp": 2938,
+      "model": "Random Forest",
+      "best_params": {
+        "max_depth": 20
+      },
+      "cv_f1_mean": 0.8826596144506923,
+      "cv_f1_std": 0.0003397347108909403,
+      "fit_seconds": 4.435575255000003,
+      "predict_seconds": 0.061974725998879876,
+      "is_traditional_classifier": true
+    },
+    {
+      "accuracy": 0.7822802197802198,
+      "precision_phishing": 0.8350029463759576,
+      "recall_phishing": 0.8787596899224807,
+      "f1_phishing": 0.8563227073576068,
+      "roc_auc": 0.8369513113186433,
+      "pr_auc_average_precision": 0.9396932956875754,
+      "false_positive_rate": 0.4899387576552931,
+      "tn": 583,
+      "fp": 560,
+      "fn": 391,
+      "tp": 2834,
+      "model": "Linear SVM",
+      "best_params": {
+        "clf__estimator__C": 0.1
+      },
+      "cv_f1_mean": 0.8490146867042488,
+      "cv_f1_std": 0.001412734686380278,
+      "fit_seconds": 1.602897878998192,
+      "predict_seconds": 0.008345219997863751,
+      "is_traditional_classifier": true
+    },
+    {
+      "accuracy": 0.8239468864468864,
+      "precision_phishing": 0.8709969788519637,
+      "recall_phishing": 0.893953488372093,
+      "f1_phishing": 0.8823259372609028,
+      "roc_auc": 0.8849507958791973,
+      "pr_auc_average_precision": 0.9549313285033856,
+      "false_positive_rate": 0.37357830271216097,
+      "tn": 716,
+      "fp": 427,
+      "fn": 342,
+      "tp": 2883,
+      "model": "KNN",
+      "best_params": {
+        "clf__n_neighbors": 21,
+        "clf__weights": "distance"
+      },
+      "cv_f1_mean": 0.871348631814913,
+      "cv_f1_std": 0.00039821277180125117,
+      "fit_seconds": 3.7465259990021877,
+      "predict_seconds": 0.4324954109979444,
+      "is_traditional_classifier": true
+    },
+    {
+      "accuracy": 0.4491758241758242,
+      "precision_phishing": 0.9555061179087876,
+      "recall_phishing": 0.2663565891472868,
+      "f1_phishing": 0.4165858389912706,
+      "roc_auc": 0.7893304034670086,
+      "pr_auc_average_precision": 0.9077999354177355,
+      "false_positive_rate": 0.03499562554680665,
+      "tn": 1103,
+      "fp": 40,
+      "fn": 2366,
+      "tp": 859,
+      "model": "Gaussian Naive Bayes",
+      "best_params": {
+        "var_smoothing": 1e-07
+      },
+      "cv_f1_mean": 0.41430371260237253,
+      "cv_f1_std": 0.012880059310312279,
+      "fit_seconds": 0.2662315019988455,
+      "predict_seconds": 0.003249725999921793,
+      "is_traditional_classifier": true
+    },
+    {
+      "accuracy": 0.8317307692307693,
+      "precision_phishing": 0.8718637992831542,
+      "recall_phishing": 0.9051162790697674,
+      "f1_phishing": 0.8881789137380192,
+      "roc_auc": 0.8980101324543734,
+      "pr_auc_average_precision": 0.9628528868175312,
+      "false_positive_rate": 0.3753280839895013,
+      "tn": 714,
+      "fp": 429,
+      "fn": 306,
+      "tp": 2919,
+      "model": "Histogram Gradient Boosting",
+      "best_params": {
+        "learning_rate": 0.1,
+        "max_iter": 100
+      },
+      "cv_f1_mean": 0.8809090129957359,
+      "cv_f1_std": 0.0010014764074962339,
+      "fit_seconds": 2.4452335729984043,
+      "predict_seconds": 0.020319980001659133,
+      "is_traditional_classifier": true
+    },
+    {
+      "accuracy": 0.8202838827838828,
+      "precision_phishing": 0.8251599147121536,
+      "recall_phishing": 0.96,
+      "f1_phishing": 0.8874874587931776,
+      "roc_auc": 0.8855436868841007,
+      "pr_auc_average_precision": 0.9575061952311812,
+      "false_positive_rate": 0.573928258967629,
+      "tn": 487,
+      "fp": 656,
+      "fn": 129,
+      "tp": 3096,
+      "model": "Extra Trees",
+      "best_params": {
+        "max_depth": 20
+      },
+      "cv_f1_mean": 0.8824353269301737,
+      "cv_f1_std": 0.0021377244001846937,
+      "fit_seconds": 3.834473547001835,
+      "predict_seconds": 0.05953876700004912,
+      "is_traditional_classifier": true
+    },
+    {
+      "accuracy": 0.7777014652014652,
+      "precision_phishing": 0.7939488784559207,
+      "recall_phishing": 0.943875968992248,
+      "f1_phishing": 0.8624451055390282,
+      "roc_auc": 0.8127118218749789,
+      "pr_auc_average_precision": 0.927483338954372,
+      "false_positive_rate": 0.6911636045494314,
+      "tn": 353,
+      "fp": 790,
+      "fn": 181,
+      "tp": 3044,
+      "model": "LDA",
+      "best_params": {
+        "clf__solver": "svd"
+      },
+      "cv_f1_mean": 0.8526085010243601,
+      "cv_f1_std": 0.0019519354888672044,
+      "fit_seconds": 0.4736050060018897,
+      "predict_seconds": 0.0029521869983000215,
+      "is_traditional_classifier": true
+    },
+    {
+      "accuracy": 0.7900641025641025,
+      "precision_phishing": 0.8333333333333334,
+      "recall_phishing": 0.8945736434108527,
+      "f1_phishing": 0.8628682518319126,
+      "roc_auc": 0.8437551120063481,
+      "pr_auc_average_precision": 0.9399729069067693,
+      "false_positive_rate": 0.5048118985126859,
+      "tn": 566,
+      "fp": 577,
+      "fn": 340,
+      "tp": 2885,
+      "model": "AdaBoost",
+      "best_params": {
+        "learning_rate": 1.0,
+        "n_estimators": 100
+      },
+      "cv_f1_mean": 0.8589362424904432,
+      "cv_f1_std": 0.0022842257613964728,
+      "fit_seconds": 3.6918326980012353,
+      "predict_seconds": 0.07006053900113329,
+      "is_traditional_classifier": true
+    },
+    {
+      "accuracy": 0.820054945054945,
+      "precision_phishing": 0.8634873323397914,
+      "recall_phishing": 0.8982945736434108,
+      "f1_phishing": 0.8805471124620061,
+      "roc_auc": 0.8841293481725637,
+      "pr_auc_average_precision": 0.9576652104812362,
+      "false_positive_rate": 0.4006999125109361,
+      "tn": 685,
+      "fp": 458,
+      "fn": 328,
+      "tp": 2897,
+      "model": "MLP",
+      "best_params": {
+        "clf__alpha": 0.0001,
+        "clf__hidden_layer_sizes": [
+          32,
+          16
+        ]
+      },
+      "cv_f1_mean": 0.8718408757774226,
+      "cv_f1_std": 0.003319198028066159,
+      "fit_seconds": 12.421731037000427,
+      "predict_seconds": 0.00842979599838145,
+      "is_traditional_classifier": false
+    },
+    {
+      "accuracy": 0.7383241758241759,
+      "precision_phishing": 0.7383241758241759,
+      "recall_phishing": 1.0,
+      "f1_phishing": 0.8494666139865665,
+      "roc_auc": 0.5,
+      "pr_auc_average_precision": 0.7383241758241759,
+      "false_positive_rate": 1.0,
+      "tn": 0,
+      "fp": 1143,
+      "fn": 0,
+      "tp": 3225,
+      "model": "Dummy (most-frequent)",
+      "best_params": {},
+      "cv_f1_mean": null,
+      "cv_f1_std": null,
+      "fit_seconds": 0.003264189999754308,
+      "predict_seconds": 0.0004600309985107742,
+      "is_traditional_classifier": false
+    }
+  ],
+  "baseline_selection": {
+    "criterion": "highest validation F1 (mean 3-fold CV F1 on training data)",
+    "selected": "Random Forest",
+    "validation_f1": 0.8826596144506923,
+    "test_metrics": {
+      "accuracy": 0.8292124542124543,
+      "precision_phishing": 0.8648807771563144,
+      "recall_phishing": 0.9110077519379844,
+      "f1_phishing": 0.8873452129266083,
+      "roc_auc": 0.8978228109083264,
+      "pr_auc_average_precision": 0.9623284770966656,
+      "false_positive_rate": 0.4015748031496063,
+      "tn": 684,
+      "fp": 459,
+      "fn": 287,
+      "tp": 2938
+    }
+  },
+  "mlp": {
+    "accuracy": 0.820054945054945,
+    "precision_phishing": 0.8634873323397914,
+    "recall_phishing": 0.8982945736434108,
+    "f1_phishing": 0.8805471124620061,
+    "roc_auc": 0.8841293481725637,
+    "pr_auc_average_precision": 0.9576652104812362,
+    "false_positive_rate": 0.4006999125109361,
+    "tn": 685,
+    "fp": 458,
+    "fn": 328,
+    "tp": 2897,
+    "fit_seconds": 12.421731037000427,
+    "cv_f1_mean": 0.8718408757774226,
+    "best_params": {
+      "clf__alpha": 0.0001,
+      "clf__hidden_layer_sizes": [
+        32,
+        16
+      ]
+    }
+  },
+  "hybrid": {
+    "motivation": "Tree ensembles and linear models each capture a different aspect of the same URL features: tree ensembles model non-linear feature interactions but can be poorly calibrated near the decision boundary, while a small MLP learns smooth non-linear combinations. Blending their phishing probabilities averages two partially uncorrelated error patterns.",
+    "formula": "p_hybrid(x) = w * p_MLP(x) + (1 - w) * p_baseline(x)",
+    "blend_weight_mlp": 0.25,
+    "blend_weight_baseline": 0.75,
+    "weight_selection": "max validation F1 over w in {0.00, 0.05, ..., 1.00} on out-of-fold training predictions",
+    "weight_sweep": [
+      {
+        "weight_mlp": 0.0,
+        "validation_f1_at_best_threshold": 0.8856813362598118,
+        "best_threshold": 0.4482209125999448
+      },
+      {
+        "weight_mlp": 0.05,
+        "validation_f1_at_best_threshold": 0.8859165424739194,
+        "best_threshold": 0.45140355485245653
+      },
+      {
+        "weight_mlp": 0.1,
+        "validation_f1_at_best_threshold": 0.8859245973919216,
+        "best_threshold": 0.45776633983122483
+      },
+      {
+        "weight_mlp": 0.15,
+        "validation_f1_at_best_threshold": 0.8858689565055068,
+        "best_threshold": 0.4538353182379923
+      },
+      {
+        "weight_mlp": 0.2,
+        "validation_f1_at_best_threshold": 0.8857984415197047,
+        "best_threshold": 0.44900804175166686
+      },
+      {
+        "weight_mlp": 0.25,
+        "validation_f1_at_best_threshold": 0.886048751574424,
+        "best_threshold": 0.4339452270005768
+      },
+      {
+        "weight_mlp": 0.3,
+        "validation_f1_at_best_threshold": 0.88581650145338,
+        "best_threshold": 0.44521986566924887
+      },
+      {
+        "weight_mlp": 0.35,
+        "validation_f1_at_best_threshold": 0.8857431749241659,
+        "best_threshold": 0.4541757518841872
+      },
+      {
+        "weight_mlp": 0.4,
+        "validation_f1_at_best_threshold": 0.8856467764317593,
+        "best_threshold": 0.4560221506979135
+      },
+      {
+        "weight_mlp": 0.45,
+        "validation_f1_at_best_threshold": 0.8853707714136361,
+        "best_threshold": 0.4441046982598629
+      },
+      {
+        "weight_mlp": 0.5,
+        "validation_f1_at_best_threshold": 0.8842113190495914,
+        "best_threshold": 0.4586203478459056
+      },
+      {
+        "weight_mlp": 0.55,
+        "validation_f1_at_best_threshold": 0.883707245310776,
+        "best_threshold": 0.4047688861965265
+      },
+      {
+        "weight_mlp": 0.6,
+        "validation_f1_at_best_threshold": 0.8831418332286548,
+        "best_threshold": 0.41291039140214414
+      },
+      {
+        "weight_mlp": 0.65,
+        "validation_f1_at_best_threshold": 0.8825014854426619,
+        "best_threshold": 0.42147760492604247
+      },
+      {
+        "weight_mlp": 0.7,
+        "validation_f1_at_best_threshold": 0.8817474080360108,
+        "best_threshold": 0.40611928007706444
+      },
+      {
+        "weight_mlp": 0.75,
+        "validation_f1_at_best_threshold": 0.8809224628575653,
+        "best_threshold": 0.4080838435506967
+      },
+      {
+        "weight_mlp": 0.8,
+        "validation_f1_at_best_threshold": 0.8797842470814246,
+        "best_threshold": 0.4055081280276757
+      },
+      {
+        "weight_mlp": 0.85,
+        "validation_f1_at_best_threshold": 0.878681060439157,
+        "best_threshold": 0.3870696219679511
+      },
+      {
+        "weight_mlp": 0.9,
+        "validation_f1_at_best_threshold": 0.8776787686869431,
+        "best_threshold": 0.3923505745376209
+      },
+      {
+        "weight_mlp": 0.95,
+        "validation_f1_at_best_threshold": 0.8766315168497898,
+        "best_threshold": 0.3935518963806086
+      },
+      {
+        "weight_mlp": 1.0,
+        "validation_f1_at_best_threshold": 0.8756138083810227,
+        "best_threshold": 0.3952332003344837
+      }
+    ],
+    "thresholds": {
+      "baseline_default": 0.5,
+      "baseline_validation_f1_optimal": 0.4482209125999448,
+      "mlp_validation_f1_optimal": 0.3952332003344837,
+      "hybrid_default": 0.5,
+      "hybrid_validation_f1_optimal": 0.4339452270005768,
+      "hybrid_matched_validation_fpr": 0.4428816812596688,
+      "matched_target_validation_fpr": 0.477850697292863,
+      "selection_data": "out-of-fold predictions on the training set (3-fold stratified group CV); test set never used"
+    },
+    "test_comparison": {
+      "baseline_default_threshold": {
+        "accuracy": 0.8292124542124543,
+        "precision_phishing": 0.8648807771563144,
+        "recall_phishing": 0.9110077519379844,
+        "f1_phishing": 0.8873452129266083,
+        "roc_auc": 0.8978228109083264,
+        "pr_auc_average_precision": 0.9623284770966656,
+        "false_positive_rate": 0.4015748031496063,
+        "tn": 684,
+        "fp": 459,
+        "fn": 287,
+        "tp": 2938
+      },
+      "baseline_validation_tuned_threshold": {
+        "accuracy": 0.8287545787545788,
+        "precision_phishing": 0.8427899252698589,
+        "recall_phishing": 0.9441860465116279,
+        "f1_phishing": 0.8906112898508336,
+        "roc_auc": 0.8978228109083264,
+        "pr_auc_average_precision": 0.9623284770966656,
+        "false_positive_rate": 0.4969378827646544,
+        "tn": 575,
+        "fp": 568,
+        "fn": 180,
+        "tp": 3045
+      },
+      "mlp_only_default_threshold": {
+        "accuracy": 0.820054945054945,
+        "precision_phishing": 0.8634873323397914,
+        "recall_phishing": 0.8982945736434108,
+        "f1_phishing": 0.8805471124620061,
+        "roc_auc": 0.8841293481725637,
+        "pr_auc_average_precision": 0.9576652104812362,
+        "false_positive_rate": 0.4006999125109361,
+        "tn": 685,
+        "fp": 458,
+        "fn": 328,
+        "tp": 2897
+      },
+      "mlp_only_validation_tuned_threshold": {
+        "accuracy": 0.8127289377289377,
+        "precision_phishing": 0.8305410601483109,
+        "recall_phishing": 0.9376744186046512,
+        "f1_phishing": 0.8808622196329741,
+        "roc_auc": 0.8841293481725637,
+        "pr_auc_average_precision": 0.9576652104812362,
+        "false_positive_rate": 0.5398075240594926,
+        "tn": 526,
+        "fp": 617,
+        "fn": 201,
+        "tp": 3024
+      },
+      "hybrid_default_threshold": {
+        "accuracy": 0.8303571428571429,
+        "precision_phishing": 0.8665879574970484,
+        "recall_phishing": 0.9103875968992248,
+        "f1_phishing": 0.8879479812490549,
+        "roc_auc": 0.8999424878091788,
+        "pr_auc_average_precision": 0.9633616753882707,
+        "false_positive_rate": 0.39545056867891515,
+        "tn": 691,
+        "fp": 452,
+        "fn": 289,
+        "tp": 2936
+      },
+      "hybrid_validation_tuned_threshold": {
+        "accuracy": 0.8303571428571429,
+        "precision_phishing": 0.8400876232201533,
+        "recall_phishing": 0.9513178294573643,
+        "f1_phishing": 0.8922495274102079,
+        "roc_auc": 0.8999424878091788,
+        "pr_auc_average_precision": 0.9633616753882707,
+        "false_positive_rate": 0.510936132983377,
+        "tn": 559,
+        "fp": 584,
+        "fn": 157,
+        "tp": 3068
+      },
+      "hybrid_matched_fpr_threshold": {
+        "accuracy": 0.8303571428571429,
+        "precision_phishing": 0.8421487603305785,
+        "recall_phishing": 0.947906976744186,
+        "f1_phishing": 0.8919037199124726,
+        "roc_auc": 0.8999424878091788,
+        "pr_auc_average_precision": 0.9633616753882707,
+        "false_positive_rate": 0.5013123359580053,
+        "tn": 570,
+        "fp": 573,
+        "fn": 168,
+        "tp": 3057
+      }
+    },
+    "calibration_note": "Linear SVM has no native predict_proba; it is wrapped in CalibratedClassifierCV(method='sigmoid', cv=3), fit inside the training folds only.",
+    "honest_verdict": {
+      "hybrid_helped_f1": true,
+      "delta_f1_vs_baseline_tuned": 0.0016382375593743115,
+      "delta_fpr_vs_baseline_tuned": 0.013998250218722641,
+      "delta_f1_at_matched_fpr": 0.0012924300616390383,
+      "delta_roc_auc_vs_baseline": 0.002119676900852463,
+      "delta_pr_auc_vs_baseline": 0.0010331982916050864,
+      "note": "Reported as measured; if the delta is <= 0 the hybrid is reported as NOT helping."
+    }
+  },
+  "charts": [
+    "/Users/joselyncarvajal/TECH3498/Assignment9/results/model_comparison.png",
+    "/Users/joselyncarvajal/TECH3498/Assignment9/results/confusion_matrix_baseline.png",
+    "/Users/joselyncarvajal/TECH3498/Assignment9/results/confusion_matrix_hybrid.png",
+    "/Users/joselyncarvajal/TECH3498/Assignment9/results/pr_curve.png",
+    "/Users/joselyncarvajal/TECH3498/Assignment9/results/blend_weight_sweep.png"
+  ]
+}

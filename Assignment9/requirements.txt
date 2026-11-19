@@ -1,0 +1,6 @@
+# Assignment 9 — Machine Learning-Based Phishing Website Detection
+# Tested with Python 3.13.3 on macOS (Apple Silicon); also works on Google Colab.
+pandas>=2.0
+numpy>=1.26
+scikit-learn>=1.4
+matplotlib>=3.8

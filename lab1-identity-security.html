@@ -24,6 +24,43 @@
       font-size: 0.9rem;
       color: var(--text-muted);
     }
+    .download-link {
+      display: inline-block;
+      margin-top: 0.7rem;
+      padding: 0.55rem 1.1rem;
+      border: 1px solid var(--accent2);
+      border-radius: 8px;
+      background: var(--glow-faint);
+      color: var(--accent2);
+      font-size: 0.93rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .download-link:hover,
+    .download-link:focus-visible {
+      background: var(--accent2);
+      color: var(--bg);
+    }
+    .figure1 {
+      margin: 1.2rem 0 0.4rem;
+    }
+    .figure1 img {
+      display: block;
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .figure1 figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.87rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
     .research-table {
       width: 100%;
       border-collapse: collapse;
@@ -53,11 +90,30 @@
       overflow-x: auto;
       font-size: 0.85rem;
       margin: 0.8rem 0;
+      white-space: pre;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      line-height: 1.5;
     }
     .step-list { padding-left: 1.25rem; }
     .step-list li { margin-bottom: 0.6rem; }
     .pending-list { padding-left: 1.25rem; color: var(--text-muted); }
     .pending-list li { margin-bottom: 0.45rem; }
+    .redacted {
+      background: #2a2a33;
+      color: #2a2a33;
+      border-radius: 3px;
+      padding: 0 0.3em;
+      user-select: none;
+      border-bottom: 2px solid var(--accent2);
+    }
+    .topo-svg { width: 100%; height: auto; margin-top: 1rem; }
+    .legend { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 0.7rem; font-size: 0.82rem; color: var(--text-muted); }
+    .legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .qa-block { margin-top: 1rem; }
+    .question { font-weight: 600; color: var(--text); }
+    .answer { color: var(--text-body); margin-top: 0.25rem; }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
   </style>
 </head>
 <body data-theme="purple">
@@ -86,6 +142,7 @@
     <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/350.png" alt="Milotic" width="90" height="50">
     <div class="shimmer shimmer-1"></div>
     <div class="shimmer shimmer-2"></div>
+    <div class="shimmer shimmer-3"></div>
   </div>
 
   <div class="pokemon-container pokemon-arceus">
@@ -118,7 +175,7 @@
         <li><a href="cybersecurity.html">Cybersecurity</a></li>
         <li><a href="threat-model.html">Threat Model</a></li>
         <li><a href="secure-architecture.html">Secure Architecture</a></li>
-        <li><a href="auth-access.html">Auth &amp; Access</a></li>
+        <li><a href="auth-access.html">Auth & Access</a></li>
         <li><a href="digital-person.html">AI Digital Person</a></li>
         <li><a href="phishing-detection.html">Phishing Detection</a></li>
         <li><a href="ai-research.html">AI Research</a></li>
@@ -131,20 +188,30 @@
 
   <main class="page-content">
     <div class="page-header">
-      <h1>Lab 1: Identity and Security</h1>
-      <p class="subtitle">CPS 3498 — Examining network settings, reachability, and how traffic travels</p>
+      <h1>Lab 1 — Identity and Security</h1>
+      <p class="subtitle">Network configuration, connectivity, routing, and address resolution</p>
       <p class="lab-meta">
-        Student: Joselyn Carvajal &middot; Instructor: Xiwan Guo &middot; Date: November 5, 2026
+        Course ID: CPS 3498 · Student: Joselyn Carvajal · Instructor: Xiwan Guo · Date: November 30, 2026
+      </p>
+      <p class="lab-meta" style="margin-top:0;">
+        <a class="download-link" href="assignments/Lab%201%20Identity%20and%20Security%20Report.pdf" download>
+          ⬇ Download Lab 1 Report (PDF)
+        </a>
       </p>
     </div>
 
     <div class="lab-note" role="note">
-      <span aria-hidden="true">🚧</span>
+      <span aria-hidden="true">🔒</span>
       <span>
-        <strong>In progress.</strong> This lab report is still being written. Network
-        measurements and conclusions will be added only after they are verified against
-        my own lab output and screenshots — no value is reported here unless it appears
-        in my own results.
+        <strong>Privacy note.</strong> Every Media Access Control (MAC) address is redacted on
+        this page — my own adapter, the default gateway, and all neighbouring devices — including
+        octets whose leading zero is dropped (for example a final octet of <code>0</code> rather
+        than <code>00</code>). The raw ARP table is withheld and neighbouring devices are
+        summarised by count only. No public/WAN address and no BSSID appear anywhere on this
+        page. Private RFC 1918 addresses are shown because the lab procedure requires recording
+        them. The only network name shown is <em>CougarNet</em>, which is publicly broadcast to
+        anyone on campus and is not a hardware identifier. All measured values below come from
+        output captured during this session.
       </span>
     </div>
 
@@ -152,31 +219,73 @@
     <div class="card">
       <h2>Description</h2>
       <p>
-        The purpose of this lab is to help examine my computer's network settings and
-        practice tools that can show me whether other devices can be reached and how
-        network traffic travels. The computer currently being used is a 13-inch MacBook
-        Pro (2020), running macOS Sequoia 15.7.4. The location for the lab work is
-        between the Kean Green Lane Building and the town of Elizabeth, using the
-        Cougar-Net and home networks.
+        For two computers to exchange traffic over a TCP/IP network, each needs a unique IP
+        address, and that address only carries meaning once it is divided into a
+        <strong>network portion</strong> and a <strong>host portion</strong> by a subnet mask.
+        The mask is what allows a host to decide, without asking anyone else, whether a
+        destination belongs to its own local segment or lies beyond it. That single calculation
+        determines which of two very different mechanisms is used: a local destination is
+        resolved to a layer-2 Media Access Control address and delivered directly within the
+        broadcast domain, while a remote destination is handed to the default gateway and
+        forwarded by layer-3 routers. The objective of this lab was to make both of those
+        mechanisms observable and measurable on a real machine, and to record how reachability
+        and path differ between a destination inside the campus network and one on the public
+        Internet.
       </p>
+      <p>
+        In practice I set out to answer four questions about my own machine: how its address was
+        assigned and what that assignment implies about which hosts are direct neighbours; which
+        name servers it uses and how that is discovered on macOS, where the standard Windows
+        commands do not apply; how far away selected hosts are and by what sequence of routers
+        packets reach them; and how an IPv4 neighbour is mapped onto a hardware address, whether
+        that mapping can be cleared, and whether it returns. Because the handout is written for
+        Windows, a secondary objective was to identify the correct macOS equivalent for each step
+        and to record where the two platforms genuinely differ.
+      </p>
+
       <table class="research-table">
         <thead>
           <tr><th>Item</th><th>Value</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Computer</strong></td><td>13-inch MacBook Pro (2020)</td></tr>
-          <tr><td><strong>Operating system</strong></td><td>macOS Sequoia 15.7.4</td></tr>
+          <tr><td><strong>Computer</strong></td><td>MacBook Pro 13-inch, 2020 (<code>MacBookPro16,3</code>), Quad-Core Intel Core i5 1.4 GHz</td></tr>
+          <tr><td><strong>Operating system</strong></td><td>macOS Sequoia 15.7.4 (build 24G517)</td></tr>
           <tr><td><strong>Location</strong></td><td>Between the Kean Green Lane Building and the town of Elizabeth</td></tr>
-          <tr><td><strong>Network connection</strong></td><td>Wi-Fi: Cougar-Net &amp; home</td></tr>
-          <tr><td><strong>Network provider</strong></td><td>Kean University campus network &amp; home ISP</td></tr>
-          <tr><td><strong>Upstream ISP</strong></td><td>Not identified in the available information</td></tr>
+          <tr><td><strong>Type of network connection</strong></td><td>Wi-Fi interface <code>en0</code>, 802.11ac on 5 GHz channel 136, <strong>WPA2-Enterprise (802.1X)</strong></td></tr>
+          <tr><td><strong>Network name</strong></td><td>CougarNet — Kean University campus network</td></tr>
+          <tr><td><strong>ISP</strong></td><td>Kean University campus network; the upstream ISP is not exposed to clients. No residential ISP appears in the path to the tested hosts.</td></tr>
+          <tr><td><strong>Date and time of tests</strong></td><td>November 30, 2026, approximately 16:30–16:51 local</td></tr>
+          <tr><td><strong>Conditions changed during lab</strong></td><td>None. The network and location were unchanged for every test, and the connection was re-verified immediately before the ping and traceroute sets.</td></tr>
         </tbody>
       </table>
+
       <p style="margin-top: 1rem;">
-        For Cougar-Net, the network provider is the Kean University network, and the
-        upstream ISP is not shown. For home, the provider is the home ISP
-        network, and the upstream ISP is not shown.
+        <strong>Identifying the network.</strong> macOS redacts the SSID and BSSID from
+        command-line output: <code>system_profiler</code> and <code>ipconfig getsummary</code>
+        both return <code>&lt;redacted&gt;</code>, and <code>networksetup getairportnetwork</code>
+        reports that the machine is not associated with an AirPort network. I therefore
+        identified the connection from its configuration signature — a <code>kean.edu</code>
+        search domain, Kean's nameservers <code>131.125.2.25</code> and
+        <code>131.125.2.15</code>, a private <code>10.136.x.x</code> allocation, and
+        <strong>WPA2-Enterprise</strong> authentication. The enterprise authentication is
+        decisive: my home broadband connection uses WPA2-Personal and would never present an
+        802.1X/EAP exchange, and its address pool is <code>192.168.x.x</code> rather than
+        <code>10.x.x.x</code>. The network name <strong>CougarNet</strong> was then confirmed
+        visually in the TCP/IP panel shown below, which I opened myself.
       </p>
+
+      <figure class="figure1">
+        <img src="assets/img/lab1-tcpip-panel.png"
+             alt="macOS System Settings TCP/IP panel showing CougarNet connected, Configure IPv4 set to Using DHCP, IP address 10.136.12.171, subnet mask 255.255.252.0, and router 10.136.15.254"
+             width="1392" height="1206" loading="lazy">
+        <figcaption>
+          <strong>Figure 1.</strong> System Settings → Network → Wi-Fi → Details → TCP/IP,
+          captured by me at 16:34 local. Shows CougarNet — Connected, Configure IPv4: Using DHCP,
+          IP address <code>10.136.12.171</code>, subnet mask <code>255.255.252.0</code>, router
+          <code>10.136.15.254</code>, and the &ldquo;Renew DHCP Lease&rdquo; button confirming a
+          dynamic assignment.
+        </figcaption>
+      </figure>
     </div>
 
     <hr class="divider">
@@ -184,24 +293,173 @@
     <!-- ================================================================== -->
     <div class="card">
       <h2>Procedure and Notes</h2>
-      <p>Using the MacBook on the Cougar-Net Wi-Fi network at Kean University:</p>
-      <ol class="step-list">
-        <li>Open the Terminal.</li>
-        <li>
-          Type <code>man ifconfig</code> to read the macOS manual page for the
-          <code>ifconfig</code> command:
-          <div class="code-block">man ifconfig</div>
-        </li>
-        <li>Type the commands for the connectivity and routing observations.</li>
-        <li>Check the address resolution and any issues.</li>
-        <li>Record the results.</li>
-      </ol>
       <p>
-        <strong>Notes:</strong> the upstream ISP was not identified in the available
-        information for either network. Measurements, commands beyond
-        <code>man ifconfig</code>, and observations are still being finalized in this
-        draft and will be added here as they are completed and verified.
+        Every command below was executed on the MacBook over CougarNet. Steps appear in the order
+        performed, with the observed data recorded inline as the handout requires.
       </p>
+
+      <h3>Lab 1.1 — IP network configuration (macOS <code>ifconfig</code>)</h3>
+      <ol class="step-list">
+        <li>
+          System and location noted as recorded in the Description table above.
+        </li>
+        <li>
+          <strong>Read the manual page.</strong> The macOS equivalent of the handout's
+          <code>ipconfig /?</code> is <code>man ifconfig</code>, which I opened:
+          <div class="code-block">IFCONFIG(8)            System Manager's Manual           IFCONFIG(8)
+
+NAME
+     ifconfig – configure network interface parameters
+
+SYNOPSIS
+     ifconfig [-L] [-m] [-r] [-f type:format] interface [create]
+     ifconfig -a [-L] [-d] [-m] [-r] [-u] [-v] [-f type:format] ...
+     ifconfig -l [-d] [-u] [address_family]</div>
+          Options most useful to an administrator: <code>-a</code> to list every interface,
+          <code>-l</code> to list interface names only (useful in scripts), <code>-L</code> for
+          link-level detail, <code>-v</code> for verbose output, and the bare address form for
+          assigning an address.
+          <br>
+          Option to obtain an address from DHCP: on Windows this is <code>ipconfig /renew</code>;
+          the macOS equivalents are <code>ipconfig set en0 DHCP</code> from the command line, or
+          selecting DHCP in the Configure IPv4 dropdown in System Settings.
+        </li>
+        <li>
+          <strong>Basic configuration — <code>ifconfig</code>:</strong>
+          <div class="code-block">en0: flags=8863&lt;UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST&gt; mtu 1500
+        ether &lt;MAC redacted&gt;
+        inet 10.136.12.171 netmask 0xfffffc00 broadcast 10.136.15.255
+        inet6 fe80::1c0c:7924:1c27:a211%en0 prefixlen 64 secured scopeid 0x6
+        status: active</div>
+          IP address: <code>10.136.12.171</code>. Subnet mask: <code>0xfffffc00</code> in hex
+          = <code>255.255.252.0</code> (<strong>/22</strong>).
+        </li>
+        <li>
+          <strong>All interfaces — <code>ifconfig -a</code></strong> returned the loopback
+          (<code>lo0</code>, <code>127.0.0.1</code>), several virtual links
+          (<code>gif0</code>, <code>stf0</code>, <code>ap1</code>, <code>awdl0</code>,
+          <code>llw0</code>, <code>en5</code>) and the active Wi-Fi interface <code>en0</code>
+          above. Only <code>en0</code> carries an IPv4 <code>inet</code> address. The MAC address
+          was read from the <code>ether</code> line and is redacted throughout this report.
+        </li>
+        <li>
+          <strong>DNS servers.</strong> The handout notes that <code>ifconfig -a</code> does not
+          show DNS, so I used the two macOS methods:
+          <div class="code-block">$ networksetup -getdnsservers Wi-Fi
+There aren't any DNS Servers set on Wi-Fi.
+
+$ scutil --dns
+resolver #1
+  search domain[0] : kean.edu
+  nameserver[0] : 131.125.2.25
+  nameserver[1] : 131.125.2.15
+  if_index : 6 (en0)
+  flags    : Request A records
+  reach    : 0x00000002 (Reachable)</div>
+          The first command returning &ldquo;there aren't any&rdquo; is itself the finding: no DNS
+          server is <em>manually</em> configured, so the pair must be supplied by DHCP.
+          DNS servers: <code>131.125.2.25</code> and <code>131.125.2.15</code>; search domain
+          <code>kean.edu</code>.
+        </li>
+        <li>
+          <strong>Default gateway:</strong>
+          <div class="code-block">$ route -n get default
+   route to: default
+destination: default
+       mask: default
+    gateway: 10.136.15.254
+  interface: en0</div>
+          Default gateway: <code>10.136.15.254</code>.
+        </li>
+        <li>
+          <strong>GUI cross-check</strong> (System Settings → Network → Wi-Fi → Details →
+          TCP/IP) — Configure IPv4 showed <strong>&ldquo;Using DHCP&rdquo;</strong>, with IP
+          address <code>10.136.12.171</code>, subnet mask <code>255.255.252.0</code> and router
+          <code>10.136.15.254</code>, identical to the values recorded from the command line.
+          The presence of a <strong>&ldquo;Renew DHCP Lease&rdquo;</strong> button confirms a
+          dynamic assignment. <em>I performed this step personally and captured Figure 1 as
+          evidence.</em>
+        </li>
+        <li>
+          <strong>Temporary IPv4 change — NOT ATTEMPTED.</strong> I confirmed that Wi-Fi was
+          using DHCP and left it unchanged because I did not have a test IP for CougarNet. The
+          handout asks for &ldquo;DHCP with manual address&rdquo; with a new last octet (for
+          example 180), but no lab-sanctioned test address was available for this machine on the
+          campus network, and the handout's own Notes section states that the Windows procedure
+          &ldquo;may not be completely applicable… you cannot follow the same procedure for MAC
+          computer.&rdquo; No value was saved, so no revert was required and the machine remained
+          in its original state throughout, satisfying the instruction to &ldquo;make sure that
+          the computer is back to its original condition.&rdquo;
+        </li>
+      </ol>
+
+      <h3>Lab 1.2A — <code>ping</code> and <code>traceroute</code></h3>
+      <ol class="step-list">
+        <li>
+          <strong>Network re-verified before testing.</strong> Immediately before pinging I
+          re-read the gateway and DNS values to confirm the connection was unchanged: gateway
+          <code>10.136.15.254</code>, nameservers <code>131.125.2.25</code> and
+          <code>131.125.2.15</code>, search domain <code>kean.edu</code>, own address
+          <code>10.136.12.171</code>. Unchanged, so the recorded values were valid for every test.
+        </li>
+        <li><strong>Pinged the default gateway</strong> with <code>ping -c 4 10.136.15.254</code> (four replies, as the handout specifies).</li>
+        <li><strong>Pinged the preferred DNS server</strong> with <code>ping -c 4 131.125.2.25</code>.</li>
+        <li><strong>Tracerouted <code>www.kean.edu</code></strong> five times.</li>
+        <li><strong>Tracerouted <code>www.google.com</code></strong> five times.</li>
+      </ol>
+
+      <h3>Lab 1.2B — ARP</h3>
+      <ol class="step-list">
+        <li><strong>Displayed the options</strong> by typing bare <code>arp</code>.</li>
+        <li><strong>Listed current entries</strong> with <code>arp -a</code>.</li>
+        <li><strong>Deleted the cache</strong> with <code>sudo arp -ad</code> — run in my own Terminal, because the interactive sudo password cannot be supplied to an automated shell.</li>
+        <li><strong>Checked the table again</strong> with <code>arp -a</code>.</li>
+        <li><strong>Re-populated it</strong> with <code>ping -c 3 10.136.15.254</code>, then listed the entries once more.</li>
+      </ol>
+
+      <h3>Problems encountered and how they were handled</h3>
+      <table class="research-table">
+        <thead>
+          <tr><th>Problem</th><th>Why it occurred</th><th>How it was handled</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>traceroute www.kean.edu</code> hung past 90 seconds and never finished</td>
+            <td>The default invocation allows 64 hops with a long per-probe wait. Because no hop beyond the second responded, every remaining probe timed out and the run could not terminate early.</td>
+            <td>Re-ran it with <code>-m 15 -w 2</code> (15 hops, 2-second wait) so each run completed in a bounded time while still exposing every hop that answers. The original timed-out run is retained in my raw logs.</td>
+          </tr>
+          <tr>
+            <td>Hops 3–15 on the kean.edu path never responded</td>
+            <td><code>www.kean.edu</code> resolves to <code>webfarm.kean.edu (10.100.1.33)</code>, an RFC 1918 address inside Kean's own network. A possible explanation is that campus ACLs filter the ICMP Time-Exceeded responses traceroute depends on; this is an inference from the observation and was not verified.</td>
+            <td>Recorded the result as observed and reported the filtering only as a possible explanation, since the handout asks merely that the output be observed and reported.</td>
+          </tr>
+          <tr>
+            <td><code>networksetup -getdnsservers Wi-Fi</code> reported no DNS servers</td>
+            <td>Not an error: DNS is DHCP-assigned, so there is no manual entry to report.</td>
+            <td>Used <code>scutil --dns</code> to read the resolvers actually in effect. The negative answer doubled as evidence that the values are dynamic rather than static.</td>
+          </tr>
+          <tr>
+            <td>SSID and BSSID unavailable from the command line</td>
+            <td>macOS privacy redaction applied to WiFi identifiers.</td>
+            <td>Identified the network from the search domain, nameservers, address range and 802.1X security type, then confirmed the name visually in the GUI panel (Figure 1).</td>
+          </tr>
+          <tr>
+            <td>Temporary IPv4 change not performed</td>
+            <td>No lab-provisioned test address existed for this host on the campus network; the handout explicitly anticipates that the change may be unsavable and that its Windows steps do not map onto macOS.</td>
+            <td>I confirmed Wi-Fi was using DHCP and left it unchanged because I did not have a test IP for CougarNet. No value was saved, so no revert was needed and the machine stayed in its original condition.</td>
+          </tr>
+          <tr>
+            <td>The <code>arp -a</code> output taken immediately after <code>sudo arp -ad</code> was not captured</td>
+            <td>The deletion required an interactive sudo password in my own Terminal, so that single intermediate output did not reach the recorded log.</td>
+            <td>Reported only what was captured: the before table (22 entries) and the after table (4 entries). No &ldquo;empty table&rdquo; value is claimed, because none was recorded.</td>
+          </tr>
+          <tr>
+            <td>The re-population ping's per-packet output was not captured</td>
+            <td>It was run manually in my own Terminal alongside the sudo command.</td>
+            <td>Only the resulting 4-entry ARP table is reported as evidence; the ping's reply times are not quoted.</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
     <hr class="divider">
@@ -209,32 +467,424 @@
     <!-- ================================================================== -->
     <div class="card">
       <h2>Results and Reports</h2>
+
+      <h3>R1 — IP network configuration</h3>
+      <table class="research-table">
+        <thead><tr><th>Property</th><th>Measured value</th></tr></thead>
+        <tbody>
+          <tr><td>IPv4 address</td><td><code>10.136.12.171</code></td></tr>
+          <tr><td>Subnet mask</td><td><code>255.255.252.0</code> (<code>/22</code>, hex <code>0xfffffc00</code>)</td></tr>
+          <tr><td>Network address and range</td><td><code>10.136.12.0</code> through <code>10.136.15.255</code> (1022 usable hosts)</td></tr>
+          <tr><td>Host portion</td><td>third octet onward; mine is <code>.12.171</code></td></tr>
+          <tr><td>Broadcast address</td><td><code>10.136.15.255</code></td></tr>
+          <tr><td>Default gateway</td><td><code>10.136.15.254</code></td></tr>
+          <tr><td>DNS servers</td><td><code>131.125.2.25</code>, <code>131.125.2.15</code> (search domain <code>kean.edu</code>)</td></tr>
+          <tr><td>MAC address</td><td><span class="redacted">&lt;redacted&gt;</span> — withheld from this report</td></tr>
+          <tr><td>Assignment method</td><td>DHCP</td></tr>
+        </tbody>
+      </table>
+
+      <div class="qa-block">
+        <p class="question">What is your IP address?</p>
+        <p class="answer">
+          <code>10.136.12.171</code>, confirmed both from <code>ifconfig</code> and from the
+          TCP/IP panel in Figure 1.
+        </p>
+      </div>
+
+      <div class="qa-block">
+        <p class="question">What is your subnet mask, and what is the purpose of an IP address mask?</p>
+        <p class="answer">
+          <code>255.255.252.0</code>, shown by <code>ifconfig</code> as the hex value
+          <code>0xfffffc00</code>. The mask divides the 32-bit address into its
+          <strong>network</strong> and <strong>host</strong> parts. The host performs a bitwise
+          AND between its own address and the mask to obtain its network number, repeats the
+          operation on the destination address, and compares the two results. If they match, the
+          destination is local and is reached by resolving its IPv4 address to a MAC address with
+          ARP. If they differ, the destination is off the LAN and the packet is handed to the
+          default gateway for layer-3 routing. With this mask the network is
+          <code>10.136.12.0</code>, so any host in <code>.12</code>–<code>.15</code> is a
+          direct neighbour of mine.
+        </p>
+      </div>
+
+      <div class="qa-block">
+        <p class="question">What is the MAC address of your computer?</p>
+        <p class="answer">
+          Withheld from this report. It is readable from the <code>ether</code> line of
+          <code>ifconfig -a</code> because it is hardcoded into the network card by the
+          manufacturer, which makes it a stable identifier worth protecting.
+        </p>
+      </div>
+
+      <div class="qa-block">
+        <p class="question">What is your DNS server address, and how do you obtain it on macOS?</p>
+        <p class="answer">
+          <code>131.125.2.25</code> and <code>131.125.2.15</code>. Since
+          <code>ifconfig -a</code> does not show DNS, the address is obtained with
+          <code>scutil --dns</code>, which reports the resolvers actually in effect, or with
+          <code>networksetup getdnsservers Wi-Fi</code>, which here reported no servers and
+          therefore proved the values were supplied by DHCP.
+        </p>
+      </div>
+
+      <h3>R2 — Ping results</h3>
+      <p><strong>Default gateway <code>10.136.15.254</code></strong></p>
+      <div class="code-block">PING 10.136.15.254 (10.136.15.254): 56 data bytes
+64 bytes from 10.136.15.254: icmp_seq=0 ttl=255 time=4.679 ms
+64 bytes from 10.136.15.254: icmp_seq=1 ttl=255 time=4.332 ms
+64 bytes from 10.136.15.254: icmp_seq=2 ttl=255 time=3.284 ms
+64 bytes from 10.136.15.254: icmp_seq=3 ttl=255 time=4.945 ms
+
+--- 10.136.15.254 ping statistics ---
+4 packets transmitted, 4 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 3.284/4.310/4.945/0.631 ms</div>
+
+      <p><strong>Preferred DNS server <code>131.125.2.25</code></strong></p>
+      <div class="code-block">PING 131.125.2.25 (131.125.2.25): 56 data bytes
+64 bytes from 131.125.2.25: icmp_seq=0 ttl=123 time=4.937 ms
+64 bytes from 131.125.2.25: icmp_seq=1 ttl=123 time=6.904 ms
+64 bytes from 131.125.2.25: icmp_seq=2 ttl=123 time=3.919 ms
+64 bytes from 131.125.2.25: icmp_seq=3 ttl=123 time=3.226 ms
+
+--- 131.125.2.25 ping statistics ---
+4 packets transmitted, 4 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 3.226/4.747/6.904/1.386 ms</div>
+
+      <table class="research-table">
+        <thead><tr><th>Question</th><th>Answer from the recorded output</th></tr></thead>
+        <tbody>
+          <tr><td>Time value for all four replies (gateway)</td><td>4.679, 4.332, 3.284, 4.945 ms; average 4.310 ms; 0% loss</td></tr>
+          <tr><td>Time value for all four replies (DNS)</td><td>4.937, 6.904, 3.919, 3.226 ms; average 4.747 ms; 0% loss</td></tr>
+          <tr><td>TTL observed</td><td>255 from the gateway, 123 from the DNS server</td></tr>
+          <tr><td>What does TTL refer to?</td><td>Time To Live is the hop counter carried in the IP header. Each router decrements it by one; when it reaches zero the packet is discarded and an ICMP &ldquo;Time Exceeded&rdquo; message is returned to the sender. It exists to stop packets circulating indefinitely if a routing loop forms. The gateway's value of 255 is consistent with it being the immediate neighbour, where little or no decrement has occurred, while 123 is consistent with a device that began at 128 and has crossed roughly five routers — corroborating that the DNS server is genuinely remote rather than local.</td></tr>
+          <tr><td>How can you be sure the response is from the correct computer?</td><td>Match the responder's IP against the intended address, then cross-check independent evidence: reverse-resolve the replying IP with <code>nslookup</code> or <code>dig -x</code> to confirm the expected name, and for a local hop compare the layer-2 address in <code>arp -a</code> with the address the reply came from. I performed the ARP cross-check: the gateway <code>10.136.15.254</code> has an entry in my ARP table on <code>en0</code>. This is a <strong>consistency check</strong> showing that the observed data agree with one another; it is not proof of the responder's identity, because neither ICMP nor ARP authenticates the sender.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>R3 — Traceroute results</h3>
+
+      <p><strong>Target 1: <code>www.kean.edu</code></strong>, resolving to <code>webfarm.kean.edu (10.100.1.33)</code>. Five runs were performed.</p>
+      <div class="code-block">$ traceroute -m 15 -w 2 www.kean.edu
+traceroute to webfarm.kean.edu (10.100.1.33), 15 hops max, 40 byte packets
+ 1  10.136.15.254 (10.136.15.254)  3.680 ms  3.047 ms  4.915 ms
+ 2  10.0.6.26 (10.0.6.26)          2.853 ms  3.120 ms  2.875 ms
+ 3  * * *
+ 4  * * *          … (identical through hop 15)</div>
+      <table class="research-table">
+        <thead><tr><th>Run</th><th>Hops that answered</th><th>Slowest reading on a responding hop (ms)</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>2 of 15</td><td>hop 1 — 4.915</td></tr>
+          <tr><td>2</td><td>2 of 15</td><td>hop 2 — 3.951</td></tr>
+          <tr><td>3</td><td>2 of 15</td><td>hop 1 — 5.944</td></tr>
+          <tr><td>4</td><td>2 of 15</td><td>hop 1 — 4.116</td></tr>
+          <tr><td>5</td><td>2 of 15</td><td>hop 1 — 3.568</td></tr>
+        </tbody>
+      </table>
+      <div class="qa-block">
+        <p class="question">How many actual intermediate hops?</p>
+        <p class="answer">
+          Two nodes responded in every run: the default gateway (hop 1) and the Kean core router
+          <code>10.0.6.26</code> (hop 2). The destination itself never replied, so hops 3–15
+          returned <code>* * *</code> throughout.
+        </p>
+      </div>
+
+      <div class="qa-block">
+        <p class="question">Which intermediate node takes the longest time?</p>
+        <p class="answer">
+          Hop 1, the default gateway, peaking at <strong>5.944 ms</strong> in run 3. The second
+          hop peaked at 3.951 ms.
+        </p>
+      </div>
+
+      <div class="qa-block">
+        <p class="question">Do you see any difference in the intermediate nodes between the five routes?</p>
+        <p class="answer">
+          No difference was observed — the same two hops appeared in the same order on all five
+          runs. <strong>Observation:</strong> hops 3–15 returned no response in any run and the
+          destination never replied. <strong>Possible explanation:</strong> the target is an
+          internal RFC 1918 address and campus ACLs may filter the ICMP Time-Exceeded responses
+          needed to expose the remaining hops. This was not verified from inside the campus
+          network.
+        </p>
+      </div>
+
+      <p style="margin-top:1.2rem;"><strong>Target 2: <code>www.google.com</code></strong>. Resolved to <code>142.251.156.119</code> in runs 1–3 and <code>142.251.155.119</code> in runs 4–5. Five runs were performed.</p>
+      <table class="research-table">
+        <thead>
+          <tr><th>Hop</th><th>Node</th><th>r1</th><th>r2</th><th>r3</th><th>r4</th><th>r5</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><code>10.136.15.254</code> — CougarNet gateway</td><td>4.005</td><td>3.909</td><td>4.514</td><td>6.295</td><td>3.855</td></tr>
+          <tr><td>2</td><td><code>10.0.6.26</code> — Kean core</td><td>3.525</td><td>2.961</td><td>5.571</td><td>3.092</td><td>3.848</td></tr>
+          <tr><td>3</td><td><code>10.0.6.18</code> — Kean border</td><td>2.258</td><td>3.050</td><td>3.800</td><td>2.558</td><td>2.711</td></tr>
+          <tr><td>4</td><td><code>209.120.154.145</code> — GTT New York (<code>cr3-nyc12</code>)</td><td>4.281</td><td>3.991</td><td>5.671</td><td>5.369</td><td>4.041</td></tr>
+          <tr><td>5</td><td><code>213.200.112.218</code> — GTT Washington (<code>cr3-was1</code>)</td><td>9.375</td><td>9.198</td><td>9.944</td><td><strong>10.625</strong></td><td>9.514</td></tr>
+          <tr><td>6</td><td><code>72.14.211.110</code> — Google edge</td><td>9.836</td><td><strong>18.752</strong></td><td>9.388</td><td>9.296</td><td>9.088</td></tr>
+          <tr><td>7</td><td><code>142.251.155/156.119</code> — destination</td><td>10.605</td><td>12.001</td><td>10.688</td><td>10.135</td><td>10.338</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:0.7rem; font-size:0.9rem; color:var(--text-muted);">
+        Values are the highest of the three probes recorded at each hop, in milliseconds.
+      </p>
+
+      <div class="qa-block">
+        <p class="question">How many actual intermediate hops?</p>
+        <p class="answer">
+          Seven hops in total, of which six are intermediate; hop 7 is the destination. The same
+          seven-hop sequence appeared in all five runs.
+        </p>
+      </div>
+
+      <div class="qa-block">
+        <p class="question">Which intermediate node takes the longest time?</p>
+        <p class="answer">
+          Hop 6 (<code>72.14.211.110</code>) produced the slowest single reading of the entire
+          test at <strong>18.752 ms</strong> in run 2. Among nodes that responded consistently,
+          hop 5 (the GTT Washington router) was the slowest at 9.0–10.6 ms on every run, while
+          hop 4 (GTT New York) was the fastest of the longhaul hops.
+        </p>
+      </div>
+
+      <div class="qa-block">
+        <p class="question">Do you see any difference in the intermediate nodes between the five routes?</p>
+        <p class="answer">
+          Two differences were <strong>observed</strong>. First, the resolved destination address
+          changed from <code>142.251.156.119</code> to <code>142.251.155.119</code> partway
+          through the five runs; a <strong>possible explanation</strong> is DNS load balancing
+          selecting a different Google frontend. Second, hop 6 answered only one of its three
+          probes in runs 1, 2, 3 and 5, returning <code>* *</code> on the other two;
+          <strong>possible explanations</strong> are per-packet load balancing or ICMP
+          rate-limiting on that router. The hop sequence itself was otherwise identical across
+          all five runs. Both explanations are inferences drawn from the timings and were not
+          confirmed independently.
+        </p>
+      </div>
+
+      <h3>Network topology drawn from the recorded routes</h3>
+
+      <p style="margin-top:1.2rem;"><strong>Figure 2.</strong> Topology for <code>www.kean.edu</code>, drawn from the five recorded runs. Only two hops responded in every run.</p>
+      <svg class="topo-svg" viewBox="0 0 700 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Topology diagram to www.kean.edu: Mac to gateway to Kean core, then filtered hops to webfarm.kean.edu">
+        <defs>
+          <marker id="arw1" markerWidth="9" markerHeight="9" refX="6" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g color="#9aa0b5">
+          <!-- source -->
+          <rect x="60" y="20" width="560" height="56" rx="9" fill="#241b3d" stroke="#8b5cf6" stroke-width="2"/>
+          <text x="80" y="44" fill="#e8e2ff" font-size="15" font-weight="600" font-family="sans-serif">Source — my MacBook Pro (10.136.12.171)</text>
+          <text x="80" y="63" fill="#a89ec9" font-size="12" font-family="sans-serif">CougarNet Wi-Fi · MAC redacted</text>
+
+          <line x1="340" y1="76" x2="340" y2="104" stroke="#9aa0b5" stroke-width="2" marker-end="url(#arw1)"/>
+          <text x="352" y="96" fill="#8f86ad" font-size="11" font-family="sans-serif">ARP resolves gateway IP → MAC (layer 3 → layer 2)</text>
+
+          <!-- hop 1 -->
+          <rect x="60" y="110" width="560" height="56" rx="9" fill="#12261f" stroke="#22c55e" stroke-width="2"/>
+          <text x="80" y="134" fill="#d7ffe8" font-size="15" font-weight="600" font-family="sans-serif">Hop 1 — Default gateway 10.136.15.254</text>
+          <text x="80" y="153" fill="#8fd9b0" font-size="12" font-family="sans-serif">2.5–5.9 ms · TTL 255 in ping · MAC redacted · layer 3 routing out of the LAN</text>
+
+          <line x1="340" y1="166" x2="340" y2="194" stroke="#9aa0b5" stroke-width="2" marker-end="url(#arw1)"/>
+
+          <!-- hop 2 -->
+          <rect x="60" y="200" width="560" height="56" rx="9" fill="#12261f" stroke="#22c55e" stroke-width="2"/>
+          <text x="80" y="224" fill="#d7ffe8" font-size="15" font-weight="600" font-family="sans-serif">Hop 2 — Kean core router 10.0.6.26</text>
+          <text x="80" y="243" fill="#8fd9b0" font-size="12" font-family="sans-serif">2.4–4.0 ms · campus backbone · last hop to answer</text>
+
+          <line x1="340" y1="256" x2="340" y2="284" stroke="#9aa0b5" stroke-width="2" marker-end="url(#arw1)"/>
+
+          <!-- filtered -->
+          <rect x="60" y="290" width="560" height="56" rx="9" fill="#2b1519" stroke="#ef4444" stroke-width="2" stroke-dasharray="7 5"/>
+          <text x="80" y="314" fill="#ffd9d9" font-size="15" font-weight="600" font-family="sans-serif">Hops 3–15 — * * * (no response)</text>
+          <text x="80" y="333" fill="#e3a3a3" font-size="12" font-family="sans-serif">Hops 3–15 never replied — possible cause: ICMP filtering (not verified)</text>
+
+          <line x1="340" y1="346" x2="340" y2="374" stroke="#9aa0b5" stroke-width="2" marker-end="url(#arw1)"/>
+
+          <!-- dest -->
+          <rect x="60" y="380" width="560" height="56" rx="9" fill="#2a2213" stroke="#f59e0b" stroke-width="2"/>
+          <text x="80" y="404" fill="#ffedcc" font-size="15" font-weight="600" font-family="sans-serif">Destination — webfarm.kean.edu (10.100.1.33)</text>
+          <text x="80" y="423" fill="#e0bd85" font-size="12" font-family="sans-serif">RFC 1918 internal address · never replied · 2 visible intermediate hops</text>
+        </g>
+      </svg>
+
+      <p style="margin-top:1.4rem;"><strong>Figure 3.</strong> Topology for <code>www.google.com</code>, drawn from the five recorded runs — 5 runs, same 7-hop sequence.</p>
+      <svg class="topo-svg" viewBox="0 0 700 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Topology diagram to www.google.com through gateway, Kean core and border, GTT New York and Washington, Google edge, to destination">
+        <defs>
+          <marker id="arw2" markerWidth="9" markerHeight="9" refX="6" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g color="#9aa0b5">
+          <rect x="45" y="14" width="610" height="50" rx="9" fill="#241b3d" stroke="#8b5cf6" stroke-width="2"/>
+          <text x="63" y="36" fill="#e8e2ff" font-size="14" font-weight="600" font-family="sans-serif">Source — my MacBook Pro (10.136.12.171)</text>
+          <text x="63" y="54" fill="#a89ec9" font-size="11" font-family="sans-serif">CougarNet Wi-Fi · MAC redacted</text>
+
+          <line x1="350" y1="64" x2="350" y2="84" stroke="#9aa0b5" stroke-width="2" marker-end="url(#arw2)"/>
+
+          <rect x="45" y="88" width="610" height="50" rx="9" fill="#12261f" stroke="#22c55e" stroke-width="2"/>
+          <text x="63" y="110" fill="#d7ffe8" font-size="14" font-weight="600" font-family="sans-serif">Hop 1 — Gateway 10.136.15.254 (CougarNet)</text>
+          <text x="63" y="128" fill="#8fd9b0" font-size="11" font-family="sans-serif">max 6.295 ms · MAC redacted · layer 3 forwarding off the LAN</text>
+
+          <line x1="350" y1="138" x2="350" y2="158" stroke="#9aa0b5" stroke-width="2" marker-end="url(#arw2)"/>
+
+          <rect x="45" y="162" width="610" height="50" rx="9" fill="#12261f" stroke="#22c55e" stroke-width="2"/>
+          <text x="63" y="184" fill="#d7ffe8" font-size="14" font-weight="600" font-family="sans-serif">Hop 2 — Kean core 10.0.6.26</text>
+          <text x="63" y="202" fill="#8fd9b0" font-size="11" font-family="sans-serif">max 5.571 ms · campus backbone</text>
+
+          <line x1="350" y1="212" x2="350" y2="232" stroke="#9aa0b5" stroke-width="2" marker-end="url(#arw2)"/>
+
+          <rect x="45" y="236" width="610" height="50" rx="9" fill="#12261f" stroke="#22c55e" stroke-width="2"/>
+          <text x="63" y="258" fill="#d7ffe8" font-size="14" font-weight="600" font-family="sans-serif">Hop 3 — Kean border 10.0.6.18</text>
+          <text x="63" y="276" fill="#8fd9b0" font-size="11" font-family="sans-serif">max 3.800 ms · campus egress — last internal hop</text>
+
+          <line x1="350" y1="286" x2="350" y2="306" stroke="#9aa0b5" stroke-width="2" marker-end="url(#arw2)"/>
+
+          <rect x="45" y="310" width="610" height="50" rx="9" fill="#0d2137" stroke="#3b82f6" stroke-width="2"/>
+          <text x="63" y="332" fill="#d6e8ff" font-size="14" font-weight="600" font-family="sans-serif">Hop 4 — 209.120.154.145 (GTT New York, cr3-nyc12)</text>
+          <text x="63" y="350" fill="#8fb8ea" font-size="11" font-family="sans-serif">max 5.671 ms · transit ISP enters here</text>
+
+          <line x1="350" y1="360" x2="350" y2="380" stroke="#9aa0b5" stroke-width="2" marker-end="url(#arw2)"/>
+
+          <rect x="45" y="384" width="610" height="50" rx="9" fill="#0d2137" stroke="#3b82f6" stroke-width="2"/>
+          <text x="63" y="406" fill="#d6e8ff" font-size="14" font-weight="600" font-family="sans-serif">Hop 5 — 213.200.112.218 (GTT Washington, cr3-was1)</text>
+          <text x="63" y="424" fill="#8fb8ea" font-size="11" font-family="sans-serif">max 10.625 ms · slowest consistent intermediate node</text>
+
+          <line x1="350" y1="434" x2="350" y2="454" stroke="#9aa0b5" stroke-width="2" marker-end="url(#arw2)"/>
+
+          <rect x="45" y="458" width="610" height="50" rx="9" fill="#33131a" stroke="#ef4444" stroke-width="2"/>
+          <text x="63" y="480" fill="#ffd9d9" font-size="14" font-weight="600" font-family="sans-serif">Hop 6 — 72.14.211.110 (Google edge)</text>
+          <text x="63" y="498" fill="#e8a3a3" font-size="11" font-family="sans-serif">peak 18.752 ms — slowest reading; often * * on 2 of 3 probes</text>
+
+          <line x1="350" y1="508" x2="350" y2="528" stroke="#9aa0b5" stroke-width="2" marker-end="url(#arw2)"/>
+
+          <rect x="45" y="532" width="610" height="50" rx="9" fill="#2a2213" stroke="#f59e0b" stroke-width="2"/>
+          <text x="63" y="554" fill="#ffedcc" font-size="14" font-weight="600" font-family="sans-serif">Hop 7 (destination) — 142.251.155/156.119</text>
+          <text x="63" y="572" fill="#e0bd85" font-size="11" font-family="sans-serif">max 12.001 ms · destination address differed between runs</text>
+
+          <text x="45" y="614" fill="#8f86ad" font-size="11" font-family="sans-serif">Hop timings = highest of the three probes recorded per hop, across the five runs.</text>
+        </g>
+      </svg>
+
+      <div class="legend">
+        <span><span class="swatch" style="background:#8b5cf6"></span> My host</span>
+        <span><span class="swatch" style="background:#22c55e"></span> Campus / LAN</span>
+        <span><span class="swatch" style="background:#3b82f6"></span> Transit ISP (GTT)</span>
+        <span><span class="swatch" style="background:#ef4444"></span> Slowest / filtered hop</span>
+        <span><span class="swatch" style="background:#f59e0b"></span> Destination</span>
+      </div>
+
+      <h3 style="margin-top:1.6rem;">R4 — ARP results</h3>
+      <p><strong>Which option displays the current ARP entries?</strong> <code>arp -a</code>, shown in the usage output below.</p>
+      <div class="code-block">$ arp
+usage: arp [-n] [-i interface] hostname
+       arp [-n] [-i interface] [-l] -a
+       arp -d hostname [pub] [ifscope interface]
+       arp -d [-i interface] -a
+       arp -s hostname ether_addr [temp] [reject] [blackhole] [pub [only]] [ifscope interface]
+       arp -f filename</div>
+
       <p>
-        The command manual and network tools in this lab connect several parts of
-        TCP/IP communication. An <strong>IP address</strong> identifies a device on an
-        IP network, the <strong>subnet mask</strong> distinguishes the local network
-        from host addresses, and the <strong>default gateway</strong> forwards traffic
-        to other networks. <strong>DNS</strong> provides the IP address associated with
-        a host name. <strong>ARP</strong> resolves a local IPv4 address to a hardware
-        address, while <strong>ping</strong> and <strong>traceroute</strong> provide
-        different views of reachability and the path to a destination.
+        The raw <code>arp -a</code> table is withheld from this report. Neighbouring devices are
+        summarised by count only, and every MAC address — my own, the gateway's, and all
+        neighbours' — is redacted, including octets written without a leading zero.
+      </p>
+
+      <table class="research-table">
+        <thead>
+          <tr><th>Observation</th><th>Before deletion</th><th>After <code>sudo arp -ad</code> + ping</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Total cache entries</td>
+            <td><strong>22</strong></td>
+            <td><strong>4</strong> <em>(captured 16:51:32)</em></td>
+          </tr>
+          <tr>
+            <td>Neighbour devices on the LAN</td>
+            <td>20 unicast neighbours</td>
+            <td>2 unicast neighbours</td>
+          </tr>
+          <tr>
+            <td>Default gateway <code>10.136.15.254</code></td>
+            <td>present</td>
+            <td><strong>present again</strong></td>
+          </tr>
+          <tr>
+            <td>Permanent mDNS entry (<code>224.0.0.251</code>)</td>
+            <td>present</td>
+            <td>present (not removed by <code>arp -ad</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:1rem;"><strong>Missing observation.</strong> The literal
+        <code>arp -a</code> output taken <em>immediately</em> after <code>sudo arp -ad</code> —
+        the expected empty or near-empty table — was not captured. No &ldquo;empty table&rdquo; is
+        therefore reported as a measured result. Likewise, the per-packet output of the
+        re-population ping was not captured; only the resulting 4-entry table is reported. These
+        are the two evidence gaps in this report.</p>
+
+      <div class="qa-block">
+        <p class="question">Did the gateway entry reappear?</p>
+        <p class="answer">
+          <strong>Yes.</strong> The cache fell from <strong>22 entries to 4</strong>, which is
+          evidence that the <code>-d</code> option took effect, and after the ping the gateway
+          <code>10.136.15.254</code> was back in the table carrying the <em>same</em> layer-2
+          address it had before the flush. That match is a <strong>consistency check</strong>: it
+          shows the same device answered the ARP request across the cache clear and is consistent
+          with the address having been genuinely re-resolved rather than left stale. It is
+          <strong>not proof of the responder's identity</strong>, because ARP has no
+          authentication mechanism, so a single matching address cannot by itself exclude a host
+          impersonating the gateway. The two remaining neighbours re-appeared from background
+          traffic, exactly the situation the handout warns about (&ldquo;if you have browser
+          running in the background, you won't be able to delete all entries&rdquo;), which is why
+          the table is not literally empty. The permanent mDNS entry is never removed by
+          <code>arp -ad</code>.
+        </p>
+      </div>
+
+      <div class="qa-block">
+        <p class="question">Why did this work at layer 2?</p>
+        <p class="answer">
+          Because <code>10.136.15.254</code> and <code>10.136.12.171</code> fall inside the same
+          <code>/22</code> network (<code>10.136.12.0</code>), the gateway is a direct neighbour:
+          no routing is required, the IPv4 address is resolved to a MAC address by ARP, and the
+          frame is delivered directly. Had the gateway sat on a different network, its MAC address
+          would never have appeared in my cache at all, because ARP operates only within a single
+          broadcast domain.
+        </p>
+      </div>
+
+      <h3 style="margin-top:1.6rem;">Conclusion</h3>
+      <p>
+        The concepts described in the lab's introduction were all observable acting at once on a
+        live network. My address <code>10.136.12.171</code> under mask
+        <code>255.255.252.0</code> placed me in <code>10.136.12.0/22</code>, and that one
+        calculation separated the two behaviours seen throughout: hosts inside the range were
+        reachable purely through ARP, populating a 22-entry cache that could be cleared and
+        watched rebuild, while everything outside it — the DNS server, Kean's own web farm,
+        Google — required handing packets to <code>10.136.15.254</code> and letting layer-3
+        routing carry them.
       </p>
       <p>
-        <strong>Status: measurements pending.</strong> Following the lab's own rule —
-        <em>do not report a value unless it appears in your own output or
-        screenshots</em> — no measured values are published on this page yet. The
-        following will be summarized once the lab work is verified against my own
-        output:
+        The two traceroute targets made the contrast concrete. <code>www.kean.edu</code> stayed
+        inside the campus, and only two intermediate hops were visible in all five runs, whereas
+        <code>www.google.com</code> exposed a stable seven-hop path out through Kean's border
+        into GTT's New York and Washington routers before reaching Google. The ping tests showed
+        the same asymmetry from another angle: a TTL of 255 from the immediately adjacent gateway
+        against 123 from the remote DNS server.
       </p>
-      <ul class="pending-list">
-        <li>The Mac's Cougar-Net configuration (measured values)</li>
-        <li>Whether the selected hosts responded</li>
-        <li>How the routes differed</li>
-        <li>How the ARP cache changed</li>
-      </ul>
-      <p style="margin-top: 1rem;">
-        <strong>Conclusion:</strong> to be written after the measured values are
-        entered and checked against my own lab work.
+      <p>
+        The practical lesson for securing a network is that layer 2 and layer 3 are separate
+        attack surfaces. Layer-3 filtering — ACLs or firewalls — is the most likely reason the
+        internal path to <code>10.100.1.33</code> stayed hidden, which limited my traceroute of
+        Kean's internal topology. Layer 2 is comparatively exposed: ARP entries are trivially
+        flushed and rebuilt, and because ARP has no authentication, a matching address is only a
+        consistency check and cannot by itself prove which device answered. That is why these
+        commands are prerequisites for the defensive work later in this course — monitoring the
+        ARP cache and knowing the expected neighbours is the first step toward detecting address
+        spoofing.
       </p>
     </div>
 
@@ -242,22 +892,68 @@
 
     <!-- ================================================================== -->
     <div class="card">
-      <h2>References</h2>
+      <h2>Reference and Acknowledgement</h2>
       <p>
-        CPS 3498, &ldquo;Lab 1: Identity and Security,&rdquo; course laboratory
-        handout, 2026. The macOS <code>ifconfig</code> manual page was opened with the
-        command <code>man ifconfig</code>.
+        <strong>Sources</strong>
+      </p>
+      <ul class="pending-list">
+        <li>CPS 3498, &ldquo;Lab 1: Identity and Security,&rdquo; course laboratory handout, and the Laboratory Report Template, 2026.</li>
+        <li>macOS <code>ifconfig(8)</code> manual page, opened with <code>man ifconfig</code>.</li>
+        <li>macOS <code>arp</code> usage output, <code>scutil --dns</code>, <code>route(8)</code>, and <code>traceroute</code> output as captured during the session.</li>
+        <li>System Settings → Network → Wi-Fi → Details → TCP/IP (GUI cross-check of the DHCP configuration), shown in Figure 1.</li>
+      </ul>
+      <p>
+        <strong>Acknowledgement of assistance</strong>
       </p>
       <p>
-        <strong>Acknowledgement:</strong> ChatGPT assisted with organizing and editing
-        this report draft. The network measurements and conclusions must be checked
-        against my own lab work.
+        I acknowledge assistance from <strong>OpenCode</strong>, an AI coding assistant, in
+        preparing this report.
+      </p>
+      <p>
+        OpenCode ran the automated diagnostics on my machine. It executed the read-only
+        command-line steps of the procedure and captured their output: <code>man ifconfig</code>,
+        <code>ifconfig</code>, <code>ifconfig -a</code>, <code>scutil --dns</code>,
+        <code>networksetup -getdnsservers</code>, <code>route -n get default</code>, both
+        <code>ping</code> tests, all ten <code>traceroute</code> runs, the <code>arp</code> usage
+        listing, and the <code>arp -a</code> tables recorded before and after the cache deletion.
+        It also helped draft and structure this report according to the provided template,
+        organised the recorded data into the tables, drew the two topology diagrams from the
+        traceroute output, and edited the wording.
+      </p>
+      <p>
+        The steps I performed and confirmed personally are: opening System Settings → Network →
+        Wi-Fi → Details → TCP/IP and confirming that <strong>Configure IPv4 was set to
+        &ldquo;Using DHCP&rdquo;</strong> (Figure 1, captured by me);
+        <strong>leaving the temporary IPv4 change unattempted</strong> because I did not have a
+        test IP for CougarNet; and running <strong><code>sudo arp -ad</code> and the
+        re-population ping in my own Terminal</strong>, where the interactive sudo password was
+        required. I also supplied the report details of student, course, instructor, date and
+        location.
+      </p>
+      <p>
+        I did not personally execute every command shown in this report — the command-line
+        diagnostics listed above were run by OpenCode. The values reported here are transcribed
+        from output captured during the session, and where an observation was not captured I
+        have said so rather than reconstruct it. I remain responsible for the content of this
+        report.
+      </p>
+      <p>
+        <strong>Redaction disclosure</strong>
+      </p>
+      <p>
+        My device's MAC address, the default gateway's MAC address and the MAC addresses of all
+        neighbouring devices are withheld, including forms in which an octet is written without
+        its leading zero. The BSSID and the raw <code>arp -a</code> table are withheld, and
+        neighbouring devices are summarised by count only. No public or WAN address appears in
+        this report. Private RFC 1918 addresses are shown because the lab procedure requires
+        recording them and they are not publicly routable. The network name <em>CougarNet</em> is
+        retained because it is broadcast openly to anyone in range and identifies no hardware.
       </p>
     </div>
   </main>
 
   <footer>
-    <p>&copy; 2026 Joselyn | Information Technology | Kean University</p>
+    <p>© 2026 Joselyn | Information Technology | Kean University</p>
   </footer>
 
   <!-- Theme Switcher -->
@@ -285,7 +981,7 @@
         <img class="chatbox-avatar" src="assets/img/dawn.png" alt="Mission Comms avatar" width="34" height="34" onerror="this.style.display='none'">
         <h3>Mission Comms</h3>
       </div>
-      <button class="chatbox-close" aria-label="Close chat">&times;</button>
+      <button class="chatbox-close" aria-label="Close chat">×</button>
     </div>
     <div class="chatbox-messages"></div>
     <div class="chatbox-input-area">
@@ -305,7 +1001,7 @@
         <h3>Dawn</h3>
         <span class="dp-panel-avatar-status" id="dp-panel-avatar-status"></span>
       </div>
-      <button class="dp-panel-close" aria-label="Close digital person">&times;</button>
+      <button class="dp-panel-close" aria-label="Close digital person">×</button>
     </div>
     <div class="dp-panel-messages" id="dp-panel-messages"></div>
     <div class="dp-panel-input-area">
@@ -319,5 +1015,6 @@
   <script src="assignment-knowledge.js"></script>
   <script src="script.js"></script>
   <script src="digital-person.js"></script>
+  <script src="music.js"></script>
 </body>
 </html>

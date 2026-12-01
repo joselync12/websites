@@ -41,19 +41,21 @@
       title: 'Lab 1: Identity and Security',
       source: 'lab1-identity-security.html',
       keywords: ['lab 1', 'lab1', 'assignment 1', 'assignment one', 'identity and security',
-        'ifconfig', 'subnet mask', 'default gateway', 'traceroute', 'arp', 'cougar-net'],
+        'ifconfig', 'subnet mask', 'default gateway', 'traceroute', 'arp', 'cougarnet', 'cougar-net'],
       answer:
         'Lab 1 (Assignment 1) examines network settings and reachability. It was done on a ' +
-        '13-inch MacBook Pro (2020) running macOS Sequoia 15.7.4, between the Kean Green Lane ' +
-        'Building and Elizabeth, on the Cougar-Net and home Wi-Fi networks. The lab ' +
-        'opens the macOS manual with "man ifconfig" and relates the IP address, subnet mask, ' +
-        'default gateway, DNS, ARP, ping, and traceroute to how traffic travels. Source: lab1-identity-security.html',
+        '13-inch MacBook Pro (2020) running macOS Sequoia 15.7.4, on the CougarNet campus ' +
+        'Wi-Fi network at Kean University. The lab opens the macOS manual with "man ifconfig" ' +
+        'and relates the IP address, subnet mask, default gateway, DNS, ARP, ping, and ' +
+        'traceroute to how traffic travels. Source: lab1-identity-security.html',
       more:
-        'Important status note: the report is explicitly marked "in progress" — following the ' +
-        'lab\'s rule of reporting only values seen in its own output, no measured values are ' +
-        'published yet (pending items: the Mac\'s Cougar-Net configuration, host reachability, ' +
-        'route differences, and ARP cache changes). The upstream ISP was not identified in the ' +
-        'available information. Source: lab1-identity-security.html'
+        'The page publishes the actual measured output: the ifconfig IP configuration, ping ' +
+        'round-trip times and TTL values, five traceroute runs each to www.kean.edu and ' +
+        'www.google.com, and the ARP cache cleared with "sudo arp -ad" and re-populated. It ' +
+        'also includes two topology diagrams drawn from those routes and a table of the ' +
+        'problems encountered and how they were handled. All MAC addresses, the raw ARP table ' +
+        'and identifying network details are redacted from the public page. Source: ' +
+        'lab1-identity-security.html'
     },
 
     /* ---------- Assignment 2 ---------- */
@@ -192,11 +194,14 @@
       answer:
         'Assignment 8 is the feature you are using: an AI assistant for this existing site. It ' +
         'does three things: (1) natural-language website controls — type commands like "change ' +
-        'theme to blue", "increase text size", "go to cybersecurity", "reset appearance", or ' +
-        '"play the training video" and it acts directly; (2) a cybersecurity learning assistant ' +
-        'grounded in this project\'s actual assignment materials; (3) a clearly labeled SIMULATED ' +
-        'Security Monitoring Dashboard (security-dashboard.html) with sample login attempts, ' +
-        'suspicious IPs, detected attacks, and a threat level. Source: Assignment 8 (this site)',
+        'theme to blue", "increase text size", "go to cybersecurity", "reset appearance", ' +
+        '"play the training video", or "play music" and it acts directly; (2) a cybersecurity ' +
+        'learning assistant grounded in this project\'s actual assignment materials; (3) a ' +
+        'clearly labeled SIMULATED Security Monitoring Dashboard (security-dashboard.html) with ' +
+        'sample login attempts, suspicious IPs, detected attacks, and a threat level — plus a ' +
+        '"Run Live Demo" button that replays a scripted attack in real time (counters tick, ' +
+        'events stream into the table, and the threat level climbs from LOW to HIGH). ' +
+        'Source: Assignment 8 (this site)',
       more:
         'Design choices worth knowing: website controls and knowledge answers run locally in your ' +
         'browser (no key in the page), general questions still go through the secure Cloudflare ' +
@@ -265,6 +270,30 @@
         'the floating panel shows it site-wide, and speech recognition on her mic shares a global ' +
         'guard so only one microphone can be active at a time across the chatbox and panels. ' +
         'Source: digital-person.js'
+    },
+
+    /* ---------- Ambient music player ---------- */
+    {
+      id: 'music-player',
+      title: 'Galaxy Radio music player (6 genres)',
+      source: 'music.js',
+      keywords: ['music', 'song', 'ambient', 'music player', 'background music',
+        'galaxy ambient', 'galaxy radio', 'genre', 'skip song', 'next genre',
+        'lofi', 'lo-fi', 'synthwave', 'chiptune', 'jazz', 'classical', 'volume slider'],
+      answer:
+        'The site has a floating 🎵 music player on every page called "Galaxy Radio". Say or ' +
+        'type "play music" / "pause music" to control it, "next genre" or "skip" to cycle to the ' +
+        'next style, or "play jazz" / "play synthwave" to jump straight to one. You can also pick ' +
+        'a genre from the dropdown in the panel. Six genres are available: Ambient, Lo-fi, ' +
+        'Synthwave, Chiptune, Jazz and Classical. Everything is synthesized live in your browser ' +
+        'with the Web Audio API — no audio files are downloaded or streamed, so there is nothing ' +
+        'to break and no copyright issue. Source: music.js',
+      more:
+        'Details: each genre has its own chord progression, tempo, waveform set, filter cutoff ' +
+        'and delay character, so they sound clearly different. The chosen genre and the volume ' +
+        'slider are remembered across pages (localStorage), the music ducks quietly while Dawn ' +
+        'speaks, goes fully silent while a microphone is listening, and playback stops when you ' +
+        'navigate because browsers restart audio on each page load. Source: music.js'
     },
 
     /* ---------- The assistant itself ---------- */

@@ -18,89 +18,14 @@ function dpSaveAvatar(dataUrl) {
   try { window.dispatchEvent(new Event('dp-avatar-changed')); } catch (e) { /* ignore */ }
 }
 
-/* --- Shared: attach speech recognition to a mic button --- */
+/* --- Shared: attach speech recognition to a mic button ---
+   All mic logic (permission pre-check, friendly errors, fresh
+   recognition per session, single-mic guard) lives in script.js's
+   createMicController so every microphone behaves identically. */
 function dpSetupMic(micBtn, inputEl, statusEl, onTranscript) {
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
   if (!micBtn) return null;
-
-  if (!SpeechRecognition) {
-    micBtn.disabled = true;
-    micBtn.title = 'Speech recognition is not supported in this browser';
-    return null;
-  }
-
-  let recognition = null;
-  let isListening = false;
-
-  const setStatus = (m) => { if (statusEl) statusEl.textContent = m || ''; };
-
-  recognition = new SpeechRecognition();
-  recognition.lang = 'en-US';
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
-  if (typeof registerRecognition === 'function') registerRecognition(recognition);
-
-  recognition.onstart = () => {
-    isListening = true;
-    micBtn.classList.add('listening');
-    setStatus('Listening...');
-  };
-
-  recognition.onresult = (event) => {
-    const transcript = event.results[0][0].transcript.trim();
-    if (transcript) {
-      if (inputEl) inputEl.value = transcript;
-      setStatus(`Heard: "${transcript}"`);
-      onTranscript(transcript);
-    }
-  };
-
-  recognition.onerror = (event) => {
-    // 'aborted' = stopped by the shared mic guard when another mic took over
-    if (event.error !== 'aborted') {
-      setStatus(`Microphone error: ${event.error}`);
-    }
-    isListening = false;
-    micBtn.classList.remove('listening');
-  };
-
-  recognition.onend = () => {
-    isListening = false;
-    micBtn.classList.remove('listening');
-    if (statusEl && statusEl.textContent === 'Listening...') {
-      setStatus('');
-    }
-  };
-
-  micBtn.addEventListener('click', () => {
-    if (isListening) {
-      recognition.stop();
-      return;
-    }
-
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
-
-    // Stop any other mic first (only one recognition can run at a time)
-    if (typeof stopOtherRecognitions === 'function') stopOtherRecognitions(recognition);
-
-    try {
-      recognition.start();
-    } catch (error) {
-      // Another instance may still be stopping — retry once shortly after
-      setTimeout(() => {
-        try {
-          recognition.start();
-        } catch (err) {
-          setStatus('Could not start microphone.');
-        }
-      }, 150);
-    }
-  });
-
-  return recognition;
+  if (typeof createMicController !== 'function') return null;
+  return createMicController(micBtn, inputEl, statusEl, onTranscript);
 }
 
 /* ============================================

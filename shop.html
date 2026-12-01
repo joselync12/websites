@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joselyn | Campus Tech Shop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="purple">
+  <div class="starfield"></div>
+
+  <!-- Nebula clouds -->
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+  <div class="nebula nebula-3"></div>
+
+  <!-- PokeAPI Official Artwork Sprites -->
+  <div class="pokemon-container pokemon-altaria">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/334.png" alt="Altaria" width="80" height="80">
+    <div class="cloud-puff cloud-puff-1"></div>
+    <div class="cloud-puff cloud-puff-2"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-sylveon">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/700.png" alt="Sylveon" width="70" height="70">
+    <div class="sparkle sparkle-1"></div>
+    <div class="sparkle sparkle-2"></div>
+    <div class="sparkle sparkle-3"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-milotic">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/350.png" alt="Milotic" width="90" height="50">
+    <div class="shimmer shimmer-1"></div>
+    <div class="shimmer shimmer-2"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-arceus">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/493.png" alt="Arceus" width="85" height="85">
+  </div>
+
+  <div class="pokemon-container pokemon-deoxys">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/386.png" alt="Deoxys" width="75" height="75">
+  </div>
+
+  <div class="pokemon-container pokemon-jirachi">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/385.png" alt="Jirachi" width="60" height="60">
+  </div>
+
+  <div class="pokemon-container pokemon-mew">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/151.png" alt="Mew" width="55" height="55">
+  </div>
+
+  <!-- Shooting stars -->
+  <div class="shooting-star shooting-star-1"></div>
+  <div class="shooting-star shooting-star-2"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Joselyn</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="interests.html">Tech Interests</a></li>
+        <li><a href="cybersecurity.html">Cybersecurity</a></li>
+        <li><a href="threat-model.html">Threat Model</a></li>
+        <li><a href="secure-architecture.html">Secure Architecture</a></li>
+        <li><a href="auth-access.html">Auth & Access</a></li>
+        <li><a href="digital-person.html">AI Digital Person</a></li>
+        <li><a href="phishing-detection.html">Phishing Detection</a></li>
+        <li><a href="ai-research.html">AI Research</a></li>
+        <li><a href="dos-ddos-research.html">DoS / DDoS Research</a></li>
+        <li><a href="lab1-identity-security.html">Lab 1: Identity and Security</a></li>
+        <li><a href="security-dashboard.html">Security Dashboard</a></li>
+        <li><a href="shop.html" class="active">Shop</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-content shop-page">
+    <div class="page-header">
+      <h1>Campus Tech Shop</h1>
+      <p class="subtitle">The IT &amp; networking kit behind the labs &mdash; a demo storefront</p>
+    </div>
+
+    <div class="card">
+      <p>
+        Everything here is the kind of gear the coursework labs actually use: patch cables,
+        switches, cable testers, crimping tools and structured-cabling parts. Pick a category,
+        tick <strong>Compare</strong> on two to four items to see them side by side the way a
+        big marketplace does it, then add what you like to the cart.
+      </p>
+      <p class="shop-fineprint">
+        <strong>Demo only.</strong> Prices, ratings and review counts are fictional &mdash;
+        nothing is for sale. No account, no payment details and no order is ever submitted.
+        Your cart is stored in your browser (localStorage) so it survives a refresh, and it
+        never leaves your machine.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="shop-toolbar">
+        <span class="shop-toolbar-label">Browse</span>
+        <div id="shop-filters" class="shop-filters"></div>
+      </div>
+      <div id="shop-grid" class="shop-grid"></div>
+      <noscript>
+        <p class="shop-noscript">The catalogue and cart need JavaScript to run &mdash; please
+        enable it to browse the shop.</p>
+      </noscript>
+    </div>
+
+    <div class="card">
+      <h2>How the cart works</h2>
+      <ul class="shop-howto">
+        <li><strong>Add to cart</strong> &mdash; the 🛍 button next to the chatbox shows your
+          running item count on every page, and takes you straight to the cart from anywhere.</li>
+        <li><strong>Compare</strong> &mdash; tick the box on any product, pick up to four, then
+          press <strong>Compare</strong> for a side-by-side table of price, rating, speed,
+          connector and warranty.</li>
+        <li><strong>It&rsquo;s local</strong> &mdash; the cart and the comparison list are saved
+          in your browser only. Clearing site data resets them.</li>
+      </ul>
+    </div>
+  </main>
+
+
+  <footer>
+    <p>&copy; 2026 Joselyn | Information Technology | Kean University</p>
+  </footer>
+
+  <!-- Theme Switcher -->
+  <button class="theme-toggle" aria-label="Change theme">🎨</button>
+  <div class="theme-panel">
+    <button class="theme-option active" data-theme="purple" aria-label="Purple Galaxy">
+      <span class="theme-preview purple"></span>
+      Purple Galaxy
+    </button>
+    <button class="theme-option" data-theme="pink" aria-label="Pink Galaxy">
+      <span class="theme-preview pink"></span>
+      Pink Galaxy
+    </button>
+    <button class="theme-option" data-theme="blue" aria-label="Blue Galaxy">
+      <span class="theme-preview blue"></span>
+      Blue Galaxy
+    </button>
+  </div>
+
+  <!-- Chatbox -->
+  <button class="chatbox-toggle" aria-label="Open chat">💬</button>
+  <div class="chatbox-panel">
+    <div class="chatbox-header">
+      <div class="chatbox-title">
+        <img class="chatbox-avatar" src="assets/img/dawn.png" alt="Mission Comms avatar" width="34" height="34" onerror="this.style.display='none'">
+        <h3>Mission Comms</h3>
+      </div>
+      <button class="chatbox-close" aria-label="Close chat">&times;</button>
+    </div>
+    <div class="chatbox-messages"></div>
+    <div class="chatbox-input-area">
+      <input type="text" class="chatbox-input" placeholder="Ask me something...">
+      <button class="chatbox-mic" type="button" aria-label="Use microphone">🎤</button>
+      <button class="chatbox-send">Send</button>
+    </div>
+    <div class="chatbox-status" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Digital Person Panel -->
+  <button class="dp-toggle" aria-label="Open digital person"><img class="dp-toggle-avatar" src="assets/img/dawn.png" alt="" aria-hidden="true"></button>
+  <div class="dp-panel">
+    <div class="dp-panel-header">
+      <img class="dp-panel-avatar" id="dp-panel-avatar" alt="Dawn" hidden>
+      <div class="dp-panel-title">
+        <h3>Dawn</h3>
+        <span class="dp-panel-avatar-status" id="dp-panel-avatar-status"></span>
+      </div>
+      <button class="dp-panel-close" aria-label="Close digital person">&times;</button>
+    </div>
+    <div class="dp-panel-messages" id="dp-panel-messages"></div>
+    <div class="dp-panel-input-area">
+      <input type="text" class="dp-panel-input" id="dp-panel-input" placeholder="Ask your digital person...">
+      <button class="dp-panel-mic" id="dp-panel-mic" type="button" aria-label="Use microphone">🎤</button>
+      <button class="dp-panel-send" id="dp-panel-send">Ask</button>
+    </div>
+    <div class="dp-panel-status" role="status" aria-live="polite" id="dp-panel-status"></div>
+  </div>
+
+
+  <!-- Shop: overlay, cart drawer, compare bar, compare modal -->
+  <div id="shop-overlay" class="shop-overlay"></div>
+
+  <aside id="cart-drawer" class="cart-drawer" aria-hidden="true" aria-label="Shopping cart">
+    <div class="cart-head">
+      <h2>Your cart</h2>
+      <button id="cart-close" type="button" class="cart-close" aria-label="Close cart">&times;</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div id="cart-summary" class="cart-summary" hidden></div>
+    <p id="cart-checkout-note" class="cart-checkout-note" hidden></p>
+  </aside>
+
+  <div id="compare-bar" class="compare-bar" aria-live="polite"></div>
+
+  <div id="compare-modal" class="compare-modal" aria-hidden="true" role="dialog"
+       aria-label="Product comparison">
+    <div class="compare-modal-inner">
+      <div class="compare-modal-head">
+        <h2>Compare similar items</h2>
+        <button id="compare-close" type="button" class="cart-close" aria-label="Close comparison">&times;</button>
+      </div>
+      <div id="compare-table-wrap" class="compare-table-wrap"></div>
+    </div>
+  </div>
+
+  <script src="assignment-knowledge.js"></script>
+  <script src="script.js"></script>
+  <script src="digital-person.js"></script>
+  <script src="music.js"></script>
+  <script src="shop.js"></script>
+</body>
+</html>

@@ -71,6 +71,7 @@
         <li><a href="dos-ddos-research.html">DoS / DDoS Research</a></li>
         <li><a href="lab1-identity-security.html">Lab 1: Identity and Security</a></li>
         <li><a href="security-dashboard.html" class="active">Security Dashboard</a></li>
+        <li><a href="shop.html">Shop</a></li>
       </ul>
     </div>
   </nav>
@@ -94,26 +95,43 @@
       </div>
     </div>
 
+    <!-- ================= Live demo (scripted) ================= -->
+    <div class="card demo-card">
+      <h2>▶ Live Demo (scripted, simulated)</h2>
+      <p>
+        Press <strong>Run Live Demo</strong> to watch this dashboard react in real time: events
+        stream into the <em>Recent Security Events</em> table below, the counters tick up, and the
+        threat level changes as a simulated attack unfolds. It is a scripted example for
+        presentations — the same disclaimer above applies to every step.
+      </p>
+      <div class="demo-controls">
+        <button class="demo-btn demo-start" id="demo-start" type="button">▶ Run Live Demo</button>
+        <button class="demo-btn demo-stop" id="demo-stop" type="button" hidden>⏹ Stop &amp; Reset</button>
+        <span class="demo-progress" id="demo-progress" role="status" aria-live="polite">Idle — press Run to start the example.</span>
+      </div>
+      <div class="demo-log" id="demo-log" role="log" hidden></div>
+    </div>
+
     <!-- ================= Summary stats ================= -->
     <div class="dash-grid" aria-label="Simulated summary statistics">
       <div class="dash-stat">
-        <div class="value">1,284</div>
+        <div class="value" id="stat-logins">1,284</div>
         <div class="label">Login attempts (simulated, today)</div>
       </div>
       <div class="dash-stat">
-        <div class="value warn">37</div>
+        <div class="value warn" id="stat-failed">37</div>
         <div class="label">Failed login attempts</div>
       </div>
       <div class="dash-stat">
-        <div class="value alert">5</div>
+        <div class="value alert" id="stat-ips">5</div>
         <div class="label">Suspicious IP addresses</div>
       </div>
       <div class="dash-stat">
-        <div class="value alert">3</div>
+        <div class="value alert" id="stat-attacks">3</div>
         <div class="label">Detected attacks (simulated)</div>
       </div>
       <div class="dash-stat threat">
-        <div class="threat-badge">ELEVATED</div>
+        <div class="threat-badge" id="stat-threat">ELEVATED</div>
         <div class="label">Threat level (sample)</div>
       </div>
     </div>
@@ -215,7 +233,7 @@
               <th>Why flagged (or why it is normal)</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody id="dash-events-tbody">
             <tr>
               <td>09:14</td>
               <td>Successful login</td>
@@ -386,5 +404,8 @@
   <script src="assignment-knowledge.js"></script>
   <script src="script.js"></script>
   <script src="digital-person.js"></script>
+  <script src="music.js"></script>
+  <script src="shop.js"></script>
+  <script src="dashboard-demo.js"></script>
 </body>
 </html>

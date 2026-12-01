@@ -177,6 +177,40 @@ function tryWebsiteCommand(rawText) {
       : (wasPaused ? '▶️ Playing the training video…' : '▶️ The training video is already playing.');
   }
 
+  /* --- Music: "play music" / "pause the music" / "turn off music" --- */
+  const musicMatch = text.trim().match(
+    /^(?:please\s+|could you\s+|can you\s+)?(play|pause|stop|resume|start|mute|unmute|turn off|turn on)\b[^.!?]*\b(music|song|track)\b/
+  );
+  if (musicMatch && typeof window.musicToggle === 'function') {
+    const verb = musicMatch[1];
+    if (verb === 'pause' || verb === 'stop' || verb === 'mute' || verb === 'turn off') {
+      window.musicPause();
+      return '\u23f8\ufe0f Music paused \u2014 say "play music" to bring it back.';
+    }
+    window.musicPlay();
+    return '🎵 Playing "Galaxy Radio" \u2014 6 genres, synthesized live in your browser, no audio files. Say "next genre" to skip.';
+  }
+
+  /* --- Music genre: "next genre" / "skip song" / "play synthwave" --- */
+  if (typeof window.musicNextGenre === 'function') {
+    const genreMatch = text.trim().match(
+      /^(?:please\s+|could you\s+|can you\s+)?(?:play|put on|switch to|choose|pick)\s+(ambient|lo-?fi|synthwave|chiptune|jazz|classical)\b/i
+    );
+    const skipMatch = text.trim().match(
+      /^(?:please\s+|could you\s+|can you\s+)?(?:next|skip|another|change|switch)\b[^.!?]*\b(genre|song|track|music)\b/i
+    );
+    if (genreMatch && typeof window.musicSetGenre === 'function') {
+      window.musicSetGenre(genreMatch[1].toLowerCase().replace('lo-fi', 'lofi'));
+      const now = window.musicGenres().find((x) => x.id === window.musicGenre());
+      return '🎵 Switched to ' + now.name + ' — ' + now.subtitle + '.';
+    }
+    if (skipMatch) {
+      window.musicNextGenre();
+      const now = window.musicGenres().find((x) => x.id === window.musicGenre());
+      return '⏭ Skipping to ' + now.name + ' — ' + now.subtitle + '. Say "play jazz" to jump to one directly.';
+    }
+  }
+
   /* --- Theme / background change --- */
   const colorMatch = text.match(/\b(purple|pink|blue)\b/);
   const themeWords = /\b(theme|background|colour|color|palette|galaxy|dark mode)\b/.test(text);
@@ -429,9 +463,18 @@ function speakText(text, statusEl) {
   utterance.rate = 1.05; // slightly brisker = more conversational
   utterance.pitch = 1.0; // natural tone (1.1 sounded chipmunk-y)
 
-  utterance.onstart = () => { if (statusEl) statusEl.textContent = 'Speaking...'; };
-  utterance.onend = () => { if (statusEl) statusEl.textContent = ''; };
-  utterance.onerror = () => { if (statusEl) statusEl.textContent = 'Could not play audio.'; };
+  utterance.onstart = () => {
+    if (typeof window.musicDuck === 'function') window.musicDuck('voice', 0.25);
+    if (statusEl) statusEl.textContent = 'Speaking...';
+  };
+  utterance.onend = () => {
+    if (typeof window.musicUnduck === 'function') window.musicUnduck('voice');
+    if (statusEl) statusEl.textContent = '';
+  };
+  utterance.onerror = () => {
+    if (typeof window.musicUnduck === 'function') window.musicUnduck('voice');
+    if (statusEl) statusEl.textContent = 'Could not play audio.';
+  };
 
   window.speechSynthesis.speak(utterance);
 }
@@ -445,12 +488,200 @@ function registerRecognition(rec) {
   activeRecognizers.add(rec);
 }
 
+function unregisterRecognition(rec) {
+  activeRecognizers.delete(rec);
+}
+
 function stopOtherRecognitions(except) {
   activeRecognizers.forEach((rec) => {
     if (rec !== except) {
       try { rec.stop(); } catch (e) { /* already stopped */ }
     }
   });
+}
+
+/* --- Microphone support: permission pre-check + friendly errors ---
+   Previously the mic could silently fail on another computer with a raw
+   error like "not-allowed". Now every failure path checks permission
+   first and explains exactly what to do next. */
+const MIC_BLOCKED_MSG = 'Microphone access is blocked for this site. Click the \ud83c\udfa5 (or \ud83d\udd12) icon in the address bar, choose "Allow", then reload the page and try again.';
+let micPermissionGranted = false;
+
+function friendlySpeechError(code) {
+  switch (code) {
+    case 'not-allowed':
+    case 'service-not-allowed':
+      return MIC_BLOCKED_MSG;
+    case 'no-speech':
+      return "I didn't hear anything \u2014 tap the mic and speak clearly.";
+    case 'audio-capture':
+      return 'No microphone was found \u2014 check that one is connected and enabled.';
+    case 'network':
+      return 'Voice input needs an internet connection (speech is processed online).';
+    case 'language-not-supported':
+      return 'English voice input is unavailable right now.';
+    case 'aborted':
+      return ''; // stopped by the shared mic guard — not a real error
+    default:
+      return 'Microphone error: ' + code;
+  }
+}
+
+/* Verify the mic really works BEFORE starting recognition, so the user
+   gets one clear permission prompt and a useful message if it fails. */
+async function ensureMicPermission() {
+  if (micPermissionGranted) return { ok: true };
+
+  if (!window.isSecureContext) {
+    return { ok: false, message: 'Voice input only works on a secure (https://) page. Reload this site over https://' };
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    return { ok: false, message: 'This browser cannot access a microphone. Try Chrome, Edge, or Safari.' };
+  }
+
+  try {
+    if (navigator.permissions && navigator.permissions.query) {
+      const status = await navigator.permissions.query({ name: 'microphone' });
+      if (status.state === 'denied') return { ok: false, message: MIC_BLOCKED_MSG };
+    }
+  } catch (e) { /* Permissions API unsupported here — prompt directly instead */ }
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    stream.getTracks().forEach((track) => track.stop());
+    micPermissionGranted = true;
+    return { ok: true };
+  } catch (err) {
+    const name = err && err.name;
+    if (name === 'NotAllowedError' || name === 'SecurityError') {
+      return { ok: false, message: MIC_BLOCKED_MSG };
+    }
+    if (name === 'NotFoundError') {
+      return { ok: false, message: 'No microphone was found on this device.' };
+    }
+    if (name === 'NotReadableError') {
+      return { ok: false, message: 'Your microphone is in use by another app \u2014 close it and try again.' };
+    }
+    return { ok: false, message: 'Could not use the microphone.' + (err && err.message ? ' (' + err.message + ')' : '') };
+  }
+}
+
+/* One shared mic controller for the chatbox + every Dawn mic button.
+   A FRESH SpeechRecognition is created after each session, so one
+   failure never leaves the button permanently stuck. */
+function createMicController(micBtn, inputEl, statusEl, onTranscript) {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!micBtn) return null;
+
+  if (!SpeechRecognition) {
+    micBtn.disabled = true;
+    micBtn.title = 'Voice input is not supported in this browser \u2014 try Chrome, Edge, or Safari.';
+    if (statusEl) statusEl.textContent = "Voice input isn't supported in this browser \u2014 you can still type.";
+    return null;
+  }
+
+  let recognition = null;
+  let isListening = false;
+
+  const setStatus = (m) => { if (statusEl) statusEl.textContent = m || ''; };
+
+  function createRecognition() {
+    const rec = new SpeechRecognition();
+    rec.lang = 'en-US';
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    registerRecognition(rec);
+
+    rec.onstart = () => {
+      isListening = true;
+      micBtn.classList.add('listening');
+      // silence the ambient music while the mic is live
+      if (typeof window.musicDuck === 'function') window.musicDuck('mic', 0);
+      setStatus('Listening...');
+    };
+
+    rec.onresult = (event) => {
+      const transcript = event.results[0][0].transcript.trim();
+      if (transcript) {
+        if (inputEl) inputEl.value = transcript;
+        setStatus('Heard: "' + transcript + '"');
+        if (typeof onTranscript === 'function') onTranscript(transcript);
+      }
+    };
+
+    rec.onerror = (event) => {
+      const msg = friendlySpeechError(event.error);
+      if (msg) setStatus(msg);
+      isListening = false;
+      micBtn.classList.remove('listening');
+      if (typeof window.musicUnduck === 'function') window.musicUnduck('mic');
+    };
+
+    rec.onend = () => {
+      isListening = false;
+      micBtn.classList.remove('listening');
+      unregisterRecognition(rec);
+      if (typeof window.musicUnduck === 'function') window.musicUnduck('mic');
+      if (statusEl && statusEl.textContent === 'Listening...') setStatus('');
+    };
+
+    return rec;
+  }
+
+  micBtn.addEventListener('click', async () => {
+    if (isListening) {
+      if (recognition) {
+        try { recognition.stop(); } catch (e) { /* already stopped */ }
+      }
+      return;
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+
+    // Pre-flight: one clear permission prompt + a useful message on failure
+    micBtn.disabled = true;
+    setStatus('Checking microphone\u2026');
+    let check;
+    try {
+      check = await ensureMicPermission();
+    } catch (e) {
+      check = { ok: false, message: 'Could not check microphone permission.' };
+    }
+    micBtn.disabled = false;
+    if (!check.ok) {
+      setStatus(check.message);
+      return;
+    }
+
+    // Stop any other mic first (only one recognition can run at a time)
+    stopOtherRecognitions(null);
+
+    if (!recognition) recognition = createRecognition();
+    try {
+      recognition.start();
+    } catch (error) {
+      // The previous session may still be winding down — retry on a fresh instance
+      setTimeout(() => {
+        recognition = createRecognition();
+        try {
+          recognition.start();
+        } catch (err) {
+          setStatus('Could not start the microphone. Please try again.');
+        }
+      }, 150);
+    }
+  });
+
+  return {
+    stop: () => {
+      if (recognition && isListening) {
+        try { recognition.stop(); } catch (e) { /* ignore */ }
+      }
+    }
+  };
 }
 
 function initChatbox() {
@@ -465,89 +696,8 @@ function initChatbox() {
 
   if (!toggle || !panel) return;
 
-  let recognition = null;
-  let isListening = false;
-
-  function setStatus(message) {
-    if (statusEl) statusEl.textContent = message || '';
-  }
-
   function setupMicrophone() {
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    if (!micBtn) return;
-
-    if (!SpeechRecognition) {
-      micBtn.disabled = true;
-      micBtn.title = 'Speech recognition is not supported in this browser';
-      setStatus('Voice input is not supported in this browser.');
-      return;
-    }
-
-    recognition = new SpeechRecognition();
-    recognition.lang = 'en-US';
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
-    registerRecognition(recognition);
-
-    recognition.onstart = () => {
-      isListening = true;
-      micBtn.classList.add('listening');
-      setStatus('Listening...');
-    };
-
-    recognition.onresult = (event) => {
-      const transcript = event.results[0][0].transcript.trim();
-      if (transcript) {
-        input.value = transcript;
-        setStatus(`Heard: "${transcript}"`);
-        sendMessage();
-      }
-    };
-
-    recognition.onerror = (event) => {
-      // 'aborted' = we stopped it ourselves via the mic guard — not a real error
-      if (event.error !== 'aborted') {
-        setStatus(`Microphone error: ${event.error}`);
-      }
-      isListening = false;
-      micBtn.classList.remove('listening');
-    };
-
-    recognition.onend = () => {
-      isListening = false;
-      micBtn.classList.remove('listening');
-      if (statusEl && statusEl.textContent === 'Listening...') {
-        setStatus('');
-      }
-    };
-
-    micBtn.addEventListener('click', () => {
-      if (isListening) {
-        recognition.stop();
-        return;
-      }
-
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-
-      // Stop any other mic first (only one recognition can run at a time)
-      stopOtherRecognitions(recognition);
-
-      try {
-        recognition.start();
-      } catch (error) {
-        // Another instance may still be stopping — retry once shortly after
-        setTimeout(() => {
-          try {
-            recognition.start();
-          } catch (err) {
-            setStatus('Could not start microphone.');
-          }
-        }, 150);
-      }
-    });
+    createMicController(micBtn, input, statusEl, sendMessage);
   }
 
   setupMicrophone();
@@ -621,7 +771,7 @@ function initChatbox() {
   // Initial greeting
   const greeting = document.createElement('div');
   greeting.classList.add('chat-msg', 'bot');
-  greeting.textContent = "Hi! I'm the Mission Comms assistant — ask me about cybersecurity, this site's assignments, or a question from the assignment PDFs (I'll cite the assignment and page), or type a command like \"change theme to blue\", \"increase text size\", \"go to cybersecurity\", \"play the video\", or \"reset appearance\"!";
+  greeting.textContent = "Hi! I'm the Mission Comms assistant — ask me about cybersecurity, this site's assignments, or a question from the assignment PDFs (I'll cite the assignment and page), or type a command like \"change theme to blue\", \"increase text size\", \"go to cybersecurity\", \"play the video\", \"play music\", or \"reset appearance\"!";
   messagesContainer.appendChild(greeting);
 }
 

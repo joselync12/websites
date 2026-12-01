@@ -10,6 +10,9 @@ venv/
 # Assignment 7 dataset (downloaded from Hugging Face, ~47 MB)
 Assignment7/data/
 
+# Stale Nov 5 draft of Lab 1 — contains home SSID/ISP, never publish
+Lab 1.doc
+
 # macOS / editor junk
 .DS_Store
 .vscode/

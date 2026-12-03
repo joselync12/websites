@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Joselyn | Cybersecurity Awareness</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Button styles (same set used on assignment-9.html) */
+    .project-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.25rem; }
+    .project-btn { display: inline-block; padding: 0.75rem 1.5rem; border-radius: 8px; font-size: 0.95rem; font-weight: 600; text-decoration: none; font-family: inherit; cursor: pointer; text-align: center; transition: opacity 0.2s, border-color 0.2s, color 0.2s; }
+    .project-btn-primary { background: linear-gradient(135deg, var(--accent1), var(--accent2)); color: #fff; border: none; }
+    .project-btn-primary:hover { opacity: 0.85; }
+    .project-btn-secondary { background: transparent; color: var(--text-body); border: 1px solid var(--border); }
+    .project-btn-secondary:hover { color: var(--text); border-color: var(--accent2); }
+    .ref-link { color: var(--accent2); text-decoration: none; transition: color 0.2s ease; }
+  </style>
 </head>
 <body data-theme="purple">
   <div class="starfield"></div>
@@ -70,6 +80,7 @@
         <li><a href="ai-research.html">AI Research</a></li>
         <li><a href="dos-ddos-research.html">DoS / DDoS Research</a></li>
         <li><a href="lab1-identity-security.html">Lab 1: Identity and Security</a></li>
+        <li><a href="lab2-network-connectivity.html">Lab 2: Network Configuration and Connectivity</a></li>
         <li><a href="security-dashboard.html">Security Dashboard</a></li>
         <li><a href="shop.html">Shop</a></li>
       </ul>
@@ -105,49 +116,6 @@
         <li><a href="assignments/TECH_3498%20assignment%209.1.pdf" target="_blank" rel="noopener">Assignment 9.1</a></li>
         <li><a href="assignments/TECH_3498%20assignment%209.2.pdf" target="_blank" rel="noopener">Assignment 9.2</a></li>
       </ul>
-    </div>
-
-    <div class="card">
-      <h2>Assignment 9 — Research Report</h2>
-      <p>
-        My full Assignment 9 write-up on <strong>machine learning–based phishing
-        website detection</strong>: a fair comparison of 10 traditional classifiers
-        plus a proposed MLP probability-blend hybrid, run on one shared
-        duplicate-aware split with tuning confined to the training folds. It
-        includes the abstract, related work (DOI-verified citations), the proposed
-        algorithm, dataset and preprocessing, experimental design, results with
-        charts and confusion matrices, discussion, conclusion, references and
-        step-by-step reproduction instructions.
-      </p>
-      <p>
-        <a class="ref-link" href="assignment-9.html"><strong>Open Assignment 9 — Phishing Website Detection →</strong></a>
-      </p>
-      <p class="muted">
-        Raw results:
-        <a class="ref-link" href="Assignment9/results/assignment9_results.json" target="_blank" rel="noopener">assignment9_results.json</a>
-        · Script:
-        <a class="ref-link" href="Assignment9/run_experiments.py" target="_blank" rel="noopener">run_experiments.py</a>
-      </p>
-    </div>
-
-    <div class="card">
-      <h2>Lab 1 — Identity and Security</h2>
-      <p>
-        My full <strong>TECH3498 / CPS 3498 Lab 1</strong> write-up on TCP/IP network identity:
-        how an IP address, subnet mask and default gateway decide whether a packet stays on the
-        LAN or gets routed away from it, and how a layer-3 address is resolved to a layer-2 MAC
-        address by ARP. It covers the complete lab procedure and the actual results I recorded on
-        my MacBook over the CougarNet campus network — <code>ifconfig</code> IP configuration and
-        DHCP-provided DNS, <code>ping</code> round-trip times and TTL values against the gateway
-        and Kean's name server, five <code>traceroute</code> runs each to <code>www.kean.edu</code>
-        and <code>www.google.com</code>, and the ARP cache cleared with <code>sudo arp -ad</code>
-        and re-populated — plus two topology diagrams drawn from those recorded routes and a
-        record of the problems I hit and how I resolved them. All MAC addresses and identifying
-        network details are redacted from the public page.
-      </p>
-      <p>
-        <a class="ref-link" href="lab1-identity-security.html"><strong>Open Lab 1 — Identity and Security →</strong></a>
-      </p>
     </div>
 
     <div class="card">

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joselyn | Lab 2: Network Configuration and Connectivity</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .lab-note {
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      background: var(--glow-faint);
+      border: 1px dashed var(--accent2);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.93rem;
+      color: var(--text-body);
+    }
+    .lab-note strong { color: var(--accent2); }
+    .lab-meta {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .download-link {
+      display: inline-block;
+      margin-top: 0.7rem;
+      padding: 0.55rem 1.1rem;
+      border: 1px solid var(--accent2);
+      border-radius: 8px;
+      background: var(--glow-faint);
+      color: var(--accent2);
+      font-size: 0.93rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .download-link:hover,
+    .download-link:focus-visible {
+      background: var(--accent2);
+      color: var(--bg);
+    }
+    .toc-list { padding-left: 1.25rem; margin-top: 0.6rem; }
+    .toc-list li { margin-bottom: 0.5rem; }
+    .back-links { margin-top: 1.4rem; font-size: 0.93rem; }
+    .back-links a { color: var(--accent2); text-decoration: none; }
+    .back-links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body data-theme="purple">
+  <div class="starfield"></div>
+
+  <!-- Nebula clouds -->
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+  <div class="nebula nebula-3"></div>
+
+  <!-- PokeAPI Official Artwork Sprites -->
+  <div class="pokemon-container pokemon-altaria">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/334.png" alt="Altaria" width="80" height="80">
+    <div class="cloud-puff cloud-puff-1"></div>
+    <div class="cloud-puff cloud-puff-2"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-sylveon">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/700.png" alt="Sylveon" width="70" height="70">
+    <div class="sparkle sparkle-1"></div>
+    <div class="sparkle sparkle-2"></div>
+    <div class="sparkle sparkle-3"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-milotic">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/350.png" alt="Milotic" width="90" height="50">
+    <div class="shimmer shimmer-1"></div>
+    <div class="shimmer shimmer-2"></div>
+    <div class="shimmer shimmer-3"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-arceus">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/493.png" alt="Arceus" width="85" height="85">
+  </div>
+
+  <div class="pokemon-container pokemon-deoxys">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/386.png" alt="Deoxys" width="75" height="75">
+  </div>
+
+  <div class="pokemon-container pokemon-eevee">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png" alt="Eevee" width="75" height="75">
+  </div>
+
+  <div class="pokemon-container pokemon-jirachi">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/385.png" alt="Jirachi" width="85" height="85">
+  </div>
+
+  <!-- Shooting stars -->
+  <div class="shooting-star shooting-star-1"></div>
+  <div class="shooting-star shooting-star-2"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Joselyn</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="interests.html">Tech Interests</a></li>
+        <li><a href="cybersecurity.html">Cybersecurity</a></li>
+        <li><a href="threat-model.html">Threat Model</a></li>
+        <li><a href="secure-architecture.html">Secure Architecture</a></li>
+        <li><a href="auth-access.html">Auth & Access</a></li>
+        <li><a href="digital-person.html">AI Digital Person</a></li>
+        <li><a href="phishing-detection.html">Phishing Detection</a></li>
+        <li><a href="ai-research.html">AI Research</a></li>
+        <li><a href="dos-ddos-research.html">DoS / DDoS Research</a></li>
+        <li><a href="lab1-identity-security.html">Lab 1: Identity and Security</a></li>
+        <li><a href="lab2-network-connectivity.html" class="active">Lab 2: Network Configuration and Connectivity</a></li>
+        <li><a href="security-dashboard.html">Security Dashboard</a></li>
+        <li><a href="shop.html">Shop</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-content">
+    <div class="page-header">
+      <h1>Lab 2 — Network Configuration and Connectivity</h1>
+      <p class="subtitle">Name resolution, the DNS cache, and IPv6 connectivity on macOS</p>
+      <p class="lab-meta">
+        Course ID: CPS 3498 · Student: Joselyn Carvajal · Instructor: Xiwan Guo · Date: December 2, 2026
+      </p>
+      <p class="lab-meta" style="margin-top:0;">
+        <a class="download-link" href="Lab2/lab-2-network-configuration-connectivity-report.pdf" target="_blank" rel="noopener">
+          ⬇ Read Lab 2 Report (PDF)
+        </a>
+      </p>
+    </div>
+
+    <div class="lab-note" role="note">
+      <span aria-hidden="true">🔒</span>
+      <span>
+        <strong>Privacy note.</strong> The linked report is a reviewed public copy. Device, host
+        and network identifiers — my machine's name, my public/IPv6 interface identifiers, and my
+        ISP's addressing — are redacted from both the text and every screenshot. Only loopback
+        addresses (<code>127.0.0.1</code>, <code>::1</code>), the private gateway
+        (<code>192.168.1.1</code>), and RFC documentation ranges (<code>2001:db8:</code>) appear,
+        because the lab procedure requires recording them. Raw logs, packet captures, Word files
+        and the original unredacted report are not published.
+      </span>
+    </div>
+
+    <div class="card">
+      <h2>About this lab</h2>
+      <p>
+        My full <strong>TECH3498 / CPS 3498 Lab 2</strong> write-up on how this Mac resolves
+        names and reaches the network: <code>sw_vers</code> and <code>ifconfig</code> system
+        configuration, three <code>ping</code> runs (IPv4 loopback, <code>localhost</code>, the
+        gateway) with a <code>ping ::1</code> control test, <code>/etc/hosts</code> edited with
+        the <code>me</code>/<code>winserv</code> entries and restored byte-for-byte (SHA-256
+        verified), <code>nslookup</code>/<code>netstat</code>/<code>lsof</code> census counts,
+        the macOS DNS cache checked through its modern unified-log/<code>dscacheutil</code>/<code>scutil</code>
+        equivalents since the handout's <code>killall -INFO</code> method is obsolete on macOS
+        15, and Wireshark captures on <code>en0</code> and <code>lo0</code> — including a
+        temporary <code>2001:db8:</code> IPv6 address added, pinged and removed. The report ends
+        with the handout's questions answered from my own recorded output and an evidence list
+        noting which observations were and were not captured.
+      </p>
+      <p>
+        It is written for macOS because the handout is written for Windows; every step records
+        the macOS equivalent I used and where the two platforms genuinely differ. All commands
+        were executed on December 2, 2026 between 16:51 and 20:07 local time.
+      </p>
+
+      <h2 style="margin-top:1.4rem;">What's in the report</h2>
+      <ol class="toc-list">
+        <li><strong>Description and system table</strong> — machine, OS build, network and test conditions.</li>
+        <li><strong>Procedure and notes</strong> — <code>sw_vers</code>/<code>ifconfig</code>, loopback and gateway pings, the <code>/etc/hosts</code> edit and byte-for-byte restore, name/service censuses, DNS cache inspection, and the Wireshark capture phases.</li>
+        <li><strong>Results R1–R5</strong> — configuration, ping statistics, hosts-file verification, census counts, and the display-filtered captures with figures.</li>
+        <li><strong>Answers to the handout's questions</strong> and the <strong>conclusion</strong>.</li>
+        <li><strong>Evidence list</strong> — what was captured, and honestly what was not.</li>
+      </ol>
+      <p>
+        <a class="download-link" href="Lab2/lab-2-network-configuration-connectivity-report.pdf" target="_blank" rel="noopener">
+          ⬇ Read Lab 2 Report (PDF)
+        </a>
+      </p>
+
+      <p class="back-links">
+        <a href="lab1-identity-security.html">← Back to Lab 1</a>
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Joselyn | Information Technology | Kean University</p>
+  </footer>
+
+  <!-- Theme Switcher -->
+  <button class="theme-toggle" aria-label="Change theme">🎨</button>
+  <div class="theme-panel">
+    <button class="theme-option active" data-theme="purple" aria-label="Purple Galaxy">
+      <span class="theme-preview purple"></span>
+      Purple Galaxy
+    </button>
+    <button class="theme-option" data-theme="pink" aria-label="Pink Galaxy">
+      <span class="theme-preview pink"></span>
+      Pink Galaxy
+    </button>
+    <button class="theme-option" data-theme="blue" aria-label="Blue Galaxy">
+      <span class="theme-preview blue"></span>
+      Blue Galaxy
+    </button>
+  </div>
+
+  <!-- Chatbox -->
+  <button class="chatbox-toggle" aria-label="Open chat">💬</button>
+  <div class="chatbox-panel">
+    <div class="chatbox-header">
+      <div class="chatbox-title">
+        <img class="chatbox-avatar" src="assets/img/dawn.png" alt="Mission Comms avatar" width="34" height="34" onerror="this.style.display='none'">
+        <h3>Mission Comms</h3>
+      </div>
+      <button class="chatbox-close" aria-label="Close chat">×</button>
+    </div>
+    <div class="chatbox-messages"></div>
+    <div class="chatbox-input-area">
+      <input type="text" class="chatbox-input" placeholder="Ask me something...">
+      <button class="chatbox-mic" type="button" aria-label="Use microphone">🎤</button>
+      <button class="chatbox-send">Send</button>
+    </div>
+    <div class="chatbox-status" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Digital Person Panel -->
+  <button class="dp-toggle" aria-label="Open digital person"><img class="dp-toggle-avatar" src="assets/img/dawn.png" alt="" aria-hidden="true"></button>
+  <div class="dp-panel">
+    <div class="dp-panel-header">
+      <img class="dp-panel-avatar" id="dp-panel-avatar" alt="Dawn" hidden>
+      <div class="dp-panel-title">
+        <h3>Dawn</h3>
+        <span class="dp-panel-avatar-status" id="dp-panel-avatar-status"></span>
+      </div>
+      <button class="dp-panel-close" aria-label="Close digital person">×</button>
+    </div>
+    <div class="dp-panel-messages" id="dp-panel-messages"></div>
+    <div class="dp-panel-input-area">
+      <input type="text" class="dp-panel-input" id="dp-panel-input" placeholder="Ask your digital person...">
+      <button class="dp-panel-mic" id="dp-panel-mic" type="button" aria-label="Use microphone">🎤</button>
+      <button class="dp-panel-send" id="dp-panel-send">Ask</button>
+    </div>
+    <div class="dp-panel-status" role="status" aria-live="polite" id="dp-panel-status"></div>
+  </div>
+
+  <script src="assignment-knowledge.js"></script>
+  <script src="script.js"></script>
+  <script src="digital-person.js"></script>
+  <script src="music.js"></script>
+  <script src="shop.js"></script>
+</body>
+</html>

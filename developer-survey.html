@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Developer Survey Trends, 2020–2026</title>
+<style>
+:root{color-scheme:dark;--bg:#10141d;--panel:#181e2b;--border:#333c4e;--text:#f1f4fb;--muted:#b8c2d4;--lime:#c8f478;--teal:#73d9eb;--orange:#ffad79;--purple:#c5aaff}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.65 system-ui,sans-serif}a{color:var(--teal);text-underline-offset:.2em}a:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--lime);outline-offset:4px}.wrap{max-width:1110px;margin:auto;padding-inline:clamp(18px,5vw,64px)}header{padding:55px 0 38px;border-bottom:1px solid var(--border);background:radial-gradient(ellipse at top right,#222f41,transparent 75%)}.meta{color:var(--lime);letter-spacing:.13em;text-transform:uppercase;font-size:.82rem;font-weight:750}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.8rem,8vw,5.6rem);line-height:.98;letter-spacing:-.07em;margin-bottom:20px;max-width:820px}h2{font-size:clamp(1.65rem,4vw,2.7rem);letter-spacing:-.045em;line-height:1.12;margin-bottom:14px}h3{line-height:1.3;margin-bottom:10px}.intro{max-width:660px;color:var(--muted);font-size:1.13rem}nav,.legend,.sources{display:flex;flex-wrap:wrap;gap:10px 20px}nav a{color:var(--text);font-weight:650}main{padding-block:32px 60px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:45px}.stat,.card{background:var(--panel);border:1px solid var(--border);border-radius:14px}.stat{padding:14px 18px}.stat strong{display:block;color:var(--lime);font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.2}.stat span,.note,footer{color:var(--muted)}section{margin:0 0 44px;scroll-margin-top:16px}.card{padding:clamp(14px,3vw,26px);margin-top:16px}.legend{margin-bottom:10px}.legend label{white-space:nowrap;font-size:.9rem}.legend input{vertical-align:middle;margin-right:5px}.legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:6px}canvas{width:100%;height:clamp(220px,38vw,325px);display:block}.note{font-size:.9rem;margin-bottom:10px}summary{cursor:pointer;color:var(--teal)}.table-wrap{overflow:auto;margin-top:8px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:6px 12px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}th:first-child,td:first-child{text-align:left}.ai{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bar{margin:10px 0}.bar-label{display:flex;justify-content:space-between;gap:12px}.track{height:8px;background:#30394c;border-radius:99px;overflow:hidden}.track span{display:block;height:100%;background:var(--teal);border-radius:inherit}.ai .card:first-child .track span{background:var(--lime)}footer{border-top:1px solid var(--border);padding:24px 0}.sources{padding:0;list-style:none}@media(max-width:650px){.ai,.stats{grid-template-columns:1fr}.stats{gap:8px}.stat{display:flex;align-items:center;gap:12px}}
+</style>
+<body>
+<header><div class="wrap"><p class="meta">Stack Overflow Developer Survey · 2020–2026</p><h1>What developers use</h1><p class="intro">Seven years of survey responses show how web frameworks, databases, and AI tools changed the developer toolkit.</p><nav aria-label="Page sections"><a href="#web">Web technologies</a><a href="#databases">Databases</a><a href="#ai">AI in development</a><a href="#sources">Sources</a></nav></div></header>
+<main class="wrap">
+<div class="stats" aria-label="Highlights">
+<div class="stat"><strong>41.5%</strong><span>React use in 2026</span></div>
+<div class="stat"><strong>57.9%</strong><span>PostgreSQL use in 2026</span></div>
+<div class="stat"><strong>84%</strong><span>Used or planned to use AI in 2025</span></div>
+</div>
+<section id="web"><h2>A. Web technologies</h2><p>React and jQuery both ranked highly in 2020, when jQuery led React 43.3% to 35.9%. React moved ahead in 2021 and stayed above 39% through 2026. jQuery fell to 19.7%, a drop of 23.6 percentage points across the period. That shift is consistent with greater use of component-based front ends. Next.js, a React framework, rose from 13.5% in 2022 to 20.6% in 2026, reflecting growing use of a framework that can handle routing and server rendering alongside the UI.</p>
+<div class="card"><h3>Selected web frameworks and libraries</h3><p class="note">Share reporting use in the past year · Select a technology to show or hide it.</p><div id="web-chart"></div><noscript>Enable JavaScript to view the chart and data table.</noscript></div></section>
+<section id="databases"><h2>B. Databases</h2><p>Relational databases stayed prominent throughout the surveys, but the order changed. MySQL led PostgreSQL in 2020 (55.6% to 36.1%). PostgreSQL overtook MySQL in 2023 (45.6% to 41.1%) and reached 57.9% by 2026, while MySQL fell to 35.1%. SQLite also grew from 31.2% to 42.1%, passing MySQL in 2026. MongoDB, a document database, peaked at 28.3% in 2022 and fell to 19.0% in 2026, showing a different trajectory from PostgreSQL and SQLite.</p>
+<div class="card"><h3>Selected database environments</h3><p class="note">Share reporting use in the past year · Select a database to show or hide it.</p><div id="db-chart"></div><noscript>Enable JavaScript to view the chart and data table.</noscript></div></section>
+<section id="ai"><h2>C. AI in software development</h2><p>The 2020–2022 surveys provide no comparable measure of AI-tool adoption in the development process. In 2023, 44% said they already used AI tools, rising to 62% in 2024. Including people who planned to use them, the share went from 70% in 2023 to 84% in 2025. Adoption and trust moved differently. In 2025, 46% distrusted AI output accuracy and 33% trusted it.</p>
+<p>By 2026, the survey asked more detailed questions about how people use AI at work. Among users of coding assistants or coding agents, 73% used them daily. Claude Code and GitHub Copilot led the coding-agent usage question at 65.5% and 58.7%. Respondents reported using AI for familiar code generation (69.3%), debugging or refactoring (63.8%), and writing or improving tests (58.1%). The results show where AI is used in the workflow. Testing and review help developers verify outputs when using it for these tasks.</p>
+<div class="ai">
+<div class="card"><h3>Using or planning to use AI</h3><p class="note">Development process · All respondents to the question · 2023–2025</p>
+<div class="bar"><div class="bar-label"><span>2023</span><strong>70%</strong></div><div class="track"><span style="width:70%"></span></div></div>
+<div class="bar"><div class="bar-label"><span>2024</span><strong>76%</strong></div><div class="track"><span style="width:76%"></span></div></div>
+<div class="bar"><div class="bar-label"><span>2025</span><strong>84%</strong></div><div class="track"><span style="width:84%"></span></div></div>
+</div>
+<div class="card"><h3>Where AI was used in 2026</h3><p class="note">Current use by task · Share of respondents to each task</p>
+<div class="bar"><div class="bar-label"><span>Familiar code generation</span><strong>69.3%</strong></div><div class="track"><span style="width:69.3%"></span></div></div>
+<div class="bar"><div class="bar-label"><span>Debugging, troubleshooting, or refactoring</span><strong>63.8%</strong></div><div class="track"><span style="width:63.8%"></span></div></div>
+<div class="bar"><div class="bar-label"><span>Writing or improving tests</span><strong>58.1%</strong></div><div class="track"><span style="width:58.1%"></span></div></div>
+</div></div></section>
+<section id="sources"><h2>Sources and methodology</h2><p>Web and database percentages come from Stack Overflow’s 2026 technology data, which publishes historical usage tables. The charts use all respondents to each question. Respondents could select multiple technologies, so percentages can add up to more than 100%. Response counts, survey participants, and answer choices vary by year. A dash in the tables indicates a missing published value. The 2026 AI questions use different wording and respondent groups, so their results are displayed separately from the 2023–2025 adoption series.</p>
+<ul class="sources">
+<li><a href="https://survey.stackoverflow.co/2020/">2020</a></li><li><a href="https://survey.stackoverflow.co/2021/">2021</a></li><li><a href="https://survey.stackoverflow.co/2022/">2022</a></li><li><a href="https://survey.stackoverflow.co/2023/#ai">2023</a></li><li><a href="https://survey.stackoverflow.co/2024/ai">2024 AI</a></li><li><a href="https://survey.stackoverflow.co/2025/technology#most-popular-technologies">2025 technology</a></li><li><a href="https://survey.stackoverflow.co/2025/ai">2025 AI</a></li><li><a href="https://survey.stackoverflow.co/2026/technology/data">2026 technology data</a></li><li><a href="https://survey.stackoverflow.co/2026/ai/data">2026 AI data</a></li><li><a href="https://survey.stackoverflow.co/2026/ai">2026 AI findings</a></li>
+</ul>
+<p class="note">Survey data © Stack Exchange Inc. The 2026 survey data is licensed under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</p></section>
+<footer><strong>AI assistance disclosure.</strong> OpenAI ChatGPT (Codex) helped locate and check the survey figures, draft the comparisons, and build the page and visualizations.</footer>
+</main>
+<script>
+const years = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
+const colors = ['#c8f478', '#73d9eb', '#ffad79', '#c5aaff'];
+
+function buildChart(id, label, series, max) {
+  const container = document.getElementById(id);
+  const legend = document.createElement('div');
+  legend.className = 'legend';
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', label + '. Exact percentages are available in the table below.');
+  const toggles = Object.keys(series).map((name, index) => {
+    const item = document.createElement('label');
+    item.innerHTML = '<input type="checkbox" checked><i aria-hidden="true" style="background:' + colors[index] + '"></i>' + name;
+    legend.append(item);
+    return item.querySelector('input');
+  });
+  const details = document.createElement('details');
+  details.innerHTML = '<summary>View exact values</summary><div class="table-wrap"><table aria-label="' + label + '"><thead><tr><th scope="col">Year</th>' +
+    Object.keys(series).map(name => '<th scope="col">' + name + '</th>').join('') +
+    '</tr></thead><tbody>' + years.map((year, index) => '<tr><th scope="row">' + year + '</th>' +
+    Object.values(series).map(values => '<td>' + (values[index] == null ? '—' : values[index].toFixed(1) + '%') + '</td>').join('') + '</tr>').join('') +
+    '</tbody></table></div>';
+  container.append(legend, canvas, details);
+
+  function draw() {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    const scale = window.devicePixelRatio || 1;
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    const context = canvas.getContext('2d');
+    context.scale(scale, scale);
+    const x = index => 42 + (width - 62) * index / (years.length - 1);
+    const y = value => height - 30 - (height - 45) * value / max;
+    context.font = '12px system-ui';
+    context.textAlign = 'right';
+    for (let value = 0; value <= max; value += 10) {
+      context.strokeStyle = '#333c4e';
+      context.beginPath();
+      context.moveTo(x(0), y(value));
+      context.lineTo(x(6), y(value));
+      context.stroke();
+      context.fillStyle = '#b8c2d4';
+      context.fillText(value + '%', 35, y(value) + 4);
+    }
+    context.textAlign = 'center';
+    years.forEach((year, index) => context.fillText(year, x(index), height - 8));
+    Object.values(series).forEach((values, index) => {
+      if (!toggles[index].checked) return;
+      context.strokeStyle = context.fillStyle = colors[index];
+      context.lineWidth = 2.5;
+      context.beginPath();
+      values.forEach((value, i) => {
+        if (value == null) return;
+        if (i === 0 || values[i - 1] == null) context.moveTo(x(i), y(value));
+        else context.lineTo(x(i), y(value));
+      });
+      context.stroke();
+      values.forEach((value, i) => {
+        if (value == null) return;
+        context.beginPath();
+        context.arc(x(i), y(value), 3.8, 0, Math.PI * 2);
+        context.fill();
+      });
+    });
+  }
+  toggles.forEach(toggle => toggle.addEventListener('change', draw));
+  new ResizeObserver(draw).observe(canvas);
+}
+
+buildChart('web-chart', 'Web technology usage by year', {
+  React: [35.9,40.1,42.6,40.6,39.5,44.7,41.5],
+  jQuery: [43.3,34.4,28.6,22.0,21.4,23.4,19.7],
+  'Next.js': [null,null,13.5,16.7,17.9,20.8,20.6]
+}, 50);
+buildChart('db-chart', 'Database usage by year', {
+  PostgreSQL: [36.1,40.4,43.6,45.6,48.7,55.6,57.9],
+  MySQL: [55.6,50.2,46.9,41.1,40.3,40.5,35.1],
+  SQLite: [31.2,32.2,32.0,30.9,33.1,37.5,42.1],
+  MongoDB: [26.4,27.7,28.3,25.5,24.8,24.0,19.0]
+}, 60);
+</script>
+</body>
+</html>

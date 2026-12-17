@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Joselyn | Auth & Access</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="customize.css">
   <style>
     .auth-container { max-width: 500px; margin: 0 auto; }
     .auth-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; text-align: center; }
@@ -84,21 +85,13 @@
   <nav>
     <div class="nav-inner">
       <a href="index.html" class="nav-brand">Joselyn</a>
-      <ul class="nav-links">
+            <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About Me</a></li>
-        <li><a href="interests.html">Tech Interests</a></li>
-        <li><a href="cybersecurity.html">Cybersecurity</a></li>
-        <li><a href="threat-model.html">Threat Model</a></li>
-        <li><a href="secure-architecture.html">Secure Architecture</a></li>
-        <li><a href="auth-access.html" class="active">Auth & Access</a></li>
-        <li><a href="digital-person.html">AI Digital Person</a></li>
-        <li><a href="phishing-detection.html">Phishing Detection</a></li>
-        <li><a href="ai-research.html">AI Research</a></li>
-        <li><a href="dos-ddos-research.html">DoS / DDoS Research</a></li>
-        <li><a href="lab1-identity-security.html">Lab 1: Identity and Security</a></li>
-        <li><a href="lab2-network-connectivity.html">Lab 2: Network Configuration and Connectivity</a></li>
-        <li><a href="security-dashboard.html">Security Dashboard</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="assignments-index.html">Assignments</a></li>
+        <li><a href="labs-index.html">Labs</a></li>
+        <li><a href="phishing-detection.html">Research</a></li>
+        <li><a href="security-dashboard.html">Dashboard</a></li>
         <li><a href="shop.html">Shop</a></li>
       </ul>
     </div>
@@ -109,6 +102,7 @@
       <h1>Assignment 4 – Authentication & Access Control</h1>
       <p class="subtitle">Interactive Educational Demo of Authentication and Role-Based Access Control</p>
     </div>
+      <p class="back-links"><a href="assignments-index.html">&larr; Back to Course Assignments</a> &middot; <a href="secure-architecture.html">Previous: Assignment 3</a> &middot; <a href="assignments-index.html#assignment-5">Next: Assignment 5</a></p>
 
     <div class="card">
       <h2>1. Key Concepts</h2>
@@ -232,7 +226,6 @@
     <p>&copy; 2026 Joselyn | Information Technology | Kean University</p>
   </footer>
 
-  <button class="theme-toggle" aria-label="Change theme">🎨</button>
   <div class="theme-panel">
     <button class="theme-option active" data-theme="purple" aria-label="Purple Galaxy"><span class="theme-preview purple"></span>Purple Galaxy</button>
     <button class="theme-option" data-theme="pink" aria-label="Pink Galaxy"><span class="theme-preview pink"></span>Pink Galaxy</button>
@@ -256,7 +249,6 @@
   </div>
 
   <!-- Digital Person Panel -->
-  <button class="dp-toggle" aria-label="Open digital person"><img class="dp-toggle-avatar" src="assets/img/dawn.png" alt="" aria-hidden="true"></button>
   <div class="dp-panel">
     <div class="dp-panel-header">
       <img class="dp-panel-avatar" id="dp-panel-avatar" alt="Dawn" hidden>
@@ -280,6 +272,7 @@
   <script src="digital-person.js"></script>
   <script src="music.js"></script>
   <script src="shop.js"></script>
+  <script src="customize.js"></script>
   <script>
     function login() {
       var username = document.getElementById('username').value.trim();

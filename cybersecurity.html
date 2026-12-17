@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Joselyn | Cybersecurity Awareness</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="customize.css">
   <style>
     /* Button styles (same set used on assignment-9.html) */
     .project-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.25rem; }
@@ -67,21 +68,13 @@
   <nav>
     <div class="nav-inner">
       <a href="index.html" class="nav-brand">Joselyn</a>
-      <ul class="nav-links">
+            <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About Me</a></li>
-        <li><a href="interests.html">Tech Interests</a></li>
-        <li><a href="cybersecurity.html" class="active">Cybersecurity</a></li>
-        <li><a href="threat-model.html">Threat Model</a></li>
-        <li><a href="secure-architecture.html">Secure Architecture</a></li>
-        <li><a href="auth-access.html">Auth & Access</a></li>
-        <li><a href="digital-person.html">AI Digital Person</a></li>
-        <li><a href="phishing-detection.html">Phishing Detection</a></li>
-        <li><a href="ai-research.html">AI Research</a></li>
-        <li><a href="dos-ddos-research.html">DoS / DDoS Research</a></li>
-        <li><a href="lab1-identity-security.html">Lab 1: Identity and Security</a></li>
-        <li><a href="lab2-network-connectivity.html">Lab 2: Network Configuration and Connectivity</a></li>
-        <li><a href="security-dashboard.html">Security Dashboard</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="assignments-index.html">Assignments</a></li>
+        <li><a href="labs-index.html">Labs</a></li>
+        <li><a href="phishing-detection.html">Research</a></li>
+        <li><a href="security-dashboard.html">Dashboard</a></li>
         <li><a href="shop.html">Shop</a></li>
       </ul>
     </div>
@@ -94,11 +87,37 @@
     </div>
 
     <div class="card">
+      <h2>IT Security Labs</h2>
+      <p>
+        CPS 3498 lab reports — each entry links the full lab page on this site and its
+        PDF report. See the <a href="labs-index.html">IT Security Labs section</a> for
+        Labs 1–6:
+      </p>
+      <ul class="pdf-links">
+        <li>
+          <a href="lab3-network-transport.html">Lab 3: Network Transport and Applications</a>
+          &mdash; <a href="Lab3/Lab-3-Network-Transport-and-Applications.pdf" target="_blank" rel="noopener">PDF report</a>
+        </li>
+        <li>
+          <a href="lab5-password-cracking.html">Lab 5: Password Cracking</a>
+          &mdash; <a href="Lab5/Lab-5-Password-Cracking.pdf" target="_blank" rel="noopener">PDF report</a>
+        </li>
+        <li>
+          <a href="lab6-steganography.html">Lab 6: Steganography and Easter Eggs</a>
+          &mdash; <a href="Lab6/Lab-6-Steganography-and-Easter-Eggs.pdf" target="_blank" rel="noopener">PDF report</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
       <h2>Assignment PDFs</h2>
       <p>
         The original assignment question sheets for this course (Assignments 1–9.2, including
-        numbered subparts). The chatbot reads these PDFs to answer assignment questions and
-        cites the assignment number and page — open any of them below:
+        numbered subparts), followed by the Assignment 10 report. The
+        chatbot reads these PDFs to answer assignment questions and
+        cites the assignment number and page — open any of them below.
+        The full <a href="assignments-index.html">Course Assignments index</a> links each
+        assignment's write-up page:
       </p>
       <ul class="pdf-links">
         <li><a href="assignments/TECH_3498%20assignment%201-1.pdf" target="_blank" rel="noopener">Assignment 1</a></li>
@@ -115,6 +134,10 @@
         <li><a href="assignments/TECH_3498%20assignment%208.pdf" target="_blank" rel="noopener">Assignment 8</a></li>
         <li><a href="assignments/TECH_3498%20assignment%209.1.pdf" target="_blank" rel="noopener">Assignment 9.1</a></li>
         <li><a href="assignments/TECH_3498%20assignment%209.2.pdf" target="_blank" rel="noopener">Assignment 9.2</a></li>
+        <li>
+          <a href="assignment-10.html">Assignment 10 — Visualization of AI Method Evaluation Results</a>:
+          <a href="assignments/assignment-10-phishing-detection.pdf" target="_blank" rel="noopener">original 10-model report (PDF)</a>
+        </li>
       </ul>
     </div>
 
@@ -200,7 +223,6 @@
   </footer>
 
   <!-- Theme Switcher -->
-  <button class="theme-toggle" aria-label="Change theme">🎨</button>
   <div class="theme-panel">
     <button class="theme-option active" data-theme="purple" aria-label="Purple Galaxy">
       <span class="theme-preview purple"></span>
@@ -236,7 +258,6 @@
   </div>
 
   <!-- Digital Person Panel -->
-  <button class="dp-toggle" aria-label="Open digital person"><img class="dp-toggle-avatar" src="assets/img/dawn.png" alt="" aria-hidden="true"></button>
   <div class="dp-panel">
     <div class="dp-panel-header">
       <img class="dp-panel-avatar" id="dp-panel-avatar" alt="Dawn" hidden>
@@ -260,6 +281,7 @@
   <script src="digital-person.js"></script>
   <script src="music.js"></script>
   <script src="shop.js"></script>
+  <script src="customize.js"></script>
   <script>
     function triviaWrong() {
       var el = document.getElementById('trivia-result');

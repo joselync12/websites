@@ -269,47 +269,16 @@
 
   function el(sel, root) { return (root || document).querySelector(sel); }
 
-  /* ---------- floating bag button ---------- */
-
-  let bagBtn = null;
-  let bagCount = null;
-
-  function buildBag() {
-    if (document.querySelector('.shop-bag') || !document.body) return;
-    bagBtn = document.createElement('button');
-    bagBtn.className = 'shop-bag';
-    bagBtn.type = 'button';
-    bagBtn.setAttribute('aria-label', 'Open shopping cart');
-    bagBtn.title = 'Shopping cart';
-    bagBtn.innerHTML =
-      '<span class="shop-bag-icon" aria-hidden="true">\u{1F6CD}\u{FE0F}</span>' +
-      '<span class="shop-bag-count" hidden>0</span>';
-    bagBtn.addEventListener('click', onBagClick);
-    document.body.appendChild(bagBtn);
-    bagCount = el('.shop-bag-count', bagBtn);
-    renderBadge();
-  }
-
-  function onBagClick() {
-    if (isShopPage()) {
-      const drawer = el('#cart-drawer');
-      if (!drawer) return;
-      if (drawer.classList.contains('open')) closeCart();
-      else openCart();
-    } else {
-      window.location.href = 'shop.html#cart';
-    }
-  }
+  /* ---------- cart button (Shop toolbar — replaces the floating bag) ---------- */
 
   function renderBadge() {
-    if (!bagCount) return;
     const n = cartCount();
-    bagCount.textContent = n > 99 ? '99+' : String(n);
-    bagCount.hidden = n === 0;
-    if (bagBtn) {
-      bagBtn.classList.toggle('has-items', n > 0);
-      bagBtn.title = n === 0 ? 'Shopping cart (empty)' : 'Shopping cart — ' + n + ' item' + (n === 1 ? '' : 's');
-    }
+    const cartBtn = el('#shop-cart-btn');
+    if (!cartBtn) return;
+    cartBtn.textContent = n > 0 ? '\u{1F6D2} Cart (' + n + ')' : '\u{1F6D2} Cart';
+    cartBtn.setAttribute('aria-label', n > 0
+      ? 'Open shopping cart, ' + n + ' item' + (n === 1 ? '' : 's')
+      : 'Open shopping cart');
   }
 
   function isShopPage() {
@@ -705,8 +674,18 @@
   }
 
   function init() {
-    buildBag();
     initShopPage();
+    /* Cart opener lives in the Shop toolbar now (no floating bag). */
+    const cartBtn = el('#shop-cart-btn');
+    if (cartBtn) {
+      cartBtn.addEventListener('click', function () {
+        const drawer = el('#cart-drawer');
+        if (!drawer) return;
+        if (drawer.classList.contains('open')) closeCart();
+        else openCart();
+      });
+      renderBadge();
+    }
   }
 
   if (document.readyState === 'loading') {

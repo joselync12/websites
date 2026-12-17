@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joselyn | Live Demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="customize.css">
+  <style>
+    .project-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.25rem; }
+    .project-btn { display: inline-block; padding: 0.75rem 1.5rem; border-radius: 8px; font-size: 0.95rem; font-weight: 600; text-decoration: none; font-family: inherit; cursor: pointer; text-align: center; transition: opacity 0.2s, border-color 0.2s, color 0.2s; }
+    .project-btn-primary { background: linear-gradient(135deg, var(--accent1), var(--accent2)); color: #fff; border: none; }
+    .project-btn-primary:hover:not(:disabled) { opacity: 0.85; }
+    .project-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .project-btn-secondary { background: transparent; color: var(--text-body); border: 1px solid var(--border); }
+    .project-btn-secondary:hover { color: var(--text); border-color: var(--accent2); }
+    .ref-link { color: var(--accent2); text-decoration: none; }
+    .ref-link:hover { text-decoration: underline; }
+
+    /* ----- Live demo ----- */
+    .demo-steps { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+    .demo-steps li { margin-bottom: 0.35rem; }
+    .demo-note { border-left: 3px solid var(--accent2); padding: 0.6rem 0.9rem; margin-top: 1rem; background: rgba(255,255,255,0.03); border-radius: 0 8px 8px 0; font-size: 0.92rem; }
+    .demo-label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+    .demo-input-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .demo-input { flex: 1 1 260px; min-width: 0; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1px solid var(--border); background: rgba(0,0,0,0.25); color: var(--text); font: inherit; font-size: 0.95rem; }
+    .demo-input:focus-visible, .demo-chip:focus-visible, .project-btn:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+    .demo-presets-title { margin: 1rem 0 0.4rem; font-size: 0.88rem; }
+    .demo-presets { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .demo-chip { padding: 0.45rem 0.85rem; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text-body); font: inherit; font-size: 0.85rem; cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+    .demo-chip:hover { border-color: var(--accent2); color: var(--text); }
+    .demo-status { margin: 0.9rem 0 0; font-size: 0.82rem; color: var(--text-body); }
+    .demo-status-ready::before { content: "● "; color: #3ddc97; }
+    .demo-status-error::before { content: "● "; color: #ff6b6b; }
+    .demo-status-loading::before { content: "● "; color: #f5c451; }
+
+    .demo-verdict { border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.25rem; margin-top: 1.25rem; }
+    .demo-verdict.is-phishing { border-color: rgba(255,107,107,0.55); background: rgba(255,107,107,0.08); }
+    .demo-verdict.is-legit { border-color: rgba(61,220,151,0.55); background: rgba(61,220,151,0.08); }
+    .demo-verdict.is-error { border-color: rgba(245,196,81,0.6); background: rgba(245,196,81,0.08); }
+    .demo-verdict-head { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+    .demo-verdict-icon { font-size: 1.9rem; }
+    .demo-verdict-titles { flex: 1 1 160px; }
+    .demo-verdict-kicker { margin: 0; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-body); }
+    .demo-verdict-label { margin: 0.1rem 0 0; font-size: 1.5rem; }
+    .demo-verdict-score { text-align: right; }
+    .demo-score-value { display: block; font-size: 1.6rem; font-weight: 700; color: var(--text); }
+    .demo-score-caption { font-size: 0.78rem; color: var(--text-body); }
+    .demo-bar { position: relative; height: 10px; border-radius: 999px; background: rgba(255,255,255,0.1); margin: 0.9rem 0 0.7rem; overflow: hidden; }
+    .demo-bar-fill { display: block; height: 100%; border-radius: 999px; background: #f5c451; }
+    .is-phishing .demo-bar-fill { background: #ff6b6b; }
+    .is-legit .demo-bar-fill { background: #3ddc97; }
+    .is-phishing .demo-verdict-label { color: #ff8a8a; }
+    .is-legit .demo-verdict-label { color: #5be3a8; }
+    .demo-bar-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,0.75); }
+    .demo-votes { margin: 0 0 0.9rem; font-size: 0.92rem; }
+    .demo-why h4 { margin: 0.3rem 0 0.5rem; }
+    .demo-contribs { list-style: none; margin: 0 0 0.5rem; padding: 0; }
+    .demo-contribs li { display: grid; grid-template-columns: minmax(0, 1.4fr) auto minmax(0, 1fr); gap: 0.6rem; align-items: baseline; padding: 0.35rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    .demo-contrib-delta { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .demo-contrib-delta.up { color: #ff8a8a; }
+    .demo-contrib-delta.down { color: #5be3a8; }
+    .demo-contrib-dir { color: var(--text-body); font-size: 0.82rem; }
+    .demo-small { font-size: 0.82rem; margin: 0; }
+    .demo-loading { margin: 1rem 0 0; color: var(--text-body); }
+
+    .demo-explain-card-actions { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+    .demo-explain-hint { margin: 0; font-size: 0.85rem; color: var(--text-body); flex: 1 1 220px; }
+    .demo-explain-result { margin-top: 1rem; padding: 0.9rem 1.1rem; border-radius: 10px; border: 1px solid var(--border); background: rgba(255,255,255,0.04); }
+    .demo-explain-result.is-saved { border-style: dashed; border-color: #f5c451; }
+    .demo-explain-label { margin: 0 0 0.4rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-body); }
+    .demo-explain-body { white-space: pre-wrap; line-height: 1.6; }
+    .demo-explain-msg { margin: 0; }
+
+    .demo-table-wrap { overflow-x: auto; }
+    .demo-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .demo-table th, .demo-table td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); }
+    .demo-table td.num, .demo-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .demo-see { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+    .demo-see li { margin-bottom: 0.5rem; }
+    @media (max-width: 560px) {
+      .demo-contribs li { grid-template-columns: 1fr auto; }
+      .demo-contrib-dir { grid-column: 1 / -1; }
+      .demo-verdict-score { text-align: left; }
+    }
+  </style>
+</head>
+<body data-theme="purple">
+  <div class="starfield"></div>
+
+  <!-- Nebula clouds -->
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+  <div class="nebula nebula-3"></div>
+
+  <!-- PokeAPI Official Artwork Sprites -->
+  <div class="pokemon-container pokemon-altaria">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/334.png" alt="Altaria" width="80" height="80">
+    <div class="cloud-puff cloud-puff-1"></div>
+    <div class="cloud-puff cloud-puff-2"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-sylveon">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/700.png" alt="Sylveon" width="70" height="70">
+    <div class="sparkle sparkle-1"></div>
+    <div class="sparkle sparkle-2"></div>
+    <div class="sparkle sparkle-3"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-milotic">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/350.png" alt="Milotic" width="90" height="50">
+    <div class="shimmer shimmer-1"></div>
+    <div class="shimmer shimmer-2"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-arceus">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/493.png" alt="Arceus" width="85" height="85">
+  </div>
+
+  <div class="pokemon-container pokemon-deoxys">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/386.png" alt="Deoxys" width="75" height="75">
+  </div>
+
+  <div class="pokemon-container pokemon-eevee">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png" alt="Eevee" width="55" height="55">
+  </div>
+
+  <div class="pokemon-container pokemon-jirachi">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/385.png" alt="Jirachi" width="60" height="60">
+  </div>
+
+  <!-- Shooting stars -->
+  <div class="shooting-star shooting-star-1"></div>
+  <div class="shooting-star shooting-star-2"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Joselyn</a>
+            <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="assignments-index.html">Assignments</a></li>
+        <li><a href="labs-index.html">Labs</a></li>
+        <li><a href="phishing-detection.html">Research</a></li>
+        <li><a href="security-dashboard.html">Dashboard</a></li>
+        <li><a href="shop.html">Shop</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-content">
+    <div class="page-header">
+      <h1>Live Phishing Detection Demo</h1>
+      <p class="subtitle">Paste a URL and watch a real Random Forest vote on it, then ask an AI assistant to explain why</p>
+    </div>
+
+    <div class="card">
+      <h2>How to use this demo</h2>
+      <ol class="demo-steps">
+        <li>Pick an example below, or type your own URL.</li>
+        <li>Press <strong>Analyze URL</strong> to see the Random Forest's verdict and which features pushed it.</li>
+        <li>Press <strong>Explain This Prediction</strong> to get a plain-language explanation from the AI assistant.</li>
+      </ol>
+      <p class="demo-note">
+        <strong>The classifier decides; the AI only explains.</strong> This page only counts the
+        characters in the text you enter. It never visits, opens or fetches the URL, so it is safe to try
+        any text. The examples use fictional <code>.test</code> domains, which can never exist on the real internet.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Analyze a URL</h2>
+      <form id="demo-form" autocomplete="off">
+        <label class="demo-label" for="demo-url">URL to analyze</label>
+        <div class="demo-input-row">
+          <input id="demo-url" class="demo-input" type="text" inputmode="url" spellcheck="false"
+                 maxlength="500" placeholder="e.g. http://examplebank-secure-login.verify-account.test/auth/update?id=1">
+          <button id="demo-analyze" class="project-btn project-btn-primary" type="submit">Analyze URL</button>
+          <button id="demo-clear" class="project-btn project-btn-secondary" type="button">Clear</button>
+        </div>
+        <p class="muted demo-presets-title">Or try an example:</p>
+        <div id="demo-presets" class="demo-presets" role="group" aria-label="Example URLs"></div>
+        <p id="demo-model-status" class="demo-status demo-status-idle" role="status">The model loads the first time you analyze a URL.</p>
+      </form>
+
+      <div id="demo-result" role="status" aria-live="polite" hidden></div>
+    </div>
+
+    <div class="card">
+      <h2>Explain this prediction</h2>
+      <div class="demo-explain-card-actions">
+        <button id="demo-explain-btn" class="project-btn project-btn-primary" type="button" disabled>Explain This Prediction</button>
+        <p id="demo-explain-hint" class="demo-explain-hint"></p>
+      </div>
+      <div id="demo-explain-result" class="demo-explain-result" role="status" aria-live="polite" hidden></div>
+      <p class="muted demo-small" style="margin-top:0.9rem;">
+        The assistant (Gemini, through a Cloudflare Worker that holds the API key) is given only the model's
+        numbers and is told not to give its own verdict. Live explanations can take 10-20 seconds and sometimes fail;
+        if that happens, the verdict above is never affected. See the
+        <a class="ref-link" href="ai-research.html">AI research page</a> for measured results.
+      </p>
+    </div>
+
+    <div id="demo-features-card" class="card" hidden>
+      <h2>Features extracted from this URL</h2>
+      <p class="muted">The model never sees the URL text itself, only these counts.</p>
+      <div class="demo-table-wrap">
+        <table class="demo-table">
+          <thead><tr><th>Feature</th><th>Dataset column</th><th class="num">Value</th></tr></thead>
+          <tbody id="demo-features"></tbody>
+        </table>
+      </div>
+      <p id="demo-features-note" class="muted demo-small" style="margin-top:0.6rem;"></p>
+    </div>
+
+    <div class="card">
+      <h2>What you're seeing</h2>
+      <ul class="demo-see">
+        <li><strong>Features extracted in your browser.</strong> The URL is turned into 19 numbers (length, dots, hyphens, slashes and so on) with plain JavaScript.</li>
+        <li><strong>Random Forest votes.</strong> The real exported scikit-learn model (100 decision trees, 82.58% accuracy on held-out data) is walked tree by tree in your browser. The share of trees voting phishing is the probability.</li>
+        <li><strong>Optional AI explanation.</strong> Only when you ask, the model's numbers are sent to the assistant, which translates them into plain language. It cannot change the verdict.</li>
+      </ul>
+      <p class="muted">
+        This is a classroom demo with real limits: it judges only the URL text, it can wrongly flag harmless
+        pages (false positives) and miss real phishing, and it is never a substitute for checking a link carefully.
+        The full project, including the dashboard, is on the
+        <a class="ref-link" href="phishing-detection.html">Phishing Detection page</a>.
+      </p>
+      <div class="project-actions">
+        <a class="project-btn project-btn-secondary" href="https://joselync12.github.io/Phishing-Website-Detection/" target="_blank" rel="noopener">Open full detector</a>
+        <a class="project-btn project-btn-secondary" href="ai-research.html">Read the AI research</a>
+      </div>
+    </div>
+  </main>
+
+
+  <footer>
+    <p>&copy; 2026 Joselyn | Information Technology | Kean University</p>
+  </footer>
+
+  <!-- Theme Switcher -->
+  <div class="theme-panel">
+    <button class="theme-option active" data-theme="purple" aria-label="Purple Galaxy">
+      <span class="theme-preview purple"></span>
+      Purple Galaxy
+    </button>
+    <button class="theme-option" data-theme="pink" aria-label="Pink Galaxy">
+      <span class="theme-preview pink"></span>
+      Pink Galaxy
+    </button>
+    <button class="theme-option" data-theme="blue" aria-label="Blue Galaxy">
+      <span class="theme-preview blue"></span>
+      Blue Galaxy
+    </button>
+  </div>
+
+  <!-- Chatbox -->
+  <button class="chatbox-toggle" aria-label="Open chat">💬</button>
+  <div class="chatbox-panel">
+    <div class="chatbox-header">
+      <div class="chatbox-title">
+        <img class="chatbox-avatar" src="assets/img/dawn.png" alt="Mission Comms avatar" width="34" height="34" onerror="this.style.display='none'">
+        <h3>Mission Comms</h3>
+      </div>
+      <button class="chatbox-close" aria-label="Close chat">&times;</button>
+    </div>
+    <div class="chatbox-messages"></div>
+    <div class="chatbox-input-area">
+      <input type="text" class="chatbox-input" placeholder="Ask me something...">
+      <button class="chatbox-mic" type="button" aria-label="Use microphone">🎤</button>
+      <button class="chatbox-send">Send</button>
+    </div>
+    <div class="chatbox-status" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Digital Person Panel -->
+  <div class="dp-panel">
+    <div class="dp-panel-header">
+      <img class="dp-panel-avatar" id="dp-panel-avatar" alt="Dawn" hidden>
+      <div class="dp-panel-title">
+        <h3>Dawn</h3>
+        <span class="dp-panel-avatar-status" id="dp-panel-avatar-status"></span>
+      </div>
+      <button class="dp-panel-close" aria-label="Close digital person">&times;</button>
+    </div>
+    <div class="dp-panel-messages" id="dp-panel-messages"></div>
+    <div class="dp-panel-input-area">
+      <input type="text" class="dp-panel-input" id="dp-panel-input" placeholder="Ask your digital person...">
+      <button class="dp-panel-mic" id="dp-panel-mic" type="button" aria-label="Use microphone">🎤</button>
+      <button class="dp-panel-send" id="dp-panel-send">Ask</button>
+    </div>
+    <div class="dp-panel-status" role="status" aria-live="polite" id="dp-panel-status"></div>
+  </div>
+
+  <script src="demo-core.js"></script>
+  <script src="demo.js"></script>
+  <script src="assignment-knowledge.js"></script>
+  <script src="script.js"></script>
+  <script src="digital-person.js"></script>
+  <script src="music.js"></script>
+  <script src="shop.js"></script>
+  <script src="customize.js"></script>
+</body>
+</html>

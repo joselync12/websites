@@ -3087,3 +3087,93 @@ tr.demo-new.demo-bad td {
     width: 108px;
   }
 }
+
+/* ===== Course project pages (assignments / labs index) ===== */
+
+/* Homepage quick-links grid */
+.quick-links {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+.quick-links li { margin: 0; }
+.quick-links a {
+  display: block;
+  height: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--accent2);
+  border-radius: 10px;
+  background: var(--glow-faint);
+  color: var(--accent2);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.quick-links a:hover,
+.quick-links a:focus-visible {
+  background: var(--accent2);
+  color: var(--bg);
+}
+.quick-links a span {
+  display: block;
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+.quick-links a:hover span,
+.quick-links a:focus-visible span { color: var(--bg); }
+
+/* Back / previous / next links on assignment pages */
+.back-links {
+  margin-top: 1.5rem;
+  font-size: 0.93rem;
+}
+.back-links a {
+  color: var(--accent2);
+  text-decoration: none;
+}
+.back-links a:hover,
+.back-links a:focus-visible { text-decoration: underline; }
+
+/* Small status badges for index entries */
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--accent2);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  margin-left: 0.5rem;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.badge.pending {
+  border-color: var(--text-muted);
+  color: var(--text-muted);
+}
+
+/* Index entry layout */
+.entry {
+  padding-top: 1.4rem;
+  margin-top: 1.4rem;
+  border-top: 1px solid var(--border);
+}
+.entry:first-of-type {
+  border-top: none;
+  margin-top: 0.4rem;
+  padding-top: 0;
+}
+.entry h2 { margin-bottom: 0.2rem; }
+.entry .subtitle { margin-top: 0; }
+.entry .meta {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0.3rem 0 0.7rem;
+}

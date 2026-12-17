@@ -43,7 +43,9 @@ function initDpPanel() {
   const sendBtn = document.getElementById('dp-panel-send');
   const statusEl = document.getElementById('dp-panel-status');
 
-  if (!toggle || !panel || !messages) return;
+  /* The old floating 👤 button was removed — the shared Customize panel's
+     Character row calls window.dpTogglePanel() with this same behaviour. */
+  if (!panel || !messages) return;
 
   let recognition = null;
 
@@ -100,7 +102,8 @@ function initDpPanel() {
   }
 
   // Open/close
-  toggle.addEventListener('click', () => {
+  // Open/close (shared with the Customize panel's Character row)
+  function togglePanel() {
     panel.classList.toggle('open');
     if (panel.classList.contains('open')) {
       if (!greeted) {
@@ -116,7 +119,9 @@ function initDpPanel() {
       }
       if (input) input.focus();
     }
-  });
+  }
+  if (toggle) toggle.addEventListener('click', togglePanel);
+  window.dpTogglePanel = togglePanel;
 
   if (closeBtn) {
     closeBtn.addEventListener('click', () => panel.classList.remove('open'));

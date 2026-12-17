@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joselyn | Lab 3: Network Transport and Applications</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="customize.css">
+  <style>
+    @page { size: Letter; }
+    .lab-note {
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      background: var(--glow-faint);
+      border: 1px dashed var(--accent2);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.93rem;
+      color: var(--text-body);
+    }
+    .lab-note strong { color: var(--accent2); }
+    .lab-meta {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .download-link {
+      display: inline-block;
+      margin-top: 0.7rem;
+      padding: 0.55rem 1.1rem;
+      border: 1px solid var(--accent2);
+      border-radius: 8px;
+      background: var(--glow-faint);
+      color: var(--accent2);
+      font-size: 0.93rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .download-link:hover,
+    .download-link:focus-visible {
+      background: var(--accent2);
+      color: var(--bg);
+    }
+    .figure1 {
+      margin: 1.2rem 0 0.4rem;
+    }
+    .figure1 img {
+      display: block;
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .figure1 figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.87rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+    .research-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+    .research-table th,
+    .research-table td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+    }
+    .research-table th {
+      background: var(--glow-faint);
+      color: var(--text);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .research-table td {
+      color: var(--text-body);
+    }
+    .code-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      margin: 0.8rem 0;
+      white-space: pre;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      line-height: 1.5;
+    }
+    .step-list { padding-left: 1.25rem; }
+    .step-list li { margin-bottom: 0.6rem; }
+    .pending-list { padding-left: 1.25rem; color: var(--text-muted); }
+    .pending-list li { margin-bottom: 0.45rem; }
+    .redacted {
+      background: #2a2a33;
+      color: #2a2a33;
+      border-radius: 3px;
+      padding: 0 0.3em;
+      user-select: none;
+      border-bottom: 2px solid var(--accent2);
+    }
+    .qa-block { margin-top: 1rem; }
+    .question { font-weight: 600; color: var(--text); }
+    .answer { color: var(--text-body); margin-top: 0.25rem; }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .back-links { margin-top: 1.4rem; font-size: 0.93rem; }
+    .back-links a { color: var(--accent2); text-decoration: none; }
+    .back-links a:hover { text-decoration: underline; }
+
+    @media print {
+      html, body { background: #fff !important; color: #14141c !important; }
+      .starfield, .nebula, .pokemon-container, .shooting-star,
+      .music-toggle, .music-panel, .shop-bag,
+      nav, .theme-toggle, .theme-panel, .chatbox-toggle, .chatbox-panel,
+      .dp-toggle, .dp-panel, footer, .download-link, .back-links { display: none !important; }
+      h1, h2, h3, .subtitle { text-shadow: none !important; }
+      .page-content { max-width: 100%; margin: 0; padding: 0; }
+      .card {
+        background: #fff !important;
+        border: 1px solid #d7d7de !important;
+        box-shadow: none !important;
+        padding: 0.3rem 0 1rem;
+      }
+      h1, h2, h3, .question { color: #14141c !important; }
+      .subtitle { color: #55555f !important; }
+      .lab-meta, .figure1 figcaption, .pending-list { color: #4a4a55 !important; }
+      p, li, td, .answer { color: #26262f !important; }
+      strong, b { color: inherit !important; }
+      .lab-note { background: #f6f4ff !important; border-color: #8b5cf6 !important; color: #26262f !important; }
+      .lab-note strong { color: #6d3ff0 !important; }
+      .research-table th { background: #efeff4 !important; color: #14141c !important; }
+      .research-table td { color: #26262f !important; }
+      .code-block { background: #f5f5f8 !important; color: #14141c !important; border-color: #d7d7de !important; }
+      .redacted { background: #d9d9de !important; color: #d9d9de !important; border-color: #8b5cf6 !important; }
+      .divider { border-top-color: #d7d7de !important; }
+      a { color: #14141c !important; text-decoration: none; }
+      figure, table, .qa-block, .lab-note { break-inside: avoid; page-break-inside: avoid; }
+      h2, h3 { break-after: avoid; page-break-after: avoid; }
+      .step-list { break-inside: auto; }
+    }
+  </style>
+</head>
+<body data-theme="purple">
+  <div class="starfield"></div>
+
+  <!-- Nebula clouds -->
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+  <div class="nebula nebula-3"></div>
+
+  <!-- PokeAPI Official Artwork Sprites -->
+  <div class="pokemon-container pokemon-altaria">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/334.png" alt="Altaria" width="80" height="80">
+    <div class="cloud-puff cloud-puff-1"></div>
+    <div class="cloud-puff cloud-puff-2"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-sylveon">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/700.png" alt="Sylveon" width="70" height="70">
+    <div class="sparkle sparkle-1"></div>
+    <div class="sparkle sparkle-2"></div>
+    <div class="sparkle sparkle-3"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-milotic">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/350.png" alt="Milotic" width="90" height="50">
+    <div class="shimmer shimmer-1"></div>
+    <div class="shimmer shimmer-2"></div>
+    <div class="shimmer shimmer-3"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-arceus">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/493.png" alt="Arceus" width="85" height="85">
+  </div>
+
+  <div class="pokemon-container pokemon-deoxys">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/386.png" alt="Deoxys" width="75" height="75">
+  </div>
+
+  <div class="pokemon-container pokemon-eevee">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png" alt="Eevee" width="75" height="75">
+  </div>
+
+  <div class="pokemon-container pokemon-jirachi">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/385.png" alt="Jirachi" width="85" height="85">
+  </div>
+
+  <!-- Shooting stars -->
+  <div class="shooting-star shooting-star-1"></div>
+  <div class="shooting-star shooting-star-2"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Joselyn</a>
+            <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="assignments-index.html">Assignments</a></li>
+        <li><a href="labs-index.html" class="active">Labs</a></li>
+        <li><a href="phishing-detection.html">Research</a></li>
+        <li><a href="security-dashboard.html">Dashboard</a></li>
+        <li><a href="shop.html">Shop</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-content">
+    <div class="page-header">
+      <h1>Lab 3 — Network Transport and Applications</h1>
+      <p class="subtitle">ARP, ICMP, DNS, TCP and TLS — from the home gateway to obi2.kean.edu</p>
+      <p class="lab-meta">
+        Course ID: CPS 3498 · Student: Joselyn Carvajal · Instructor: Xiwan Guo · Date: December 16, 2026
+      </p>
+      <p class="lab-meta" style="margin-top:0;">
+        <a class="download-link" href="Lab3/Lab-3-Network-Transport-and-Applications.pdf" target="_blank" rel="noopener">
+          ⬇ Read Lab 3 Report (PDF)
+        </a>
+      </p>
+    </div>
+
+    <div class="lab-note" role="note">
+      <span aria-hidden="true">🔒</span>
+      <span>
+        <strong>Privacy note.</strong> Every Media Access Control (MAC) address is redacted on this
+        page — my own adapter, the default gateway, and all neighbouring devices — inside
+        Wireshark's packet list, tree view <em>and</em> hexadecimal bytes pane alike. My username
+        and computer name are redacted from terminal output. The raw logs and the original
+        <code>.pcapng</code> capture files are retained as evidence but are not published.
+        Private RFC 1918 addresses (<code>192.168.1.x</code>) appear because the lab procedure
+        requires recording them; they are not routable on the public Internet. This lab was run
+        on my home network rather than the campus network — the handout itself warns that some
+        data may be harder to observe when the procedure is not performed on campus.
+      </span>
+    </div>
+
+    <!-- ================================================================== -->
+    <div class="card">
+      <h2>Description</h2>
+      <p>
+        Networks move data from point A to point B under protocol standards that decide how
+        traffic is signalled, ordered and delivered. The handout frames the lab around three
+        transport-layer behaviours: <strong>ICMP</strong>, which reports errors and unreachable
+        hosts; <strong>UDP</strong>, a connectionless protocol that trades completeness for
+        timeliness; and <strong>TCP</strong>, a connection-oriented protocol that guarantees
+        ordered, reliable delivery of a byte stream. Above them sit the applications — FTP for
+        file transfer, SMTP for sending mail between servers on TCP port 25, and POP3 (TCP 110)
+        or IMAP (TCP 143) for retrieving it. The point of the lab is to make those abstractions
+        visible in real packets with Wireshark, because understanding where cleartext and
+        encrypted traffic actually flows is a necessary step toward establishing a secure
+        connection.
+      </p>
+      <p>
+        In practice I set out to observe five things on my own machine. First, what really goes
+        on the wire during a ping — the address resolution that has to happen before an ICMP
+        echo can even leave the host, and the echo request/reply pair itself. Second, how a
+        name lookup looks when it crosses the network as a single UDP request and response.
+        Third, what a failed connection attempt to the course server <code>obi2.kean.edu</code>
+        looks like at the TCP layer when the SYN is never answered. Fourth, the TCP and TLS
+        exchange behind an HTTPS request to the same server, and the application-layer response
+        it returns. Fifth, a review of my own Google account's devices and third-party access.
+        The handout is written for Windows with <code>netstat</code> and telnet, so a secondary
+        objective was to use the macOS equivalents — <code>route</code>, <code>arp</code>,
+        <code>nslookup</code> and the built-in <code>ssh</code> client — and to record where the
+        two platforms genuinely differ. Because the lab was performed off campus, the handout's
+        own warning that "you may encounter difficulty in observing some data if you are not
+        performing the lab procedures on campus" turned out to be relevant, and the problems
+        table below records exactly what that cost.
+      </p>
+
+      <table class="research-table">
+        <thead>
+          <tr><th>Item</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Computer</strong></td><td>MacBook Pro 13-inch, 2020 (<code>MacBookPro16,3</code>), Quad-Core Intel Core i5</td></tr>
+          <tr><td><strong>Operating system</strong></td><td>macOS Sequoia 15.7.4</td></tr>
+          <tr><td><strong>Network</strong></td><td>Home Wi-Fi network, Wi-Fi interface <code>en0</code>; residential router as default gateway</td></tr>
+          <tr><td><strong>My IPv4 address</strong></td><td><code>192.168.1.64</code></td></tr>
+          <tr><td><strong>Default gateway</strong></td><td><code>192.168.1.1</code> (interface <code>en0</code>, MTU 1500)</td></tr>
+          <tr><td><strong>DNS resolver in use</strong></td><td><code>65.19.96.252</code> (UDP/TCP port 53)</td></tr>
+          <tr><td><strong>Targets</strong></td><td><code>kean.edu</code> → <code>131.125.16.38</code> (via <code>nslookup</code>); <code>obi2.kean.edu</code> → <code>131.125.16.42</code> (as seen in the TCP packets to ports 22 and 443)</td></tr>
+          <tr><td><strong>Date and time of tests</strong></td><td>December 16, 2026, beginning shortly after 12:02 AM local time</td></tr>
+          <tr><td><strong>Tools</strong></td><td>macOS Terminal (<code>route</code>, <code>arp</code>, <code>ping</code>, <code>nslookup</code>, <code>ssh</code>), Wireshark capturing on Wi-Fi <code>en0</code>, Safari</td></tr>
+          <tr><td><strong>Capture files</strong></td><td><code>wireshark_Wi-Fi04XC03.pcapng</code> (ARP/ICMP and DNS phases) and <code>wireshark_Wi-FiS7LP03.pcapng</code> (HTTPS phase) — kept as evidence, not published</td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top: 1rem;">
+        <strong>Identifying the gateway.</strong> Before any capture I read the routing table to
+        confirm where traffic leaves the host. <code>route -n get default</code> returned
+        gateway <code>192.168.1.1</code> on interface <code>en0</code>, and the ARP cache
+        already held the gateway's entry — exactly the condition the handout describes when it
+        says "the gateway already has an entry in your ARP cache" — so the procedure's
+        first active step was to delete that entry and watch it come back.
+      </p>
+
+      <figure class="figure1">
+        <img src="assets/img/lab3/lab3-01-gateway-arp.png"
+             alt="Terminal showing route -n get default returning gateway 192.168.1.1 on en0, followed by arp -a listing seven neighbours and the permanent mDNS entry with MAC addresses redacted"
+             width="1280" height="652" loading="lazy">
+        <figcaption>
+          <strong>Figure 1.</strong> Terminal: <code>route -n get default</code> (gateway
+          <code>192.168.1.1</code>, interface <code>en0</code>, flags
+          <code>&lt;UP, GATEWAY, DONE, STATIC, PRCLONING, GLOBAL&gt;</code>, MTU 1500) followed
+          by <code>arp -a</code>, which listed seven IPv4 neighbours — the gateway plus six
+          other home devices — and the permanent <code>mdns.mcast.net (224.0.0.251)</code>
+          entry. Every MAC address is redacted; the private addresses are shown because the
+          procedure requires recording them.
+        </figcaption>
+      </figure>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ================================================================== -->
+    <div class="card">
+      <h2>Procedure and Notes</h2>
+      <p>
+        Every command below was executed in my own terminal on December 16, 2026, with Wireshark
+        capturing on <code>en0</code>. Steps appear in the order performed, and each observation
+        is recorded inline as the handout requires.
+      </p>
+
+      <h3>Lab 3.1 — Network Transport</h3>
+      <ol class="step-list">
+        <li>
+          <strong>Read the gateway from the routing table</strong> with
+          <code>route -n get default</code> → gateway <code>192.168.1.1</code>, interface
+          <code>en0</code> (Figure 1).
+        </li>
+        <li>
+          <strong>Listed the current ARP entries</strong> with <code>arp -a</code>. Unlike the
+          handout's expectation of an empty table, the cache already held the gateway plus six
+          neighbouring home devices and the permanent mDNS entry — background traffic on a
+          residential network keeps re-populating it, exactly as the handout's notes warn.
+          Because the ping test must start with the gateway unresolved, I deleted the gateway
+          entry specifically:
+          <div class="code-block">$ sudo arp -d 192.168.1.1
+Password:
+192.168.1.1 (192.168.1.1) deleted</div>
+        </li>
+        <li>
+          <strong>Started a Wireshark capture</strong> on Wi-Fi <code>en0</code> and, while it
+          ran, pinged the gateway four times as the handout specifies:
+          <div class="code-block">$ ping -c 4 192.168.1.1
+PING 192.168.1.1 (192.168.1.1): 56 data bytes
+64 bytes from 192.168.1.1: icmp_seq=0 ttl=64 time=13.976 ms
+64 bytes from 192.168.1.1: icmp_seq=1 ttl=64 time=11.071 ms
+64 bytes from 192.168.1.1: icmp_seq=2 ttl=64 time=9.704 ms
+64 bytes from 192.168.1.1: icmp_seq=3 ttl=64 time=2.759 ms
+
+--- 192.168.1.1 ping statistics ---
+4 packets transmitted, 4 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 2.759/9.378/13.976/4.121 ms</div>
+          Four replies were received with 0% loss (Figure 4).
+        </li>
+        <li>
+          <strong>Stopped the capture and inspected the packets</strong> in Wireshark's three
+          sections — packet list, tree view and data (bytes) view. The display filter
+          <code>arp or icmp</code> was typed into the filter bar (green background confirming
+          valid syntax), isolating the ARP exchange and the four ICMP echo pairs; the full
+          capture held 1,393 packets of which 19 were displayed (Figure 5). I then opened the
+          first broadcast ARP packet — <strong>packet 1193</strong> — expanded Ethernet II and
+          the Address Resolution Protocol tree, and read the Destination line
+          (<code>ff:ff:ff:ff:ff:ff</code>, highlighted in the bytes view), the header order and
+          every ARP field (Figure 2). The reply immediately below it — <strong>packet
+          1194</strong> — was compared against the request (Figure 3).
+        </li>
+        <li>
+          <strong>Re-ran the ARP filter alone</strong> (<code>arp</code>) to confirm that only
+          address-resolution packets remained, then cleared the display filter, as the handout
+          describes.
+        </li>
+        <li>
+          <strong>Started a new capture and looked up a name:</strong>
+          <div class="code-block">$ nslookup kean.edu
+Server:    65.19.96.252
+Address:   65.19.96.252#53
+
+Non-authoritative answer:
+Name:    kean.edu
+Address: 131.125.16.38</div>
+          The capture was stopped once the answer arrived (Figure 6), and the DNS request and
+          response packets were expanded to read the UDP ports and checksums (Figures 7 and 8).
+        </li>
+        <li>
+          <strong>Connection attempt to the course server.</strong> The handout's step uses
+          telnet; since Lab 3.2 states that "for Mac, ssh has been implemented on Terminal," I
+          tested reachability with the built-in SSH client instead (no telnet client was
+          installed, and installing one could not have helped if the port itself is closed or
+          filtered). I attempted:
+          <div class="code-block">$ ssh -o ConnectTimeout=5 YOUR_KEAN_USERNAME@obi2.kean.edu
+ssh: connect to host obi2.kean.edu port 22: Operation timed out
+$ ssh -o ConnectTimeout=8 YOUR_KEAN_USERNAME@obi2.kean.edu
+ssh: connect to host obi2.kean.edu port 22: Operation timed out</div>
+          Both attempts timed out (Figure 11). I had typed the handout's placeholder username
+          literally; it never came into play, because the failure occurred at the TCP connect
+          stage, before any authentication exchange could begin. Wireshark, filtered with
+          <code>tcp.port == 22</code>, shows exactly what happened on the wire: the SYN
+          (packet 567) and four retransmissions one second apart that were never answered
+          (Figures 9 and 10).
+        </li>
+      </ol>
+
+      <h3>Lab 3.2 — Network Applications</h3>
+      <ol class="step-list">
+        <li>
+          <strong>Web page for the upload step.</strong> The handout says "if you already have
+          an <code>index.html</code> file written, use the html file and skip to step 5" — I
+          used the <code>index.html</code> of this site. The file was <em>not</em> uploaded:
+          the course server was unreachable (step 3), so the SFTP transfer, the
+          <code>public_html</code> directory creation and the <code>https://obi2.kean.edu/~…</code>
+          page check could not be performed.
+        </li>
+        <li>
+          <strong>Server-side steps — NOT PERFORMED.</strong> Because SSH never connected, none
+          of the obi2 steps were executed: <code>passwd</code> password change,
+          <code>ls -al</code>, <code>cat /etc/passwd</code>, <code>chmod 0755</code>,
+          <code>mkdir public_html</code>, the SFTP upload with Wireshark observing it, and the
+          personal page check. The email steps of Lab B (sending through <code>mail</code>, the
+          <code>-r spoofing@obi2.kean.edu</code> variant, and reading the server's reply) were
+          likewise not performed — all of them require the same unreachable login.
+        </li>
+        <li>
+          <strong>HTTPS test — PERFORMED, server answered 403.</strong> In Safari I entered
+          <code>https://obi2.kean.edu</code>. The server responded with an error page (Figure
+          13): title <em>403 Forbidden</em>, heading <em>Forbidden</em>, body
+          "You don't have permission to access / on this server."
+        </li>
+        <li>
+          <strong>Captured the TCP/TLS exchange.</strong> A Wireshark capture filtered with
+          <code>ip.addr == 131.125.16.42 &amp;&amp; tcp.port == 443</code> recorded the full
+          session (Figure 12): the three-way handshake (SYN 646, SYN-ACK 647, ACK 648), a TLS
+          <em>Client Hello</em> carrying <code>SNI=obi2.kean.edu</code> (packet 649), the
+          <em>Server Hello</em> (packet 652) and subsequent application data — Wireshark marks
+          the conversation "Complete, WITH_DATA (31)". The SYN's TCP checksum was recorded as
+          <code>0x92d2 [unverified]</code>.
+        </li>
+        <li>
+          <strong>Google account review — PERFORMED.</strong> I opened my Google account's
+          Security Checkup — the destination of the handout's Settings → Details →
+          "Security Checkup" path; the intermediate windows were not captured — and expanded
+          <em>Your devices</em> (Figure 14) and the <em>Linked apps</em> page (Figure 15),
+          recording the sessions and third-party access shown there.
+        </li>
+      </ol>
+
+      <h3>Problems encountered and how they were handled</h3>
+      <table class="research-table">
+        <thead>
+          <tr><th>Problem</th><th>What was observed</th><th>How it was handled</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>SSH to <code>obi2.kean.edu</code> port 22 timed out — twice</td>
+            <td>With <code>ConnectTimeout=5</code> and again with <code>ConnectTimeout=8</code>,
+              the terminal returned <code>ssh: connect to host obi2.kean.edu port 22: Operation
+              timed out</code>. On the wire, SYN packet 567 was followed by retransmissions
+              610, 658, 809 and 814 — exactly one second apart — and no SYN-ACK ever arrived;
+              Wireshark marked the stream "Incomplete, SYN_SENT". <em>Possible explanation
+              (not verified):</em> the handout itself warns that observing data is harder when
+              the lab is not performed on campus, so the server or its firewall may not accept
+              connections from off campus. The cause is not determined from my evidence.</td>
+            <td>Recorded the timeout exactly as observed and marked every login-dependent step
+              (password change, <code>ls -al</code>, <code>cat /etc/passwd</code>,
+              <code>chmod</code>, <code>mkdir public_html</code>, SFTP upload, personal page,
+              and all of Lab B's email steps) as <strong>not observed</strong> rather than
+              reconstructing them. The port-22 SYN capture was still used to answer the TCP
+              header questions the handout asks.</td>
+          </tr>
+          <tr>
+            <td>HTTPS request to <code>obi2.kean.edu</code> returned HTTP 403</td>
+            <td>The server answered with an Apache-style error page: "403 Forbidden — You
+              don't have permission to access / on this server." A page was served, so the
+              request reached the web server; <em>why</em> the server refused it is not
+              determined from my evidence and no cause is claimed here.</td>
+            <td>Reported the status code and body verbatim (Figure 13) and answered the
+              handout's port and checksum questions from the separate port-443 capture
+              (Figure 12), which shows the connection itself completing normally.</td>
+          </tr>
+          <tr>
+            <td>No telnet, FTP or plaintext HTTP packets were observed</td>
+            <td>Telnet was not installed (SSH was used instead, per Lab 3.2's Mac note), the
+              SFTP upload never happened because the login failed, and my HTTPS capture was
+              deliberately filtered to <code>tcp.port == 443</code>, so any port-80 traffic —
+              if the browser generated any — was outside the capture.</td>
+            <td>Answered "what other protocols can you find" from the captures actually taken
+              (ARP, ICMP, DNS/UDP, TCP and TLS are present; FTP and HTTP are not) and marked
+              the steps that could not be performed as <strong>not observed</strong>. A
+              separate port-80 capture was not taken, so none is claimed.</td>
+          </tr>
+          <tr>
+            <td>The Google account screenshots show a "403 Forbidden" banner at the top of the
+              page area</td>
+            <td>Visible in both account screenshots (Figures 14 and 15) beneath the address
+              bar. I did not investigate its origin.</td>
+            <td>The Security Checkup and Linked-apps content below the banner rendered
+              completely and legibly, and that content — not the banner — is what I recorded
+              as evidence. The banner is noted here so the screenshots are not misread.</td>
+          </tr>
+          <tr>
+            <td>The handout's Gmail "Details" pop-up navigation was not captured</td>
+            <td>I reached the Security Checkup pages directly at <code>myaccount.google.com</code>;
+              the intermediate Settings → Details window does not appear in my screenshots.</td>
+            <td>Recorded only the pages I actually captured and said so, instead of claiming
+              the full click-path as observed.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ================================================================== -->
+    <div class="card">
+      <h2>Results and Reports</h2>
+
+      <h3>R1 — ARP: resolving the gateway</h3>
+      <p>
+        With the gateway entry deleted, the ping forced a fresh resolution. The capture shows
+        the broadcast request (packet 1193, time 34.449909, frame length 42) and the unicast
+        reply right below it (packet 1194).
+      </p>
+
+      <figure class="figure1">
+        <img src="assets/img/lab3/lab3-02-arp-request.png"
+             alt="Wireshark packet 1193: Ethernet II with destination Broadcast ff:ff:ff:ff:ff:ff and ARP request fields, target MAC all zeros, sender 192.168.1.64 asking who has 192.168.1.1"
+             width="1600" height="1264" loading="lazy">
+        <figcaption>
+          <strong>Figure 2.</strong> Wireshark — packet 1193, the ARP <em>request</em>. Ethernet
+          II: <em>Destination: Broadcast (ff:ff:ff:ff:ff:ff)</em> (also highlighted in the
+          bytes pane), <em>Source</em> my adapter (redacted), <em>Type: ARP (0x0806)</em>. ARP:
+          Hardware type Ethernet (1), Protocol type IPv4 (0x0800), Hardware size 6, Protocol
+          size 4, <strong>Opcode: request (1)</strong>, Sender MAC (redacted), Sender IP
+          <code>192.168.1.64</code>, <strong>Target MAC 00:00:00:00:00:00</strong>, Target IP
+          <code>192.168.1.1</code>. Packet list row: "Who has 192.168.1.1? Tell 192.168.1.64",
+          Length 42, Time 34.449909.
+        </figcaption>
+      </figure>
+
+      <figure class="figure1">
+        <img src="assets/img/lab3/lab3-03-arp-reply.png"
+             alt="Wireshark packet 1194: ARP reply with opcode 2, sender 192.168.1.1 and target 192.168.1.64, MAC addresses redacted"
+             width="1600" height="1265" loading="lazy">
+        <figcaption>
+          <strong>Figure 3.</strong> Wireshark — packet 1194, the ARP <em>reply</em>. Ethernet
+          II: <em>Source</em> the gateway (vendor label and MAC redacted), <em>Destination</em>
+          my adapter (redacted), <em>Type: ARP (0x0806)</em>, with a
+          <em>Trailer: 00000000000000000000</em> padding the frame to the Ethernet minimum.
+          ARP: <strong>Opcode: reply (2)</strong>, Sender MAC (redacted), Sender IP
+          <code>192.168.1.1</code>, Target MAC (redacted), Target IP <code>192.168.1.64</code>.
+          The bytes pane's MAC bytes are painted over as well.
+        </figcaption>
+      </figure>
+
+      <div class="qa-block">
+        <p class="question">What types of packets are being sent during the ping request?</p>
+        <p class="answer">
+          Two kinds, and both are visible in Figure 5 under the filter
+          <code>arp or icmp</code>: <strong>ARP</strong> packets — the broadcast request
+          "Who has 192.168.1.1? Tell 192.168.1.64" (packet 1193) and the gateway's reply
+          (packet 1194), needed because I had just deleted the gateway from the cache — and
+          <strong>ICMP</strong> packets: four echo requests and four echo replies. The ARP
+          exchange is the prerequisite; the ICMP pair is the ping itself.
+        </p>
+      </div>
+
+      <div class="qa-block">
+        <p class="question">What is the broadcast address in hexadecimal?</p>
+        <p class="answer">
+          <code>ff:ff:ff:ff:ff:ff</code> — shown by Wireshark as
+          <em>Destination: Broadcast (ff:ff:ff:ff:ff:ff)</em> in Figure 2 and highlighted in
+          the data (bytes) view, where the first six bytes of the frame read
+          <code>ff ff ff ff ff ff</code>.
+        </p>
+      </div>
+
+      <div class="qa-block">
+        <p class="question">Which is first, the source or the destination? What else is in the
+          Ethernet part of the header?</p>
+        <p class="answer">
+          The <strong>destination comes first</strong>, then the source — Wireshark's Ethernet
+          II tree in Figure 2 lists <em>Destination</em> above <em>Source</em>, and on the wire
+          the frame is literally dst-MAC, src-MAC, then a two-byte <strong>Type</strong>
+          field. The Type here is <code>0x0806</code> (ARP); for IPv4 data frames it would be
+          <code>0x0800</code>. Everything after that 14-byte header is payload — in these
+          packets the 28-byte ARP message, padded with a trailer to reach the 60-byte Ethernet
+          minimum (visible as <em>Trailer: 00000000000000000000</em> in Figure 3).
+        </p>
+      </div>
+
+      <div class="qa-block">
+        <p class="question">What are the fields of the Address Resolution Protocol, and do they
+          all have data?</p>
+        <p class="answer">
+          Eight fields, all present and all carrying a value in both packets: <strong>Hardware
+          type</strong> (Ethernet, 1), <strong>Protocol type</strong> (IPv4, 0x0800),
+          <strong>Hardware size</strong> (6), <strong>Protocol size</strong> (4),
+          <strong>Opcode</strong> (request 1 / reply 2), <strong>Sender MAC address</strong>,
+          <strong>Sender IP address</strong>, <strong>Target MAC address</strong> and
+          <strong>Target IP address</strong>. Yes, they all have data — with one meaningful
+          exception: in the <em>request</em> the Target MAC is <code>00:00:00:00:00:00</code>,
+          because that is precisely the value being asked for. In the reply every field is
+          filled with real values.
+        </p>
+      </div>
+
+      <div class="qa-block">
+        <p class="question">What are some differences between the broadcast request and the
+          reply?</p>
+        <p class="answer">
+          Five differences, visible by comparing Figures 2 and 3: the <strong>opcode</strong>
+          changes from request (1) to reply (2); the <strong>Ethernet destination</strong>
+          changes from Broadcast <code>ff:ff:ff:ff:ff:ff</code> to a unicast frame addressed to
+          my adapter; the <strong>roles swap</strong> — the request is sender me / target
+          gateway, the reply is sender gateway / target me; the <strong>target MAC</strong>
+          goes from all zeros to a real address; and the <strong>Info column</strong> changes
+          from the question "Who has 192.168.1.1? Tell 192.168.1.64" to the answer "192.168.1.1
+          is at …" (the address itself redacted here).
+        </p>
+      </div>
+
+      <div class="qa-block">
+        <p class="question">What protocol does Wireshark list as being used by ping to send and
+          reply?</p>
+        <p class="answer">
+          <strong>ICMP — Internet Control Message Protocol.</strong> In Figure 5 each exchange
+          is a 98-byte <em>Echo (ping) request</em> followed by an <em>Echo (ping) reply</em>,
+          both carrying <code>id=0xf2b5</code>, <code>seq</code> 0 through 3, and
+          <code>ttl=64</code>. Ping is not TCP or UDP; it rides directly inside IP with
+          protocol number 1.
+        </p>
+      </div>
+
+      <h3>R2 — Ping measurements</h3>
+      <figure class="figure1">
+        <img src="assets/img/lab3/lab3-04-ping-results.png"
+             alt="Terminal showing sudo arp -d deleting the gateway entry, then ping -c 4 with four replies and 0.0 percent packet loss, average 9.378 milliseconds"
+             width="1372" height="520" loading="lazy">
+        <figcaption>
+          <strong>Figure 4.</strong> Terminal: <code>sudo arp -d 192.168.1.1</code> →
+          "192.168.1.1 (192.168.1.1) deleted", then <code>ping -c 4 192.168.1.1</code> → four
+          replies (13.976, 11.071, 9.704, 2.759 ms), <strong>0.0% packet loss</strong>,
+          round-trip min/avg/max/stddev = <strong>2.759/9.378/13.976/4.121 ms</strong>, all
+          with <code>ttl=64</code>. Prompts and the local path are redacted.
+        </figcaption>
+      </figure>
+      <table class="research-table">
+        <thead><tr><th>Question</th><th>Answer from the recorded output</th></tr></thead>
+        <tbody>
+          <tr><td>Time value for all four replies</td><td>13.976, 11.071, 9.704, 2.759 ms; average 9.378 ms; 0% loss</td></tr>
+          <tr><td>TTL observed</td><td><code>64</code> in every reply — the gateway answered from a directly connected host rather than forwarding, and the echo request also carried <code>ttl=64</code> in the capture</td></tr>
+          <tr><td>Loss</td><td>4 transmitted, 4 received, 0.0%</td></tr>
+        </tbody>
+      </table>
+
+      <figure class="figure1">
+        <img src="assets/img/lab3/lab3-05-ping-capture.png"
+             alt="Wireshark display filter arp or icmp showing 19 of 1393 packets: the gateway ARP request and reply plus four ICMP echo request and reply pairs with background ARP traffic"
+             width="1506" height="939" loading="lazy">
+        <figcaption>
+          <strong>Figure 5.</strong> Wireshark with display filter <code>arp or icmp</code> —
+          19 of 1,393 captured packets displayed. Packets 1193/1194 are the gateway ARP
+          request/reply; four <em>Echo (ping) request / reply</em> pairs follow
+          (<code>id=0xf2b5</code>, seq 0–3, <code>ttl=64</code>, 98-byte frames), interleaved
+          with ordinary background ARP from other home devices (including a neighbour
+          announcing itself and another host resolving the DNS resolver). MAC addresses are
+          redacted in every column.
+        </figcaption>
+      </figure>
+
+      <h3>R3 — DNS over UDP</h3>
+      <figure class="figure1">
+        <img src="assets/img/lab3/lab3-06-dns-lookup.png"
+             alt="Terminal nslookup kean.edu returning server 65.19.96.252 port 53 and non-authoritative answer kean.edu 131.125.16.38"
+             width="1146" height="270" loading="lazy">
+        <figcaption>
+          <strong>Figure 6.</strong> Terminal: <code>nslookup kean.edu</code> — Server
+          <code>65.19.96.252</code>, Address <code>65.19.96.252#53</code>, Non-authoritative
+          answer: <code>kean.edu</code> → <code>131.125.16.38</code>. Prompt redacted.
+        </figcaption>
+      </figure>
+
+      <figure class="figure1">
+        <img src="assets/img/lab3/lab3-07-dns-query.png"
+             alt="Wireshark packet 606 DNS query: UDP source port 56300 to destination port 53, checksum 0xd718, standard query for A kean.edu"
+             width="1600" height="1233" loading="lazy">
+        <figcaption>
+          <strong>Figure 7.</strong> Wireshark — packet 606, the DNS <em>query</em>, time
+          20.214122: <code>192.168.1.64 → 65.19.96.252</code>, <strong>UDP Source Port:
+          56300, Destination Port: 53</strong>, <strong>Checksum: 0xd718</strong>, list Info
+          "Standard query 0x3540 A kean.edu", frame length 68.
+        </figcaption>
+      </figure>
+
+      <figure class="figure1">
+        <img src="assets/img/lab3/lab3-08-dns-reply.png"
+             alt="Wireshark packet 607 DNS response: UDP source port 53 to destination port 56300, checksum 0x0195, answer A 131.125.16.38"
+             width="1600" height="1273" loading="lazy">
+        <figcaption>
+          <strong>Figure 8.</strong> Wireshark — packet 607, the DNS <em>response</em>, time
+          20.226622: <code>65.19.96.252 → 192.168.1.64</code>, <strong>UDP Source Port: 53,
+          Destination Port: 56300</strong>, <strong>Checksum: 0x0195</strong>, list Info
+          "Standard query response 0x3540 A kean.edu A 131.125.16.38", frame length 84. The
+          request and response are 12.5 ms apart — one round trip, no connection setup.
+        </figcaption>
+      </figure>
+
+      <div class="qa-block">
+        <p class="question">What are the source/destination ports and the checksum value of the
+          DNS packets?</p>
+        <p class="answer">
+          Query (packet 606): source <strong>56300</strong> → destination <strong>53</strong>,
+          UDP checksum <strong>0xd718</strong>. Response (packet 607): source <strong>53</strong>
+          → destination <strong>56300</strong>, checksum <strong>0x0195</strong>. The ephemeral
+          port 56300 is chosen by my machine and reused as the destination of the reply, so a
+          single request/response pair needs no session — the essence of UDP. (Wireshark marks
+          both checksums as computed by it, since UDP checksum offloading means the value on
+          the wire may differ from the one shown.)
+        </p>
+      </div>
+
+      <h3>R4 — TCP connection attempt to obi2.kean.edu (port 22)</h3>
+
+      <figure class="figure1">
+        <img src="assets/img/lab3/lab3-11-tcp-syn.png"
+             alt="Wireshark packet 567 TCP SYN from 192.168.1.64 port 54721 to 131.125.16.42 port 22 with header length 44 bytes and conversation incomplete SYN_SENT"
+             width="1600" height="1242" loading="lazy">
+        <figcaption>
+          <strong>Figure 9.</strong> Wireshark — packet 567, the first TCP segment toward the
+          SSH port, time 17.587620: <code>192.168.1.64:54721 → 131.125.16.42:22</code>,
+          <strong>Flags: 0x002 (SYN)</strong>, Header Length 44 bytes (20 + 24 bytes of
+          options: MSS, NOP, timestamps, SACK), Sequence Number 0 (raw 600275777),
+          Acknowledgment Number 0, Window 65535, Stream index 14, and
+          "Conversation completeness: <strong>Incomplete, SYN_SENT</strong>" — the connection
+          never progressed. The checksum field is not visible in this screenshot, so no
+          checksum value is claimed for packet 567. MAC bytes in the data pane are redacted.
+        </figcaption>
+      </figure>
+
+      <figure class="figure1">
+        <img src="assets/img/lab3/lab3-12-ssh-retrans.png"
+             alt="Wireshark filter tcp.port equals 22 showing SYN packet 567 followed by four TCP retransmissions one second apart, never answered"
+             width="1600" height="1005" loading="lazy">
+        <figcaption>
+          <strong>Figure 10.</strong> Wireshark with display filter
+          <code>tcp.port == 22</code>: the original SYN (567, t=17.587620) followed by four
+          <em>[TCP Retransmission]</em> SYNs — <strong>610</strong> (18.588705),
+          <strong>658</strong> (19.590079), <strong>809</strong> (20.590506) and
+          <strong>814</strong> (21.591509) — each exactly 1.001 s after the previous one, all
+          from <code>192.168.1.64</code> to <code>131.125.16.42</code>, all 78-byte frames
+          carrying <code>54721 → 22 [SYN]</code>. No reply from port 22 ever appears: the
+          server (or something in the path) stayed silent for the full four seconds.
+        </figcaption>
+      </figure>
+
+      <figure class="figure1">
+        <img src="assets/img/lab3/lab3-10-ssh-timeout.png"
+             alt="Terminal showing two ssh attempts to obi2.kean.edu port 22 with ConnectTimeout 5 and 8, both returning Operation timed out"
+             width="1420" height="270" loading="lazy">
+        <figcaption>
+          <strong>Figure 11.</strong> Terminal: <code>ssh -o ConnectTimeout=5
+          …@obi2.kean.edu</code> → "ssh: connect to host obi2.kean.edu port 22: Operation
+          timed out", then the same command with <code>ConnectTimeout=8</code> → timed out
+          again. Username and prompt redacted.
+        </figcaption>
+      </figure>
+
+      <div class="qa-block">
+        <p class="question">What are the source/destination ports of the connection toward
+          obi2, and what is the checksum value?</p>
+        <p class="answer">
+          Source port <strong>54721</strong> (an ephemeral port chosen by my machine),
+          destination port <strong>22</strong> (SSH) — packet 567, Figure 9. <strong>The
+          checksum value for packet 567 was not visible in my capture screenshot</strong>, so I
+          have not recorded one and will not invent it. For comparison, the port-443 SYN in R5
+          <em>was</em> captured with its checksum: <code>0x92d2 [unverified]</code>.
+        </p>
+      </div>
+
+      <h3>R5 — HTTPS: TCP and TLS to obi2.kean.edu (port 443)</h3>
+
+      <figure class="figure1">
+        <img src="assets/img/lab3/lab3-13-tls-handshake.png"
+             alt="Wireshark capture filtered to port 443 showing SYN 646 with checksum 0x92d2, SYN-ACK, ACK, Client Hello with SNI obi2.kean.edu and Server Hello"
+             width="1600" height="1234" loading="lazy">
+        <figcaption>
+          <strong>Figure 12.</strong> Wireshark with display filter
+          <code>ip.addr == 131.125.16.42 &amp;&amp; tcp.port == 443</code>. Handshake: packet
+          646 <code>55414 → 443 [SYN]</code> (TCP checksum <strong>0x92d2 [unverified]</strong>,
+          header 44 bytes, window 65535), 647 <code>443 → 55414 [SYN, ACK]</code>, 648
+          <code>55414 → 443 [ACK]</code> — then TLS: packet 649
+          <strong>Client Hello (SNI=obi2.kean.edu)</strong> (583 bytes) and packet 652
+          <em>Server Hello</em> (1514 bytes), with further TLS/TCP data to packet 665.
+          Wireshark marks the conversation "Complete, WITH_DATA (31)" — unlike the port-22
+          attempt, this connection fully succeeded.
+        </figcaption>
+      </figure>
+
+      <figure class="figure1">
+        <img src="assets/img/lab3/lab3-09-https-403.png"
+             alt="Safari displaying 403 Forbidden at obi2.kean.edu with the message you don't have permission to access slash on this server"
+             width="1572" height="1622" loading="lazy">
+        <figcaption>
+          <strong>Figure 13.</strong> Safari at <code>obi2.kean.edu</code>: page title
+          <em>403 Forbidden</em>, heading <em>Forbidden</em>, body "You don't have permission
+          to access / on this server." — the application-layer response to the HTTPS request.
+        </figcaption>
+      </figure>
+
+      <div class="qa-block">
+        <p class="question">Do you see any packets listed as http protocol? What are the
+          source/destination ports and the checksum?</p>
+        <p class="answer">
+          <strong>No HTTP packets appear in my capture</strong> — the exchange on port 443 is
+          TLS (Client Hello / Server Hello), which is what an <code>https://</code> URL
+          produces; plaintext HTTP would not be used by the browser for this URL. My capture
+          was filtered to <code>tcp.port == 443</code>, so I can only state what that capture
+          shows, and I did not take a separate port-80 capture. The TCP details for this
+          connection: source port <strong>55414</strong> → destination port <strong>443</strong>,
+          checksum <strong>0x92d2 [unverified]</strong> (packet 646, Figure 12).
+        </p>
+      </div>
+
+      <div class="qa-block">
+        <p class="question">What differences do you notice between the TCP and UDP headers?</p>
+        <p class="answer">
+          Both were visible in this lab. <strong>UDP</strong> is minimal — 8 bytes: source
+          port, destination port, length, checksum (Figures 7 and 8 carry all four, no
+          sequence numbers, no flags, no handshake: one packet out, one packet back, 12.5 ms
+          apart). <strong>TCP</strong> is large and stateful: Wireshark showed a
+          <em>44-byte header</em> on both SYNs — 20 fixed bytes plus 24 bytes of options (MSS
+          1460, window scaling, timestamps, SACK permitted) — containing sequence and
+          acknowledgment numbers, flags (SYN, SYN-ACK, ACK), a window size, checksum, urgent
+          pointer and options (Figures 9 and 12). That extra machinery is what buys TCP its
+          guarantees: the three-way handshake (646/647/648), retransmission of lost segments
+          (Figure 10's four retries), ordering and reliability — at the cost of the setup and
+          overhead that UDP deliberately avoids.
+        </p>
+      </div>
+
+      <h3>R6 — Google account review</h3>
+
+      <figure class="figure1">
+        <img src="assets/img/lab3/lab3-14-devices.png"
+             alt="Google Security Checkup Your devices showing current Mac session in Newark and an iPhone session from December 15"
+             width="1540" height="1618" loading="lazy">
+        <figcaption>
+          <strong>Figure 14.</strong> <code>myaccount.google.com</code> → Security Checkup →
+          <em>Your devices</em>, with the banner "Complete 2 recommended actions". Under
+          "Where you're signed in": <strong>1 session on Mac computer</strong> (Mac OS,
+          Newark, NJ, USA) marked <em>Your current session</em>, and <strong>1 session on
+          iPhone</strong> (United States, Dec 15, iOS Account Manager). Recent security
+          activity: "No activity in the last 28 days". A "403 Forbidden" banner is visible at
+          the top of the window; I did not investigate it, and the Security Checkup content
+          below it is what I recorded.
+        </figcaption>
+      </figure>
+
+      <div class="qa-block">
+        <p class="question">Do you see any open session other than your current one? Did you
+          sign out of it?</p>
+        <p class="answer">
+          <strong>Yes — one other session:</strong> an iPhone session (United States,
+          December 15, "iOS Account Manager"), alongside my current Mac session (Figure 14).
+          The handout says to sign out of other sessions if present. <strong>I did not record
+          signing out of it</strong>: my evidence only shows the session listed, so the sign-out
+          is marked <strong>pending / not performed as far as my evidence shows</strong> rather
+          than claimed.
+        </p>
+      </div>
+
+      <figure class="figure1">
+        <img src="assets/img/lab3/lab3-15-linked-apps.png"
+             alt="Google account Linked apps page showing Sign in with Google tab with Adobe and Google Antigravity listed"
+             width="1558" height="1606" loading="lazy">
+        <figcaption>
+          <strong>Figure 15.</strong> <code>myaccount.google.com</code> → <em>Linked apps</em>
+          ("Review your linked apps", "See the data you're sharing with your linked apps").
+          View-by tabs: "Sign in with Google (1)", "Access to Any account access (1)",
+          "Linked account (0)". The list shows <strong>Adobe</strong> and
+          <strong>Google Antigravity</strong>. Same "403 Forbidden" banner at top (not
+          investigated).
+        </figcaption>
+      </figure>
+
+      <div class="qa-block">
+        <p class="question">Is there any third-party access to your account? Which apps, and
+          did you remove their access?</p>
+        <p class="answer">
+          <strong>Yes.</strong> The Linked apps page lists two entries with access through
+          "Sign in with Google": <strong>Adobe</strong> and <strong>Google Antigravity</strong>
+          (Figure 15), and the page offers per-app controls to view shared data or remove
+          access. <strong>Removal was not performed/recorded</strong> in my evidence, so it is
+          marked <strong>pending</strong> — I am reporting what the page showed, not an action
+          I cannot document. The Security Checkup banner also reports "Complete 2 recommended
+          actions", which I likewise did not act on during this session.
+        </p>
+      </div>
+
+      <h3>Lab B — Email questions (not performed)</h3>
+      <table class="research-table">
+        <thead><tr><th>Handout question</th><th>Status and answer</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>What message did you get from the mail server after <code>mail</code>?</td>
+            <td><strong>Not observed.</strong> The step runs on obi2, which I could not log in
+              to (Figure 11), so no <code>mail</code> command was executed and no server reply
+              exists to report.</td>
+          </tr>
+          <tr>
+            <td>Can you think of a way this process can be exploited?</td>
+            <td><em>Conceptual answer only — not demonstrated in this session:</em> SMTP has no
+              built-in authentication of the sender, so a client can claim any From address it
+              likes; that is exactly what the handout's <code>mail -r
+              spoofing@obi2.kean.edu</code> variant would have shown in the headers. I mark it
+              as reasoning, not as an observation, because the step was not performed.</td>
+          </tr>
+          <tr>
+            <td>What is the difference in the email header between the normal and the spoofed
+              send? Is there a way to find the true identity of the sender?</td>
+            <td><strong>Not observed</strong> — neither send was performed, so no headers were
+              captured. Conceptually (again, not demonstrated): the difference would appear in
+              the envelope/handler lines such as <code>From</code> and <code>Return-Path</code>,
+              and the only trustworthy identification of a real sender would come from the
+              sending server's own logs or a trusted relay — not from the message body, which
+              can be forged freely.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Conclusion</h3>
+      <p>
+        The handout's protocol picture was observable end to end on a single evening's capture.
+        Deleting the gateway's ARP entry and pinging made the layer-2 scaffolding visible: a
+        broadcast request carrying a zeroed target MAC, a unicast reply from the gateway, and
+        only then the ICMP echo traffic — four request/reply pairs, 0% loss, 9.378 ms average,
+        ttl 64. The DNS lookup showed UDP at its purest: one 68-byte query on port 56300 → 53
+        and one 84-byte answer 12.5 ms later, with no connection ever being established. The
+        TCP attempt to obi2 showed the opposite temperament — a SYN, four retransmissions spaced
+        exactly one second apart, a stream left in SYN_SENT, and finally a client-side timeout
+        rather than a forged success.
+      </p>
+      <p>
+        The port-443 session proved the same stack could also succeed: a clean three-way
+        handshake, a TLS Client Hello whose SNI field named <code>obi2.kean.edu</code> in the
+        clear, a Server Hello, and a completed conversation — which then received an
+        application-layer <strong>403 Forbidden</strong> from the server. That combination is
+        the lesson in miniature: TLS protects the payload's confidentiality and integrity, but
+        the destination hostname still travels visibly in SNI, and encryption says nothing about
+        <em>authorization</em> — the server was perfectly reachable and still refused the
+        request. Likewise, ARP did its job without any authentication whatsoever: any host on
+        my LAN could have answered "Who has 192.168.1.1?" for the gateway, which is why
+        monitoring the ARP cache for unexpected answers is a defensive task, not an academic
+        one.
+      </p>
+      <p>
+        The application-layer half of the lab was curtailed by one hard fact — the course
+        server did not accept connections from where I was working — so the file-transfer,
+        password and email steps are reported as <strong>not observed</strong> rather than
+        guessed. What I could review, my own Google account, produced two concrete findings: an
+        iPhone session from December 15 beside my current Mac session, and two linked
+        applications (Adobe, Google Antigravity). Both actions the handout suggests — signing
+        out the other session and reviewing/removing third-party access — remain
+        <strong>pending</strong> in my evidence, and I have marked them that way instead of
+        claiming them done.
+      </p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ================================================================== -->
+    <div class="card">
+      <h2>Reference and Acknowledgement</h2>
+      <p>
+        <strong>Sources</strong>
+      </p>
+      <ul class="pending-list">
+        <li>CPS 3498, &ldquo;Lab 3: Network Transport and Applications,&rdquo; course laboratory handout, 2026.</li>
+        <li>Wireshark captures on Wi-Fi <code>en0</code> with display filters <code>arp or icmp</code>, <code>tcp.port == 22</code>, and <code>ip.addr == 131.125.16.42 &amp;&amp; tcp.port == 443</code>; capture files retained as evidence and not published.</li>
+        <li>macOS Terminal output: <code>route -n get default</code>, <code>arp -a</code>, <code>sudo arp -d</code>, <code>ping -c 4</code>, <code>nslookup</code>, and both <code>ssh</code> attempts, as shown in Figures 1, 4, 6 and 11.</li>
+        <li>Safari: <code>https://obi2.kean.edu</code> response page (Figure 13).</li>
+        <li><code>myaccount.google.com</code> → Security Checkup → Your devices, and → Linked apps (Figures 14 and 15).</li>
+      </ul>
+      <p>
+        <strong>Acknowledgement of assistance</strong>
+      </p>
+      <p>
+        I acknowledge assistance from <strong>OpenCode</strong>, an AI coding assistant, in
+        preparing this report: it helped organise my recorded output into the tables, captions
+        and answers below and helped with the wording. The screenshots and terminal output
+        shown here were captured during my lab session on December 16, 2026, and transcribed
+        from that evidence; where an observation was not captured I have said so rather than
+        reconstruct it. I remain responsible for the content of this report.
+      </p>
+      <p>
+        <strong>Redaction disclosure</strong>
+      </p>
+      <p>
+        My MAC address, the gateway's MAC address and every neighbouring device's MAC address
+        are withheld — in text, in Wireshark's packet list and tree view, and as raw bytes in
+        the hexadecimal data pane. My username and computer name are withheld from terminal
+        output. The raw logs and the original <code>.pcapng</code> captures are not published.
+        Private RFC 1918 addresses and public server addresses recorded by the procedure
+        (<code>131.125.16.38</code>/<code>42</code>) appear because the lab requires them; the
+        former are not routable on the public Internet and the latter identify only the public
+        course server.
+      </p>
+
+      <p>
+        <a class="download-link" href="Lab3/Lab-3-Network-Transport-and-Applications.pdf" target="_blank" rel="noopener">
+          ⬇ Read Lab 3 Report (PDF)
+        </a>
+      </p>
+
+      <p class="back-links">
+        <a href="lab2-network-connectivity.html">← Back to Lab 2</a>
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Joselyn | Information Technology | Kean University</p>
+  </footer>
+
+  <!-- Theme Switcher -->
+  <div class="theme-panel">
+    <button class="theme-option active" data-theme="purple" aria-label="Purple Galaxy">
+      <span class="theme-preview purple"></span>
+      Purple Galaxy
+    </button>
+    <button class="theme-option" data-theme="pink" aria-label="Pink Galaxy">
+      <span class="theme-preview pink"></span>
+      Pink Galaxy
+    </button>
+    <button class="theme-option" data-theme="blue" aria-label="Blue Galaxy">
+      <span class="theme-preview blue"></span>
+      Blue Galaxy
+    </button>
+  </div>
+
+  <!-- Chatbox -->
+  <button class="chatbox-toggle" aria-label="Open chat">💬</button>
+  <div class="chatbox-panel">
+    <div class="chatbox-header">
+      <div class="chatbox-title">
+        <img class="chatbox-avatar" src="assets/img/dawn.png" alt="Mission Comms avatar" width="34" height="34" onerror="this.style.display='none'">
+        <h3>Mission Comms</h3>
+      </div>
+      <button class="chatbox-close" aria-label="Close chat">×</button>
+    </div>
+    <div class="chatbox-messages"></div>
+    <div class="chatbox-input-area">
+      <input type="text" class="chatbox-input" placeholder="Ask me something...">
+      <button class="chatbox-mic" type="button" aria-label="Use microphone">🎤</button>
+      <button class="chatbox-send">Send</button>
+    </div>
+    <div class="chatbox-status" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Digital Person Panel -->
+  <div class="dp-panel">
+    <div class="dp-panel-header">
+      <img class="dp-panel-avatar" id="dp-panel-avatar" alt="Dawn" hidden>
+      <div class="dp-panel-title">
+        <h3>Dawn</h3>
+        <span class="dp-panel-avatar-status" id="dp-panel-avatar-status"></span>
+      </div>
+      <button class="dp-panel-close" aria-label="Close digital person">×</button>
+    </div>
+    <div class="dp-panel-messages" id="dp-panel-messages"></div>
+    <div class="dp-panel-input-area">
+      <input type="text" class="dp-panel-input" id="dp-panel-input" placeholder="Ask your digital person...">
+      <button class="dp-panel-mic" id="dp-panel-mic" type="button" aria-label="Use microphone">🎤</button>
+      <button class="dp-panel-send" id="dp-panel-send">Ask</button>
+    </div>
+    <div class="dp-panel-status" role="status" aria-live="polite" id="dp-panel-status"></div>
+  </div>
+
+  <script src="assignment-knowledge.js"></script>
+  <script src="script.js"></script>
+  <script src="digital-person.js"></script>
+  <script src="music.js"></script>
+  <script src="shop.js"></script>
+  <script src="customize.js"></script>
+</body>
+</html>

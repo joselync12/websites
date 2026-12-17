@@ -413,7 +413,6 @@
 
   /* ---------- UI ---------- */
 
-  let btn = null;
   let panel = null;
   let playBtn = null;
   let skipBtn = null;
@@ -433,11 +432,6 @@
   }
 
   function updateUI() {
-    if (btn) {
-      btn.textContent = playing ? '🎶' : '🎵';
-      btn.classList.toggle('playing', playing);
-      btn.title = playing ? 'Pause music' : 'Play music';
-    }
     if (playBtn) playBtn.textContent = playing ? '⏸' : '▶';
     if (stateEl) stateEl.textContent = playing ? 'Playing…' : 'Paused';
     if (titleEl) titleEl.textContent = 'Galaxy Radio — ' + g().name;
@@ -459,15 +453,10 @@
   }
 
   function buildUI() {
-    if (!document.body || document.querySelector('.music-toggle')) return;
+    if (!document.body) return;
 
-    btn = document.createElement('button');
-    btn.className = 'music-toggle';
-    btn.type = 'button';
-    btn.setAttribute('aria-label', 'Toggle music');
-    btn.title = 'Play music';
-    btn.textContent = '🎵';
-
+    /* The floating 🎵 button was removed — the shared Customize panel
+       hosts this player in its Music row. */
     panel = document.createElement('div');
     panel.className = 'music-panel';
     panel.setAttribute('role', 'dialog');
@@ -500,7 +489,6 @@
       '<p class="music-note"></p>'
     ].join('');
 
-    document.body.appendChild(btn);
     document.body.appendChild(panel);
 
     playBtn = panel.querySelector('.music-play');
@@ -512,7 +500,6 @@
     noteEl = panel.querySelector('.music-note');
     volumeEl.value = String(Math.round(volume * 100));
 
-    btn.addEventListener('click', (e) => { e.stopPropagation(); togglePanel(); });
     panel.addEventListener('click', (e) => e.stopPropagation());
     panel.querySelector('.music-close').addEventListener('click', closePanel);
     playBtn.addEventListener('click', () => { if (playing) pause(); else play(); });

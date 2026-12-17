@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joselyn | Lab 6: Steganography and Easter Eggs</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="customize.css">
+  <style>
+    @page { size: Letter; }
+    .lab-note {
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      background: var(--glow-faint);
+      border: 1px dashed var(--accent2);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.93rem;
+      color: var(--text-body);
+    }
+    .lab-note strong { color: var(--accent2); }
+    .lab-meta {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .download-link {
+      display: inline-block;
+      margin-top: 0.7rem;
+      padding: 0.55rem 1.1rem;
+      border: 1px solid var(--accent2);
+      border-radius: 8px;
+      background: var(--glow-faint);
+      color: var(--accent2);
+      font-size: 0.93rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .download-link:hover,
+    .download-link:focus-visible {
+      background: var(--accent2);
+      color: var(--bg);
+    }
+    .figure1 {
+      margin: 1.2rem 0 0.4rem;
+    }
+    .figure1 img {
+      display: block;
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .figure1 figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.87rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+    .research-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+    .research-table th,
+    .research-table td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+    }
+    .research-table th {
+      background: var(--glow-faint);
+      color: var(--text);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .research-table td {
+      color: var(--text-body);
+    }
+    .code-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      margin: 0.8rem 0;
+      white-space: pre;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      line-height: 1.5;
+    }
+    .step-list { padding-left: 1.25rem; }
+    .step-list li { margin-bottom: 0.6rem; }
+    .pending-list { padding-left: 1.25rem; color: var(--text-muted); }
+    .pending-list li { margin-bottom: 0.45rem; }
+    .redacted {
+      background: #2a2a33;
+      color: #2a2a33;
+      border-radius: 3px;
+      padding: 0 0.3em;
+      user-select: none;
+      border-bottom: 2px solid var(--accent2);
+    }
+    .qa-block { margin-top: 1rem; }
+    .question { font-weight: 600; color: var(--text); }
+    .answer { color: var(--text-body); margin-top: 0.25rem; }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .back-links { margin-top: 1.4rem; font-size: 0.93rem; }
+    .back-links a { color: var(--accent2); text-decoration: none; }
+    .back-links a:hover { text-decoration: underline; }
+
+    @media print {
+      html, body { background: #fff !important; color: #14141c !important; }
+      .starfield, .nebula, .pokemon-container, .shooting-star,
+      .music-toggle, .music-panel, .shop-bag,
+      nav, .theme-toggle, .theme-panel, .chatbox-toggle, .chatbox-panel,
+      .dp-toggle, .dp-panel, footer, .download-link, .back-links { display: none !important; }
+      h1, h2, h3, .subtitle { text-shadow: none !important; }
+      .page-content { max-width: 100%; margin: 0; padding: 0; }
+      .card {
+        background: #fff !important;
+        border: 1px solid #d7d7de !important;
+        box-shadow: none !important;
+        padding: 0.3rem 0 1rem;
+      }
+      h1, h2, h3, .question { color: #14141c !important; }
+      .subtitle { color: #55555f !important; }
+      .lab-meta, .figure1 figcaption, .pending-list { color: #4a4a55 !important; }
+      p, li, td, .answer { color: #26262f !important; }
+      strong, b { color: inherit !important; }
+      .lab-note { background: #f6f4ff !important; border-color: #8b5cf6 !important; color: #26262f !important; }
+      .lab-note strong { color: #6d3ff0 !important; }
+      .research-table th { background: #efeff4 !important; color: #14141c !important; }
+      .research-table td { color: #26262f !important; }
+      .code-block { background: #f5f5f8 !important; color: #14141c !important; border-color: #d7d7de !important; }
+      .redacted { background: #d9d9de !important; color: #d9d9de !important; border-color: #8b5cf6 !important; }
+      .divider { border-top-color: #d7d7de !important; }
+      a { color: #14141c !important; text-decoration: none; }
+      figure, table, .qa-block, .lab-note { break-inside: avoid; page-break-inside: avoid; }
+      h2, h3 { break-after: avoid; page-break-after: avoid; }
+      .step-list { break-inside: auto; }
+    }
+  </style>
+</head>
+<body data-theme="purple">
+  <div class="starfield"></div>
+
+  <!-- Nebula clouds -->
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+  <div class="nebula nebula-3"></div>
+
+  <!-- PokeAPI Official Artwork Sprites -->
+  <div class="pokemon-container pokemon-altaria">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/334.png" alt="Altaria" width="80" height="80">
+    <div class="cloud-puff cloud-puff-1"></div>
+    <div class="cloud-puff cloud-puff-2"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-sylveon">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/700.png" alt="Sylveon" width="70" height="70">
+    <div class="sparkle sparkle-1"></div>
+    <div class="sparkle sparkle-2"></div>
+    <div class="sparkle sparkle-3"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-milotic">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/350.png" alt="Milotic" width="90" height="50">
+    <div class="shimmer shimmer-1"></div>
+    <div class="shimmer shimmer-2"></div>
+    <div class="shimmer shimmer-3"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-arceus">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/493.png" alt="Arceus" width="85" height="85">
+  </div>
+
+  <div class="pokemon-container pokemon-deoxys">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/386.png" alt="Deoxys" width="75" height="75">
+  </div>
+
+  <div class="pokemon-container pokemon-eevee">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png" alt="Eevee" width="75" height="75">
+  </div>
+
+  <div class="pokemon-container pokemon-jirachi">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/385.png" alt="Jirachi" width="85" height="85">
+  </div>
+
+  <!-- Shooting stars -->
+  <div class="shooting-star shooting-star-1"></div>
+  <div class="shooting-star shooting-star-2"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Joselyn</a>
+            <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="assignments-index.html">Assignments</a></li>
+        <li><a href="labs-index.html" class="active">Labs</a></li>
+        <li><a href="phishing-detection.html">Research</a></li>
+        <li><a href="security-dashboard.html">Dashboard</a></li>
+        <li><a href="shop.html">Shop</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-content">
+    <div class="page-header">
+      <h1>Lab 6 — Steganography and Easter Eggs</h1>
+      <p class="subtitle">Hiding a message inside an image with OpenStego — and testing Easter eggs in Word and Google</p>
+      <p class="lab-meta">
+        Course ID: CPS 3498 · Student: Joselyn Carvajal · Instructor: Xiwan Guo · Date: December 16, 2026
+      </p>
+      <p class="lab-meta" style="margin-top:0;">
+        <a class="download-link" href="Lab6/Lab-6-Steganography-and-Easter-Eggs.pdf" target="_blank" rel="noopener">
+          ⬇ Read Lab 6 Report (PDF)
+        </a>
+      </p>
+    </div>
+
+    <div class="lab-note" role="note">
+      <span aria-hidden="true">🔒</span>
+      <span>
+        <strong>Status note.</strong> Lab 6.1 is <strong>partially complete</strong>: the
+        message was hidden in and extracted from the image (verified end to end locally), and
+        the email test <strong>completed with no warning observed in Gmail's preview</strong>.
+        Still <strong>pending</strong>: the upload to the course server and the browser
+        download check (SSH to <code>obi2.kean.edu</code> timed out, as documented in Lab 3),
+        and the manual antivirus scan. The password value entered in OpenStego is
+        <strong>not verified</strong> by any evidence — only masked dots are visible — so no
+        password is claimed here. <strong>Privacy:</strong> the OpenStego file path in the
+        screenshots contains my username and is redacted; the Gmail screenshot is cropped to
+        the preview itself, removing unrelated browser tabs (which contained email addresses),
+        the menu bar and any chat content, while keeping the Gmail preview and the
+        <code>stego.png</code> filename visible. The image file, the hidden-message file, the
+        HTML page and the raw captures are not published on this site.
+      </span>
+    </div>
+
+    <!-- ================================================================== -->
+    <div class="card">
+      <h2>Description</h2>
+      <p>
+        Steganography — from the Greek <em>steganos</em>, "hidden" or "covered" — is the
+        hiding of information rather than its encoding. Unlike cryptography, the information
+        is not scrambled or transformed; it is simply concealed, most often a text file
+        hidden inside an image or an MP3. That difference matters for security: an encrypted
+        blob announces that a secret exists, while a steganographic file looks like an
+        ordinary picture — information hidden in plain sight, which the handout correctly
+        calls a significant threat to the confidentiality of information. The second half of
+        the lab covers a lighter phenomenon, <strong>Easter eggs</strong>: secret responses
+        triggered by undocumented commands, ranging from a printed message to a hidden page
+        of programmer credits or a small game buried in otherwise serious software.
+      </p>
+      <p>
+        The handout's plan is to hide <code>message.txt</code> inside an image, post the image
+        on a web site and attach it to an email, then watch whether the system flags the file
+        during download — and finally to try some known Easter eggs. The handout is written
+        for Windows and names several tools (S-Tools4, SilentEye, <strong>OpenStego</strong>,
+        OurSecret, openpuff), while its own notes warn that "the above procedure may not be
+        completely applicable" on a Mac. My objective, then, was threefold: embed and
+        re-extract the class test message with OpenStego on macOS and prove the round trip;
+        test delivery of the stego image by email (and, as far as the network allowed, by web
+        page) while watching for threat warnings; and verify the Word and Google Easter eggs.
+      </p>
+
+      <table class="research-table">
+        <thead>
+          <tr><th>Item</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Computer</strong></td><td>MacBook Pro 13-inch, 2020 (<code>MacBookPro16,3</code>), macOS Sequoia 15.7.4</td></tr>
+          <tr><td><strong>Date and time of tests</strong></td><td>December 16, 2026 — OpenStego session from about 12:48 AM local (menu bar in Figure 1); Word tests shortly after</td></tr>
+          <tr><td><strong>Steganography tool</strong></td><td>OpenStego 0.8.6 — <code>openstego.jar</code> launched with <code>java -jar</code> under Java 18.0.2.1</td></tr>
+          <tr><td><strong>Message file</strong></td><td><code>message.txt</code> containing the handout's test line (reproduced below)</td></tr>
+          <tr><td><strong>Cover / output files</strong></td><td><code>cover.png</code> (cover image) → <code>stego.png</code> (image with the message embedded)</td></tr>
+          <tr><td><strong>Options shown</strong></td><td>Encryption algorithm <code>AES128</code>; Password and Confirm password fields masked — <strong>entered value not verified</strong> by evidence</td></tr>
+          <tr><td><strong>Web test vehicle</strong></td><td><code>camouflage.html</code> served over loopback HTTP for a local substitute test (automated); course-server posting <strong>pending</strong></td></tr>
+          <tr><td><strong>Email test</strong></td><td><code>stego.png</code> sent from my Kean email to my personal Gmail account and opened in Gmail's preview</td></tr>
+          <tr><td><strong>Easter-egg tools</strong></td><td>Microsoft Word for Mac; Google Search in Safari</td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top: 1rem;">
+        <strong>The hidden message.</strong> Following the handout's Notepad step (TextEdit on
+        macOS), I created <code>message.txt</code> with exactly this content — the same
+        sentence that OpenStego later reported as extracted:
+      </p>
+      <div class="code-block">Guess what, there is some secret hiding in the picture!</div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ================================================================== -->
+    <div class="card">
+      <h2>Procedure and Notes</h2>
+
+      <h3>Lab 6.1 — Steganography</h3>
+      <ol class="step-list">
+        <li>
+          <strong>Obtained the steganography software.</strong> The handout suggests searching
+          the Internet (it points at download.cnet.com) and lists OpenStego among the tools.
+          I downloaded the <code>openstego-0.8.6.zip</code> release asset from OpenStego's
+          GitHub releases page, extracted it in Finder, and launched it from the terminal with
+          <code>java -jar openstego.jar</code> (Java 18.0.2.1 was already installed). No
+          antivirus warning appeared during the download or launch in my evidence.
+        </li>
+        <li>
+          <strong>Opened Data hiding → Hide data</strong> in OpenStego (Figure 1). The form
+          provides the three fields the handout describes — <em>Message file</em>,
+          <em>Cover file</em> and <em>Output stego file</em> (with the hint "Select multiple
+          files or provide wildcard (*, ?) to embed same message in multiple files") — plus an
+          Options panel with <em>Encryption algorithm</em> set to <code>AES128</code> and
+          masked <em>Password</em> / <em>Confirm password</em> fields.
+        </li>
+        <li>
+          <strong>First attempt failed with a path error</strong> (Figure 2): the dialog
+          reported <code>No match found for cover file: cover.png</code> — the cover image
+          path did not resolve as entered. This is the "file path or extraction problem"
+          recorded in my results notes.
+        </li>
+        <li>
+          <strong>After correcting the file path, the embed succeeded:</strong> OpenStego
+          embedded the class test message into <code>stego.png</code>. (The exact password
+          typed into the masked fields was not captured in any evidence, so it is not claimed
+          — the results notes record the password-setting details as not verified.)
+        </li>
+        <li>
+          <strong>Extracted the message back</strong> with Data hiding → Extract data
+          (Figure 3): the <em>Input stego file</em> field pointed at
+          <code>…/Lab 6/stego.png</code> (local path redacted) and OpenStego reported
+          <strong>"Success — Message file successfully extracted from the cover file:
+          message.txt"</strong>.
+        </li>
+        <li>
+          <strong>Verified the round trip</strong> in the local hide-and-extract test
+          (Figure 8): the Finder shows the Lab 6 folder — <code>cover.png</code>,
+          <code>stego.png</code>, <code>message.txt</code>, an <code>extracted/</code>
+          folder, <code>observations.txt</code>, <code>screenshots/</code> and the lab
+          document — with <code>message.txt</code> open in a text editor displaying
+          <em>"Guess what, there is some secret hiding in the picture!"</em>, identical to the
+          original message.
+        </li>
+        <li>
+          <strong>Posting to the course server — NOT PERFORMED (pending).</strong> The
+          handout's flow is to upload <code>camouflage.html</code> and the image to
+          <code>obi2.kean.edu</code>'s <code>public_html</code> with 0755 permissions and load
+          the page in a browser. The SSH connection to <code>obi2.kean.edu</code> timed out —
+          the same failure documented with evidence in Lab 3 — so the upload is
+          <strong>pending</strong>, and with it the browser check of
+          <code>http://obi2.kean.edu/~…/camouflage.html</code>: the right-click "Save Picture
+          As" download and its antivirus-warning question could not be observed from the
+          course server.
+        </li>
+        <li>
+          <strong>Local substitute test (automated).</strong> As recorded in my results
+          update, Codex prepared the handout-style <code>camouflage.html</code> page
+          ("My Family Pictures" with the image embedded), served it together with
+          <code>stego.png</code> over loopback HTTP, and verified that <strong>both the page
+          and the image returned HTTP 200</strong> and that the <strong>downloaded PNG matched
+          the source file byte-for-byte</strong>. This was an automated local test only:
+          browser download behavior and antivirus alerts were <strong>not</strong> observed,
+          and the manual antivirus scan remains <strong>pending</strong>.
+        </li>
+        <li>
+          <strong>Email test — COMPLETED, no warning.</strong> As recorded in my results
+          update: <em>"I sent stego.png from my Kean email to my personal Gmail account. I
+          opened the attachment in Gmail's preview and observed no security warning."</em>
+          (Figure 4 shows the Gmail preview with the <code>stego.png</code> attachment.)
+        </li>
+      </ol>
+
+      <h3>Lab 6.2 — Easter Eggs</h3>
+      <ol class="step-list">
+        <li>
+          <strong>Launched a new blank document</strong> in Microsoft Word for Mac.
+        </li>
+        <li>
+          <strong>Typed <code>a = rand()</code> and pressed Enter</strong> → nothing special:
+          Word left it as literal text, exactly as the handout hints. <em>Observation only —
+          no screenshot of this line exists in my evidence.</em>
+        </li>
+        <li>
+          <strong>Cleared the document, typed <code>=rand()</code> and pressed Enter</strong>
+          → five paragraphs of sample text filled the page (Figure 5).
+        </li>
+        <li>
+          <strong>Cleared, typed <code>=rand(10,10)</code> and pressed Enter</strong> →
+          <strong>three pages</strong> of text; the status bar shows <strong>1,583
+          words</strong> (Figure 6, page 1 of 3).
+        </li>
+        <li>
+          <strong>Cleared, typed <code>=lorem(3)</code> and pressed Enter</strong> →
+          Latin placeholder text ("Lorem ipsum dolor sit amet…"), <strong>58 words</strong>
+          on one page (Figure 7).
+        </li>
+        <li>
+          <strong>Verified an Easter egg from the Internet:</strong> searching for
+          <code>do a barrel roll</code> on Google in Safari rotated the results page 360°
+          once before it returned to normal. Verified; recorded as a student observation
+          (no screenshot was taken).
+        </li>
+      </ol>
+
+      <h3>Problems encountered and how they were handled</h3>
+      <table class="research-table">
+        <thead>
+          <tr><th>Problem</th><th>What was observed</th><th>How it was handled</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>OpenStego refused the cover file: <code>No match found for cover file: cover.png</code></td>
+            <td>Error dialog on the first Hide data attempt (Figure 2) — the cover image path
+              did not resolve as entered.</td>
+            <td>Corrected the file path, as recorded in my results update; the embed then
+              succeeded and the message was later extracted from <code>stego.png</code>
+              (Figure 3). Original error screenshot retained as evidence.</td>
+          </tr>
+          <tr>
+            <td>Course-server upload and browser download check not possible</td>
+            <td>SSH to <code>obi2.kean.edu</code> timed out (documented with packet-level
+              evidence in Lab 3), so no file was posted to <code>public_html</code>.</td>
+            <td>Marked the Kean upload, the <code>camouflage.html</code> browser check and the
+              "Save Picture As" antivirus question as <strong>pending</strong>, and ran a
+              clearly-labelled local loopback substitute (HTTP 200 + byte-for-byte download
+              match) instead of claiming the real web path was tested.</td>
+          </tr>
+          <tr>
+            <td>Password value cannot be confirmed</td>
+            <td>Screenshots show only masked dots in the Password / Confirm password fields;
+              no evidence captures what was typed.</td>
+            <td>Reported the password-setting details as <strong>not verified</strong> and
+              claimed no specific password. The handout's suggested value is not asserted as
+              what I entered.</td>
+          </tr>
+          <tr>
+            <td>Antivirus questions unobserved</td>
+            <td>No scan was performed and no antivirus warning appears anywhere in my
+              evidence — neither during the web download (which never happened from a real
+              server) nor during the local test.</td>
+            <td>Answered the handout's antivirus questions as <strong>not observed</strong>
+              and listed the manual scan as <strong>pending</strong>; the absence of a warning
+              is not reported as a clean result.</td>
+          </tr>
+          <tr>
+            <td>No screenshot of the literal <code>a = rand()</code> line</td>
+            <td>The observation (Word left it as text) exists only in my notes.</td>
+            <td>Reported as an observation without a figure, and labelled as such, rather than
+              attaching an unrelated screenshot.</td>
+          </tr>
+          <tr>
+            <td>Handout's Windows steps not literally followed</td>
+            <td>No Windows PC, no Notepad, no CNet download, no right-click "Scan with…".</td>
+            <td>Used macOS equivalents (TextEdit, Finder, <code>java -jar</code>) as the
+              handout's own Notes and Suggestions allow for Mac computers, and said so in each
+              step above.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ================================================================== -->
+    <div class="card">
+      <h2>Results and Reports</h2>
+
+      <h3>R1 — Hiding the message (OpenStego setup)</h3>
+
+      <figure class="figure1">
+        <img src="assets/img/lab6/lab6-01-openstego-setup.png"
+             alt="OpenStego window with the Hide data form: Message file, Cover file and Output stego file fields, Options with Encryption algorithm AES128 and masked password fields"
+             width="1233" height="638" loading="lazy">
+        <figcaption>
+          <strong>Figure 1.</strong> OpenStego 0.8.6 (menu bar: Wed Dec 16, 12:48 AM) —
+          Data hiding → <em>Hide data in harmless looking files</em>, with the form the
+          handout describes: <em>Message file</em>, <em>Cover file</em> (hint: "Select
+          multiple files or provide wildcard (*, ?) to embed same message in multiple files"),
+          <em>Output stego file</em>, and an Options panel showing <em>Encryption
+          algorithm</em> = <code>AES128</code> with masked <em>Password</em> /
+          <em>Confirm password</em> fields. Left sidebar: File, Help; Data hiding (Hide data,
+          Extract data); Digital watermarking (Beta) (Generate signature, Embed watermark,
+          Verify watermark).
+        </figcaption>
+      </figure>
+
+      <h3>R2 — Path error and successful extraction</h3>
+
+      <figure class="figure1">
+        <img src="assets/img/lab6/lab6-02-path-error.png"
+             alt="OpenStego error dialog reading No match found for cover file cover.png over the Hide data form"
+             width="1095" height="697" loading="lazy">
+        <figcaption>
+          <strong>Figure 2.</strong> First Hide data attempt — OpenStego error dialog:
+          <strong>"No match found for cover file: cover.png"</strong>, over the form showing
+          <em>Message file</em> = <code>message.txt</code> and masked password fields. This is
+          the file-path problem my results notes describe; it was resolved by correcting the
+          path (next figure).
+        </figcaption>
+      </figure>
+
+      <figure class="figure1">
+        <img src="assets/img/lab6/lab6-03-extract-success.png"
+             alt="OpenStego Extract hidden data dialog with success message that the message file was successfully extracted from the cover file"
+             width="1600" height="837" loading="lazy">
+        <figcaption>
+          <strong>Figure 3.</strong> Data hiding → <em>Extract data</em>: <em>Input stego
+          file</em> = <code>…/Lab 6/stego.png</code> (local path redacted — it contains my
+          username), then the result dialog: <strong>"Success — Message file successfully
+          extracted from the cover file: message.txt"</strong>, with the <em>Extract data</em>
+          button and the OK confirmation.
+        </figcaption>
+      </figure>
+
+      <div class="qa-block">
+        <p class="question">What does your software tool show after you extract the message?</p>
+        <p class="answer">
+          A <strong>Success</strong> dialog: <em>"Message file successfully extracted from
+          the cover file: message.txt"</em> (Figure 3) — OpenStego confirms the round trip:
+          the bytes it wrote into <code>stego.png</code> decode back to the original file.
+        </p>
+      </div>
+
+      <div class="qa-block">
+        <p class="question">What do you see when you open the extracted message.txt?</p>
+        <p class="answer">
+          Exactly the sentence that was hidden — identical to the original:
+        </p>
+        <div class="code-block">Guess what, there is some secret hiding in the picture!</div>
+        <p class="answer">
+          Figure 8 shows the file open in the text editor beside the Lab 6 folder that
+          contains <code>cover.png</code>, <code>stego.png</code>, the original
+          <code>message.txt</code> and the <code>extracted/</code> output folder — the
+          extracted text matches the original character for character, with no corruption
+          from the embed/extract cycle.
+        </p>
+      </div>
+
+      <figure class="figure1">
+        <img src="assets/img/lab6/lab6-08-extracted-message.png"
+             alt="Finder showing the Lab 6 folder with cover.png, stego.png and message.txt files, and message.txt open in a text editor showing the hidden sentence"
+             width="1600" height="666" loading="lazy">
+        <figcaption>
+          <strong>Figure 8.</strong> Local hide-and-extract test — Finder's Lab 6 folder
+          (<code>cover.png</code>, <code>extracted/</code>, <code>message.txt</code>,
+          <code>Lab 6 Steganograph.docx</code>, <code>observations.txt</code>,
+          <code>screenshots/</code>, <code>stego.png</code>, Date Modified "Today at 12:50
+          AM") with <code>message.txt</code> open in a text editor displaying "Guess what,
+          there is some secret hiding in the picture!" — the original message, matching what
+          OpenStego reported as extracted in Figure 3.
+        </figcaption>
+      </figure>
+
+      <h3>R3 — Email delivery test (completed)</h3>
+
+      <figure class="figure1">
+        <img src="assets/img/lab6/lab6-04-gmail-preview.png"
+             alt="Gmail in the browser showing the stego.png attachment preview with Add to Drive and Open with options and no security warning"
+             width="1600" height="818" loading="lazy">
+        <figcaption>
+          <strong>Figure 4.</strong> Gmail (mail.google.com) with the attachment
+          <code>stego.png</code> opened in Gmail's preview — the attachment name is visible,
+          with the standard <em>Add to Drive</em> / <em>Open with</em> actions and
+          <strong>no security warning</strong> shown. The screenshot is cropped to the Gmail
+          view: unrelated browser tabs (which contained email addresses), the menu bar and
+          all chat content were removed before publication.
+        </figcaption>
+      </figure>
+
+      <div class="qa-block">
+        <p class="question">Does your email server give you any warning message when you open
+          the attachment?</p>
+        <p class="answer">
+          <strong>No.</strong> I sent <code>stego.png</code> from my Kean email to my
+          personal Gmail account and opened the attachment in Gmail's preview: <em>"I sent
+          stego.png from my Kean email to my personal Gmail account. I opened the attachment
+          in Gmail's preview and observed no security warning."</em> (Figure 4). Gmail showed
+          its normal preview with no alert — the stego image is, to the mail provider, just an
+          image file. Note the scope of that answer: it covers the <em>email preview</em>
+          path only; the web-page download path and the manual antivirus scan are still
+          pending (below).
+        </p>
+      </div>
+
+      <div class="qa-block">
+        <p class="question">Does your antivirus software give you any warning when you
+          download the image from the web page? What did the scan show?</p>
+        <p class="answer">
+          <strong>Not observed — pending.</strong> The image was never posted to the course
+          server (SSH timeout), so there was no real web download to trigger a warning, and no
+          manual "Scan with…" step was performed in this session. The local substitute test
+          verified delivery only (HTTP 200 for page and image; downloaded PNG byte-for-byte
+          identical to the source) — automated, with no browser download behavior and no
+          antivirus alerts observed. I am not reporting a clean antivirus result, because I
+          do not have one.
+        </p>
+      </div>
+
+      <h3>R4 — Word Easter eggs</h3>
+
+      <figure class="figure1">
+        <img src="assets/img/lab6/lab6-05-word-rand.png"
+             alt="Word document after typing equals rand showing five paragraphs of sample text beginning with Video provides a powerful way"
+             width="1600" height="1509" loading="lazy">
+        <figcaption>
+          <strong>Figure 5.</strong> Typing <code>=rand()</code> + Enter expanded into
+          <strong>five paragraphs</strong> of Word's built-in sample text, beginning "Video
+          provides a powerful way to help you prove your point…" and continuing through the
+          standard headings about online video, pasting embed codes, searching online and
+          professionally produced documents.
+        </figcaption>
+      </figure>
+
+      <figure class="figure1">
+        <img src="assets/img/lab6/lab6-06-word-rand-10-10.png"
+             alt="Word document after typing equals rand 10 comma 10 showing page 1 of 3 with 1583 words in the status bar"
+             width="1600" height="954" loading="lazy">
+        <figcaption>
+          <strong>Figure 6.</strong> Typing <code>=rand(10,10)</code> + Enter expanded into
+          <strong>three pages</strong> of repeated sample text — status bar: "Page 1 of 3",
+          <strong>1,583 words</strong>.
+        </figcaption>
+      </figure>
+
+      <figure class="figure1">
+        <img src="assets/img/lab6/lab6-07-word-lorem.png"
+             alt="Word document after typing equals lorem 3 showing Latin placeholder text with 58 words on page 1 of 1"
+             width="1534" height="1616" loading="lazy">
+        <figcaption>
+          <strong>Figure 7.</strong> Typing <code>=lorem(3)</code> + Enter expanded into
+          Latin <strong>placeholder text</strong> ("Lorem ipsum dolor sit amet…") — status
+          bar: "Page 1 of 1", <strong>58 words</strong>.
+        </figcaption>
+      </figure>
+
+      <div class="qa-block">
+        <p class="question">Type "a = rand()" and press Enter — anything special?</p>
+        <p class="answer">
+          <strong>No.</strong> Because the line starts with <code>a =</code> rather than
+          <code>=</code>, Word treats it as ordinary text and leaves it exactly as typed. The
+          expansion only triggers when the cell/line begins with the equals sign.
+          <em>(Observation recorded in my notes; no screenshot of this line exists in my
+          evidence.)</em>
+        </p>
+      </div>
+
+      <div class="qa-block">
+        <p class="question">What do you see for =rand(), =rand(10,10) and =lorem(N)?</p>
+        <p class="answer">
+          <code>=rand()</code> → five paragraphs of sample text (Figure 5);
+          <code>=rand(10,10)</code> → three pages, 1,583 words (Figure 6);
+          <code>=lorem(3)</code> → Latin placeholder text, 58 words on one page (Figure 7).
+          These are undocumented built-ins: Word silently substitutes canned content for a
+          command the user never typed a macro for — a classic Easter egg of the "secret
+          response to an undocumented command" kind the handout describes.
+        </p>
+      </div>
+
+      <div class="qa-block">
+        <p class="question">Which software Easter egg did you find and verify?</p>
+        <p class="answer">
+          Google Search's <strong>"do a barrel roll"</strong>: searching that phrase in
+          Safari rotated the results page a full 360° once, then it returned to normal.
+          Verified on my machine (student observation — no screenshot was taken, so none is
+          shown).
+        </p>
+      </div>
+
+      <h3>Conclusion</h3>
+      <p>
+        The core of Lab 6.1 worked end to end on macOS: <code>message.txt</code> was embedded
+        into <code>cover.png</code> with OpenStego (AES128 option shown, password fields
+        masked and their value unverified), and after correcting one cover-file path error,
+        extraction returned a Success dialog and a text file identical to the original —
+        "Guess what, there is some secret hiding in the picture!" That round trip is the
+        essence of steganography: the message traveled inside an image that looks ordinary,
+        with no scrambling involved, which is exactly why such files pass casual inspection
+        — including, in the email test, Gmail's preview, where <code>stego.png</code>
+        arrived with no security warning at all.
+      </p>
+      <p>
+        What could not be completed is stated plainly: the course-server upload, the browser
+        download from <code>obi2.kean.edu</code> and the manual antivirus scan are
+        <strong>pending</strong> because SSH to that server timed out (Lab 3 documents the
+        failure at packet level). The local loopback substitute proves only that the page and
+        image serve correctly and download intact (HTTP 200, byte-for-byte match) — it does
+        not stand in for the missing antivirus and browser observations, and I have not
+        reported them as if they had happened. On the Easter-egg side, Word's behavior
+        answered each handout question directly: literal text for <code>a = rand()</code>,
+        five paragraphs for <code>=rand()</code>, three pages and 1,583 words for
+        <code>=rand(10,10)</code>, 58 words of placeholder for <code>=lorem(3)</code> — and
+        Google's barrel roll confirmed that undocumented commands can hide delightful (and,
+        in capable hands, concealing) behavior inside everyday software.
+      </p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ================================================================== -->
+    <div class="card">
+      <h2>Reference and Acknowledgement</h2>
+      <p>
+        <strong>Sources</strong>
+      </p>
+      <ul class="pending-list">
+        <li>CPS 3498, &ldquo;Lab 6: Steganography and Easter Eggs,&rdquo; course laboratory handout, 2026 (procedure, test message, camouflage.html template, Easter-egg steps, and its Mac applicability note).</li>
+        <li>OpenStego 0.8.6 (<code>openstego.jar</code>, Java 18.0.2.1) — Hide data / Extract data dialogs and the Success message (Figures 1–3).</li>
+        <li>My results update notes (Lab 6): embed success after path correction, the Codex-prepared local <code>camouflage.html</code> test with HTTP 200 responses and byte-for-byte download match, the completed Gmail email test sentence, and the pending items.</li>
+        <li>Finder / TextEdit evidence of the extracted message (Figure 8) and <code>observations.txt</code> (barrel-roll observation).</li>
+        <li>Gmail attachment preview (Figure 4); Microsoft Word for Mac status bars (Figures 5–7); Google Search in Safari (barrel roll, observation only).</li>
+      </ul>
+      <p>
+        <strong>Acknowledgement of assistance</strong>
+      </p>
+      <p>
+        I acknowledge assistance from <strong>OpenCode</strong>, an AI coding assistant, in
+        preparing this report: it helped organise my screenshots, terminal output and result
+        notes into the tables, captions and answers below, and helped with the wording. Per my
+        results notes, <strong>Codex</strong> prepared the local <code>camouflage.html</code>
+        test page and ran the automated loopback HTTP verification. All screenshots were
+        captured during my lab session on December 16, 2026; where a step was not performed I
+        have marked it pending rather than reconstruct it. I remain responsible for the
+        content of this report.
+      </p>
+      <p>
+        <strong>Redaction disclosure</strong>
+      </p>
+      <p>
+        The OpenStego input path shown in Figure 3 contains my username and is redacted. The
+        Gmail screenshot was cropped to the preview itself — unrelated browser tabs
+        (including one displaying an email address), the menu bar and all chat/sidebar content
+        were removed — while keeping the Gmail interface and the <code>stego.png</code>
+        filename visible as evidence. No password value is published (none was verified), and
+        the raw <code>stego.png</code>, <code>message.txt</code>, <code>camouflage.html</code>
+        and capture files are not hosted on this site.
+      </p>
+
+      <p>
+        <a class="download-link" href="Lab6/Lab-6-Steganography-and-Easter-Eggs.pdf" target="_blank" rel="noopener">
+          ⬇ Read Lab 6 Report (PDF)
+        </a>
+      </p>
+
+      <p class="back-links">
+        <a href="lab5-password-cracking.html">← Back to Lab 5</a>
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Joselyn | Information Technology | Kean University</p>
+  </footer>
+
+  <!-- Theme Switcher -->
+  <div class="theme-panel">
+    <button class="theme-option active" data-theme="purple" aria-label="Purple Galaxy">
+      <span class="theme-preview purple"></span>
+      Purple Galaxy
+    </button>
+    <button class="theme-option" data-theme="pink" aria-label="Pink Galaxy">
+      <span class="theme-preview pink"></span>
+      Pink Galaxy
+    </button>
+    <button class="theme-option" data-theme="blue" aria-label="Blue Galaxy">
+      <span class="theme-preview blue"></span>
+      Blue Galaxy
+    </button>
+  </div>
+
+  <!-- Chatbox -->
+  <button class="chatbox-toggle" aria-label="Open chat">💬</button>
+  <div class="chatbox-panel">
+    <div class="chatbox-header">
+      <div class="chatbox-title">
+        <img class="chatbox-avatar" src="assets/img/dawn.png" alt="Mission Comms avatar" width="34" height="34" onerror="this.style.display='none'">
+        <h3>Mission Comms</h3>
+      </div>
+      <button class="chatbox-close" aria-label="Close chat">×</button>
+    </div>
+    <div class="chatbox-messages"></div>
+    <div class="chatbox-input-area">
+      <input type="text" class="chatbox-input" placeholder="Ask me something...">
+      <button class="chatbox-mic" type="button" aria-label="Use microphone">🎤</button>
+      <button class="chatbox-send">Send</button>
+    </div>
+    <div class="chatbox-status" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Digital Person Panel -->
+  <div class="dp-panel">
+    <div class="dp-panel-header">
+      <img class="dp-panel-avatar" id="dp-panel-avatar" alt="Dawn" hidden>
+      <div class="dp-panel-title">
+        <h3>Dawn</h3>
+        <span class="dp-panel-avatar-status" id="dp-panel-avatar-status"></span>
+      </div>
+      <button class="dp-panel-close" aria-label="Close digital person">×</button>
+    </div>
+    <div class="dp-panel-messages" id="dp-panel-messages"></div>
+    <div class="dp-panel-input-area">
+      <input type="text" class="dp-panel-input" id="dp-panel-input" placeholder="Ask your digital person...">
+      <button class="dp-panel-mic" id="dp-panel-mic" type="button" aria-label="Use microphone">🎤</button>
+      <button class="dp-panel-send" id="dp-panel-send">Ask</button>
+    </div>
+    <div class="dp-panel-status" role="status" aria-live="polite" id="dp-panel-status"></div>
+  </div>
+
+  <script src="assignment-knowledge.js"></script>
+  <script src="script.js"></script>
+  <script src="digital-person.js"></script>
+  <script src="music.js"></script>
+  <script src="shop.js"></script>
+  <script src="customize.js"></script>
+</body>
+</html>

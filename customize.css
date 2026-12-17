@@ -1,0 +1,233 @@
+/* ============================================================
+   Floating controls cleanup — shared styles (every page)
+   Loads after styles.css so these rules win on ties.
+   ============================================================ */
+
+/* --- 1. Chat button: fixed bottom-right, 24px from edges, 56px --- */
+.chatbox-toggle {
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+}
+
+/* --- 2. Customize button: fixed bottom-left, same size & style --- */
+.customize-toggle {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 200;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 4px 20px var(--glow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.5s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.customize-toggle:hover,
+.customize-toggle:focus-visible {
+  transform: scale(1.08);
+  box-shadow: 0 6px 28px var(--glow);
+}
+
+/* --- Customize panel, above the button --- */
+.customize-panel {
+  position: fixed;
+  bottom: 92px; /* 24px offset + 56px button + 12px gap */
+  left: 24px;
+  z-index: 210;
+  width: 280px;
+  max-width: calc(100vw - 48px);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 8px 40px var(--shadow-lg);
+  padding: 0.35rem;
+  transform: translateY(20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.5s ease, border-color 0.5s ease;
+}
+
+.customize-panel.open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* --- The three labeled rows: Music, Character, Theme --- */
+.customize-row + .customize-row {
+  border-top: 1px solid var(--border);
+}
+
+.customize-row-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.75rem 0.7rem;
+  border: none;
+  background: none;
+  border-radius: 10px;
+  color: var(--text-body);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.customize-row-head:hover,
+.customize-row-head:focus-visible {
+  background: var(--glow-faint);
+}
+
+.customize-row-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.customize-row-label {
+  flex: 1;
+}
+
+.customize-row-chevron {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  transition: transform 0.2s ease;
+}
+
+.customize-row-head[aria-expanded="true"] .customize-row-chevron {
+  transform: rotate(180deg);
+}
+
+.customize-row-body {
+  padding: 0 0.5rem 0.55rem;
+}
+
+.customize-row-body[hidden] {
+  display: none;
+}
+
+/* --- Existing music player, moved into the Music row --- */
+.customize-panel .music-panel {
+  position: static;
+  left: auto;
+  bottom: auto;
+  z-index: auto;
+  width: auto;
+  max-width: none;
+  padding: 0.4rem 0.4rem 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.customize-panel .music-panel.open {
+  transform: none;
+}
+
+/* --- Existing theme options, moved into the Theme row --- */
+.customize-panel .theme-panel {
+  position: static;
+  left: auto;
+  bottom: auto;
+  z-index: auto;
+  padding: 0.35rem 0.4rem 0.4rem;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* --- Cart button on the Shop page (replaces the floating bag) --- */
+.shop-cart-btn {
+  margin-left: auto;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--accent2);
+  border-radius: 999px;
+  background: var(--glow-faint);
+  color: var(--accent2);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.shop-cart-btn:hover,
+.shop-cart-btn:focus-visible {
+  background: var(--accent2);
+  color: var(--bg);
+}
+
+/* --- 6. Background sprites: behind everything, out of the corners --- */
+.pokemon-container {
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* These two sat in the bottom corners (under the buttons) — move them up. */
+.pokemon-sylveon {
+  bottom: auto;
+  top: 58%;
+  left: 2%;
+}
+
+.pokemon-deoxys {
+  bottom: auto;
+  top: 68%;
+  right: 2%;
+}
+
+/* JS keeps at most 3 sprites visible; hide the rest. */
+.pokemon-container.sprite-hidden {
+  display: none !important;
+}
+
+/* Hide sprites entirely on small screens … */
+@media (max-width: 600px) {
+  .pokemon-container {
+    display: none !important;
+  }
+
+  /* … and give the page/footer extra clearance for the two buttons. */
+  .page-content {
+    padding-bottom: 7rem;
+  }
+}
+
+/* … and for users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .pokemon-container {
+    display: none !important;
+  }
+}
+
+/* --- 7. Bottom clearance so the fixed buttons never cover the page end --- */
+footer {
+  padding-bottom: 6.5rem;
+}
+
+/* --- Printing: no floating controls --- */
+@media print {
+  .customize-toggle,
+  .customize-panel {
+    display: none !important;
+  }
+}

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joselyn | IT Security Labs</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="customize.css">
+</head>
+<body data-theme="purple">
+  <div class="starfield"></div>
+
+  <!-- Nebula clouds -->
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+  <div class="nebula nebula-3"></div>
+
+  <!-- PokeAPI Official Artwork Sprites -->
+  <div class="pokemon-container pokemon-altaria">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/334.png" alt="Altaria" width="80" height="80">
+    <div class="cloud-puff cloud-puff-1"></div>
+    <div class="cloud-puff cloud-puff-2"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-sylveon">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/700.png" alt="Sylveon" width="70" height="70">
+    <div class="sparkle sparkle-1"></div>
+    <div class="sparkle sparkle-2"></div>
+    <div class="sparkle sparkle-3"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-jirachi">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/385.png" alt="Jirachi" width="60" height="60">
+    <div class="shimmer shimmer-1"></div>
+    <div class="shimmer shimmer-2"></div>
+    <div class="shimmer shimmer-3"></div>
+  </div>
+
+  <!-- Shooting stars -->
+  <div class="shooting-star shooting-star-1"></div>
+  <div class="shooting-star shooting-star-2"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Joselyn</a>
+            <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="assignments-index.html">Assignments</a></li>
+        <li><a href="labs-index.html" class="active">Labs</a></li>
+        <li><a href="phishing-detection.html">Research</a></li>
+        <li><a href="security-dashboard.html">Dashboard</a></li>
+        <li><a href="shop.html">Shop</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-content">
+    <div class="page-header">
+      <h1>IT Security Labs</h1>
+      <p class="subtitle">TECH 3498 — Computer Security · Laboratory Reports (Labs 1–6)</p>
+    </div>
+
+    <div class="card">
+      <p>
+        The six course labs, each with its lab page and submitted report PDF.
+        Pages and reports preserve every pending result exactly as recorded during
+        the lab — nothing has been smoothed over.
+      </p>
+    </div>
+
+    <div class="card">
+
+      <section class="entry" id="lab-1">
+        <h2>Lab 1 — Identity and Security</h2>
+        <p class="subtitle">Network configuration, connectivity, routing, and address resolution</p>
+        <p>
+          macOS network configuration with ifconfig, ping, traceroute, and ARP on the
+          campus network — redacted command outputs and network diagrams included.
+        </p>
+        <ul class="pdf-links">
+          <li><a href="lab1-identity-security.html">Lab 1 page</a></li>
+          <li><a href="assignments/Lab%201%20Identity%20and%20Security%20Report.pdf" target="_blank" rel="noopener">Lab 1 report (PDF)</a></li>
+        </ul>
+      </section>
+
+      <section class="entry" id="lab-2">
+        <h2>Lab 2 — Network Configuration and Connectivity</h2>
+        <p class="subtitle">Name resolution, the DNS cache, and IPv6 connectivity on macOS</p>
+        <p>
+          DNS lookup and cache inspection, plus IPv6 connectivity checks on macOS —
+          documented with redacted outputs.
+        </p>
+        <ul class="pdf-links">
+          <li><a href="lab2-network-connectivity.html">Lab 2 page</a></li>
+          <li><a href="Lab2/lab-2-network-configuration-connectivity-report.pdf" target="_blank" rel="noopener">Lab 2 report (PDF)</a></li>
+        </ul>
+      </section>
+
+      <section class="entry" id="lab-3">
+        <h2>Lab 3 — Network Transport and Applications</h2>
+        <p class="subtitle">ARP/ICMP, DNS, TCP and TLS captures</p>
+        <p>
+          Packet captures of ARP/ICMP, DNS, TCP and TLS, plus an HTTPS test. The page
+          clearly records the steps still pending (packet checksum verification,
+          SFTP/SSH, and capture-timing limits).
+        </p>
+        <ul class="pdf-links">
+          <li><a href="lab3-network-transport.html">Lab 3 page</a></li>
+          <li><a href="Lab3/Lab-3-Network-Transport-and-Applications.pdf" target="_blank" rel="noopener">Lab 3 report (PDF)</a></li>
+        </ul>
+      </section>
+
+      <section class="entry" id="lab-4">
+        <h2>Lab 4 — Port Scanning and System Vulnerability</h2>
+        <p class="subtitle">Nmap + Wireshark captures, vulnerability research, Lynis audit, Nessus scan</p>
+        <p>
+          Nmap 7.993 on loopback (8765/tcp open in 0.14 s), Wireshark handshake and
+          closed-port captures, public CVE research, a Lynis audit (hardening index 63),
+          and a completed 19-minute Nessus Basic Network Scan of 127.0.0.1 — Hosts summary
+          64 Critical / 47 High / 9 Medium / 148 Informational, Vulnerabilities tab 62.
+          The subnet sweep and gateway scans were not run; the report lists every
+          incomplete handout step.
+        </p>
+        <ul class="pdf-links">
+          <li><a href="lab4-port-scanning-vulnerability.html">Lab 4 page</a></li>
+          <li><a href="Lab4/Lab-4-Port-Scanning-and-System-Vulnerability.pdf" target="_blank" rel="noopener">Lab 4 report (PDF)</a></li>
+        </ul>
+      </section>
+
+      <section class="entry" id="lab-5">
+        <h2>Lab 5 — Password Cracking</h2>
+        <p class="subtitle">Password verification — SHA-256 match and mismatch</p>
+        <p>
+          A password-verification exercise with SHA-256 hash match and mismatch
+          outputs. The assigned John the Ripper runs were not performed — recorded
+          as pending on the page and report.
+        </p>
+        <ul class="pdf-links">
+          <li><a href="lab5-password-cracking.html">Lab 5 page</a></li>
+          <li><a href="Lab5/Lab-5-Password-Cracking.pdf" target="_blank" rel="noopener">Lab 5 report (PDF)</a></li>
+        </ul>
+      </section>
+
+      <section class="entry" id="lab-6">
+        <h2>Lab 6 — Steganography and Easter Eggs</h2>
+        <p class="subtitle">Hidden messages with OpenStego + document easter eggs</p>
+        <p>
+          Embedding and extracting a hidden message with OpenStego, an emailed
+          steganography image test, and Word/Google document easter-egg observations —
+          with the still-unverified steps recorded as pending on the page.
+        </p>
+        <ul class="pdf-links">
+          <li><a href="lab6-steganography.html">Lab 6 page</a></li>
+          <li><a href="Lab6/Lab-6-Steganography-and-Easter-Eggs.pdf" target="_blank" rel="noopener">Lab 6 report (PDF)</a></li>
+        </ul>
+      </section>
+
+    </div>
+
+    <div class="fun-fact">
+      <div class="label">Also on this site</div>
+      <p>
+        Coursework write-ups live in the
+        <a href="assignments-index.html">Course Assignments</a> index.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Joselyn | Information Technology | Kean University</p>
+  </footer>
+
+  <!-- Theme Switcher -->
+  <div class="theme-panel">
+    <button class="theme-option active" data-theme="purple" aria-label="Purple Galaxy">
+      <span class="theme-preview purple"></span>
+      Purple Galaxy
+    </button>
+    <button class="theme-option" data-theme="pink" aria-label="Pink Galaxy">
+      <span class="theme-preview pink"></span>
+      Pink Galaxy
+    </button>
+    <button class="theme-option" data-theme="blue" aria-label="Blue Galaxy">
+      <span class="theme-preview blue"></span>
+      Blue Galaxy
+    </button>
+  </div>
+
+  <!-- Chatbox -->
+  <button class="chatbox-toggle" aria-label="Open chat">💬</button>
+  <div class="chatbox-panel">
+    <div class="chatbox-header">
+      <div class="chatbox-title">
+        <img class="chatbox-avatar" src="assets/img/dawn.png" alt="Mission Comms avatar" width="34" height="34" onerror="this.style.display='none'">
+        <h3>Mission Comms</h3>
+      </div>
+      <button class="chatbox-close" aria-label="Close chat">&times;</button>
+    </div>
+    <div class="chatbox-messages"></div>
+    <div class="chatbox-input-area">
+      <input type="text" class="chatbox-input" placeholder="Ask me something...">
+      <button class="chatbox-mic" type="button" aria-label="Use microphone">🎤</button>
+      <button class="chatbox-send">Send</button>
+    </div>
+    <div class="chatbox-status" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Digital Person Panel -->
+  <div class="dp-panel">
+    <div class="dp-panel-header">
+      <img class="dp-panel-avatar" id="dp-panel-avatar" alt="Dawn" hidden>
+      <div class="dp-panel-title">
+        <h3>Dawn</h3>
+        <span class="dp-panel-avatar-status" id="dp-panel-avatar-status"></span>
+      </div>
+      <button class="dp-panel-close" aria-label="Close digital person">&times;</button>
+    </div>
+    <div class="dp-panel-messages" id="dp-panel-messages"></div>
+    <div class="dp-panel-input-area">
+      <input type="text" class="dp-panel-input" id="dp-panel-input" placeholder="Ask your digital person...">
+      <button class="dp-panel-mic" id="dp-panel-mic" type="button" aria-label="Use microphone">🎤</button>
+      <button class="dp-panel-send" id="dp-panel-send">Ask</button>
+    </div>
+    <div class="dp-panel-status" role="status" aria-live="polite" id="dp-panel-status"></div>
+  </div>
+
+  <script src="assignment-knowledge.js"></script>
+  <script src="script.js"></script>
+  <script src="digital-person.js"></script>
+  <script src="music.js"></script>
+  <script src="shop.js"></script>
+  <script src="customize.js"></script>
+</body>
+</html>

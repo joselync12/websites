@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joselyn | Assignment 10 — Visualization of AI Method Evaluation Results</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="customize.css">
+  <style>
+    .viz-figure {
+      margin: 1.1rem 0 0.4rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem;
+    }
+    .viz-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    .viz-figure figcaption {
+      margin-top: 0.55rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body data-theme="purple">
+  <div class="starfield"></div>
+
+  <!-- Nebula clouds -->
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+  <div class="nebula nebula-3"></div>
+
+  <!-- PokeAPI Official Artwork Sprites -->
+  <div class="pokemon-container pokemon-altaria">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/334.png" alt="Altaria" width="80" height="80">
+    <div class="cloud-puff cloud-puff-1"></div>
+    <div class="cloud-puff cloud-puff-2"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-sylveon">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/700.png" alt="Sylveon" width="70" height="70">
+    <div class="sparkle sparkle-1"></div>
+    <div class="sparkle sparkle-2"></div>
+    <div class="sparkle sparkle-3"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-jirachi">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/385.png" alt="Jirachi" width="60" height="60">
+    <div class="shimmer shimmer-1"></div>
+    <div class="shimmer shimmer-2"></div>
+    <div class="shimmer shimmer-3"></div>
+  </div>
+
+  <!-- Shooting stars -->
+  <div class="shooting-star shooting-star-1"></div>
+  <div class="shooting-star shooting-star-2"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Joselyn</a>
+            <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="assignments-index.html" class="active">Assignments</a></li>
+        <li><a href="labs-index.html">Labs</a></li>
+        <li><a href="phishing-detection.html">Research</a></li>
+        <li><a href="security-dashboard.html">Dashboard</a></li>
+        <li><a href="shop.html">Shop</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-content">
+    <div class="page-header">
+      <h1>Assignment 10 — Visualization of AI Method Evaluation Results</h1>
+      <p class="subtitle">Original 10-Model Report · Updated 13-Classifier Colab Charts · Phishing Website Detection</p>
+    </div>
+
+    <div class="card">
+      <h2>What I did</h2>
+      <p>
+        Visualized how the AI methods in this project compare: evaluation charts for
+        <strong>ten supervised classifiers</strong> trained on the Kaggle Web Page
+        Phishing Dataset, plus the head-to-head comparison between the Random Forest
+        baseline and the weighted hybrid — all collected in one six-page report.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>How I did it</h2>
+      <ul>
+        <li>
+          Loaded the <strong>Web Page Phishing Dataset</strong> (Kaggle):
+          100,077 labeled web-page records with 19 numerical URL features.
+        </li>
+        <li>
+          Used a <strong>stratified group split</strong> (random seed 42) so records
+          with identical feature values never cross partitions:
+          58,831 training · 21,436 validation · 19,810 test.
+        </li>
+        <li>
+          Trained ten classifiers with scikit-learn: Random Forest, Histogram Gradient
+          Boosting, Extra Trees, Gradient Boosting, K-Nearest Neighbors, Decision Tree,
+          Logistic Regression, Linear SVM, Linear Discriminant Analysis, and Gaussian
+          Naive Bayes.
+        </li>
+        <li>
+          Compared <strong>validation F1, test F1, phishing recall, and false-positive
+          rate</strong> per model, then charted the individual results and the hybrid
+          comparison in the report.
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>What I found</h2>
+      <ul>
+        <li>
+          <strong>Random Forest is the best individual classifier</strong>
+          (test F1 0.8489, phishing recall 85.70%, false-positive rate 10.19%);
+          Histogram Gradient Boosting is close behind (test F1 0.8584, recall 89.42%)
+          with a slightly higher false-positive rate (11.89%).
+        </li>
+        <li>
+          Simple linear models and Gaussian Naive Bayes trail badly — test F1 falls
+          from 0.7844 (Logistic Regression) to 0.3903 (Gaussian NB) — a sign that the
+          URL features are not linearly separable.
+        </li>
+        <li>
+          The <strong>weighted hybrid</strong> (Random Forest 0.40 + Histogram Gradient
+          Boosting 0.60, decision threshold 0.51) lifts held-out test accuracy from
+          <strong>88.22% to 88.75%</strong> and phishing recall from
+          <strong>85.70% to 87.63%</strong> (F1 0.8489 → 0.8574), at the cost of a
+          slightly higher false-positive rate (10.19% → 10.54%).
+        </li>
+        <li>
+          Takeaway: catching more phishing pages always costs a few more false alarms —
+          the visualization makes that trade-off explicit.
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Updated 13-Classifier Evaluation (Google Colab)</h2>
+      <p>
+        I also extended the comparison to <strong>thirteen classifiers</strong> in my
+        Google Colab notebook and charted the results three ways — test performance across
+        all models, train/validation/test generalization, and the ROC curves:
+      </p>
+      <ul>
+        <li>
+          The thirteen models: Random Forest, Histogram Gradient Boosting, Extra Trees,
+          Bagged Decision Trees, Gradient Boosting, K-Nearest Neighbors, Decision Tree,
+          Logistic Regression, Elastic-net SGD, Linear SVM, Linear Discriminant Analysis,
+          Ridge Classifier, and Gaussian Naive Bayes.
+        </li>
+      </ul>
+
+      <figure class="viz-figure">
+        <img src="assets/assignment10/phishing_model_comparison.png"
+             alt="Grouped horizontal bar chart titled Test performance across 13 phishing classifiers. For each model it plots accuracy, phishing precision, phishing recall and phishing F1. The ensemble tree models — Random Forest, Histogram Gradient Boosting, Extra Trees, Bagged Decision Trees and Gradient Boosting — lead with accuracy around 0.88 and F1 around 0.85. The linear models show high precision but lower recall, and Gaussian Naive Bayes is clearly weakest with recall near 0.25 and F1 near 0.39."
+             loading="lazy" width="900" height="640">
+        <figcaption>
+          <strong>Figure 1 — Test performance across 13 phishing classifiers.</strong>
+          Accuracy, phishing precision, phishing recall and phishing F1 on the held-out
+          test set. The ensemble tree models (Random Forest, Histogram Gradient Boosting,
+          Extra Trees, Bagged Decision Trees, Gradient Boosting) lead together at about
+          0.88 accuracy and 0.85 F1. The linear models buy high precision at the cost of
+          recall — LDA and Ridge recall only about 0.58 — and Gaussian Naive Bayes is the
+          weakest (F1 about 0.39, recall about 0.25), repeating the pattern from the
+          original ten-model run.
+        </figcaption>
+      </figure>
+
+      <figure class="viz-figure">
+        <img src="assets/assignment10/phishing_generalization.png"
+             alt="Grouped horizontal bar chart titled Training, validation, and test F1 by classifier. For each of the 13 models, three bars show training F1, validation F1 and test F1. The three bars are close in length for every model, from Random Forest near 0.89 training and 0.85 test down to Gaussian Naive Bayes near 0.39."
+             loading="lazy" width="900" height="640">
+        <figcaption>
+          <strong>Figure 2 — Training, validation and test F1 by classifier.</strong>
+          The three splits track each other closely for every model — Random Forest trains
+          at about 0.89 F1 and tests at about 0.85 — so the models generalize rather than
+          memorize, and the ranking of the models is stable across all three splits.
+        </figcaption>
+      </figure>
+
+      <figure class="viz-figure">
+        <img src="assets/assignment10/phishing_roc.png"
+             alt="ROC curve plot titled Test ROC curves for phishing detection. Two curves, Random Forest and Weighted hybrid, both nearly overlap high above the dashed chance line, each labeled with AUC equals 0.96."
+             loading="lazy" width="760" height="620">
+        <figcaption>
+          <strong>Figure 3 — Test ROC curves.</strong> Random Forest and the weighted
+          hybrid both reach <strong>AUC 0.96</strong> on the held-out test set, running far
+          above the dashed chance line across the whole false-positive range.
+        </figcaption>
+      </figure>
+
+      <ul>
+        <li>
+          <strong>What the charts show:</strong> tree ensembles cluster at the top of every
+          metric, precision-versus-recall trade-offs are explicit for the linear models,
+          train/val/test F1 stay close together (no model overfits badly), and both the
+          baseline and the hybrid separate phishing from legitimate pages with AUC 0.96.
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Report</h2>
+      <p>
+        The original ten-model evaluation report, with the results table, evaluation
+        protocol, and all figures:
+      </p>
+      <ul class="pdf-links">
+        <li><a href="assignments/assignment-10-phishing-detection.pdf" target="_blank" rel="noopener">Original 10-model report — Assignment 10 (PDF, 6 pages)</a></li>
+      </ul>
+      <p class="muted" style="font-size: 0.88rem;">
+        The updated 13-classifier charts above are from my Google Colab notebook run and
+        supplement the report.
+      </p>
+    </div>
+
+    <p class="back-links">
+      <a href="assignments-index.html">&larr; Back to Course Assignments</a> &middot;
+      <a href="assignment-9.html">Previous: Assignment 9</a> &middot;
+      <a href="assignments-index.html#assignment-11">Next: Assignment 11</a>
+    </p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Joselyn | Information Technology | Kean University</p>
+  </footer>
+
+  <!-- Theme Switcher -->
+  <div class="theme-panel">
+    <button class="theme-option active" data-theme="purple" aria-label="Purple Galaxy">
+      <span class="theme-preview purple"></span>
+      Purple Galaxy
+    </button>
+    <button class="theme-option" data-theme="pink" aria-label="Pink Galaxy">
+      <span class="theme-preview pink"></span>
+      Pink Galaxy
+    </button>
+    <button class="theme-option" data-theme="blue" aria-label="Blue Galaxy">
+      <span class="theme-preview blue"></span>
+      Blue Galaxy
+    </button>
+  </div>
+
+  <!-- Chatbox -->
+  <button class="chatbox-toggle" aria-label="Open chat">💬</button>
+  <div class="chatbox-panel">
+    <div class="chatbox-header">
+      <div class="chatbox-title">
+        <img class="chatbox-avatar" src="assets/img/dawn.png" alt="Mission Comms avatar" width="34" height="34" onerror="this.style.display='none'">
+        <h3>Mission Comms</h3>
+      </div>
+      <button class="chatbox-close" aria-label="Close chat">&times;</button>
+    </div>
+    <div class="chatbox-messages"></div>
+    <div class="chatbox-input-area">
+      <input type="text" class="chatbox-input" placeholder="Ask me something...">
+      <button class="chatbox-mic" type="button" aria-label="Use microphone">🎤</button>
+      <button class="chatbox-send">Send</button>
+    </div>
+    <div class="chatbox-status" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Digital Person Panel -->
+  <div class="dp-panel">
+    <div class="dp-panel-header">
+      <img class="dp-panel-avatar" id="dp-panel-avatar" alt="Dawn" hidden>
+      <div class="dp-panel-title">
+        <h3>Dawn</h3>
+        <span class="dp-panel-avatar-status" id="dp-panel-avatar-status"></span>
+      </div>
+      <button class="dp-panel-close" aria-label="Close digital person">&times;</button>
+    </div>
+    <div class="dp-panel-messages" id="dp-panel-messages"></div>
+    <div class="dp-panel-input-area">
+      <input type="text" class="dp-panel-input" id="dp-panel-input" placeholder="Ask your digital person...">
+      <button class="dp-panel-mic" id="dp-panel-mic" type="button" aria-label="Use microphone">🎤</button>
+      <button class="dp-panel-send" id="dp-panel-send">Ask</button>
+    </div>
+    <div class="dp-panel-status" role="status" aria-live="polite" id="dp-panel-status"></div>
+  </div>
+
+  <script src="assignment-knowledge.js"></script>
+  <script src="script.js"></script>
+  <script src="digital-person.js"></script>
+  <script src="music.js"></script>
+  <script src="shop.js"></script>
+  <script src="customize.js"></script>
+</body>
+</html>

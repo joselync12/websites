@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joselyn | Course Assignments</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="customize.css">
+</head>
+<body data-theme="purple">
+  <div class="starfield"></div>
+
+  <!-- Nebula clouds -->
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+  <div class="nebula nebula-3"></div>
+
+  <!-- PokeAPI Official Artwork Sprites -->
+  <div class="pokemon-container pokemon-altaria">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/334.png" alt="Altaria" width="80" height="80">
+    <div class="cloud-puff cloud-puff-1"></div>
+    <div class="cloud-puff cloud-puff-2"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-sylveon">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/700.png" alt="Sylveon" width="70" height="70">
+    <div class="sparkle sparkle-1"></div>
+    <div class="sparkle sparkle-2"></div>
+    <div class="sparkle sparkle-3"></div>
+  </div>
+
+  <div class="pokemon-container pokemon-jirachi">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/385.png" alt="Jirachi" width="60" height="60">
+    <div class="shimmer shimmer-1"></div>
+    <div class="shimmer shimmer-2"></div>
+    <div class="shimmer shimmer-3"></div>
+  </div>
+
+  <!-- Shooting stars -->
+  <div class="shooting-star shooting-star-1"></div>
+  <div class="shooting-star shooting-star-2"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Joselyn</a>
+            <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="assignments-index.html" class="active">Assignments</a></li>
+        <li><a href="labs-index.html">Labs</a></li>
+        <li><a href="phishing-detection.html">Research</a></li>
+        <li><a href="security-dashboard.html">Dashboard</a></li>
+        <li><a href="shop.html">Shop</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-content">
+    <div class="page-header">
+      <h1>Course Assignments</h1>
+      <p class="subtitle">TECH 3498 — Computer Security · Assignment Index (1–12)</p>
+    </div>
+
+    <div class="card">
+      <p>
+        All 12 assignments from the course, listed with their exact Canvas titles.
+        Each entry has a short summary of what I did, how I did it, and what I found,
+        with a link to the page or deliverable on this site. Canvas grades and
+        submission details are not shown here.
+      </p>
+      <p class="meta">Entries marked <strong>pending</strong> still need evidence or a final deliverable.</p>
+    </div>
+
+    <div class="card">
+
+      <section class="entry" id="assignment-1">
+        <h2>1 — Cybersecurity Problem &amp; Website Proposal</h2>
+        <p class="subtitle">Project Proposal</p>
+        <p>
+          I identified the cybersecurity problem this project addresses — phishing
+          websites that trick people into giving up information — and proposed this
+          personal website as my course project: its concept, target users, functional
+          requirements, and its phishing-awareness focus.
+        </p>
+        <ul class="pdf-links">
+          <li><a href="proposal.md" target="_blank" rel="noopener">Proposal document (Markdown)</a></li>
+        </ul>
+      </section>
+
+      <section class="entry" id="assignment-2">
+        <h2>2 — Threat Modeling</h2>
+        <p class="subtitle">Website Threat Model</p>
+        <p>
+          I applied STRIDE to this website — six threat categories, each mapped to the
+          risk it poses and a concrete mitigation. What I found: the live static site
+          has a small attack surface because there is no backend or login, while the
+          proposed full-stack version would add session and authorization threats that
+          require server-side controls.
+        </p>
+        <ul class="pdf-links">
+          <li><a href="threat-model.html">Threat Model page</a></li>
+        </ul>
+      </section>
+
+      <section class="entry" id="assignment-3">
+        <h2>3 — Secure Web Architecture</h2>
+        <p class="subtitle">Defense-in-Depth Design</p>
+        <p>
+          I designed a defense-in-depth architecture (Nginx with TLS 1.3, application
+          layer, PostgreSQL, and authentication components) and compared it layer by
+          layer with the live static site to show where each control belongs.
+        </p>
+        <ul class="pdf-links">
+          <li><a href="secure-architecture.html">Secure Architecture page</a></li>
+        </ul>
+      </section>
+
+      <section class="entry" id="assignment-4">
+        <h2>4 — Authentication &amp; Access Control</h2>
+        <p class="subtitle">Login Flow and Role Checks</p>
+        <p>
+          I separated authentication from authorization, walked the full login → role
+          check → authorization flow, and built an interactive login demo where a
+          regular user is denied admin actions. Main finding: client-side checks are
+          never enough — every authorization decision has to be verified server-side.
+        </p>
+        <ul class="pdf-links">
+          <li><a href="auth-access.html">Auth &amp; Access page</a></li>
+        </ul>
+      </section>
+
+      <section class="entry" id="assignment-5">
+        <h2>5 — SQL Injection Security Lab and Computer Security Kaggle Project or Hugging Face Project</h2>
+        <p class="subtitle">Kaggle Project — Web Page Phishing Dataset</p>
+        <p>
+          For the Kaggle part I chose the Web Page Phishing Dataset — the core dataset
+          of this project — and used it to train and evaluate machine-learning
+          classifiers that flag phishing pages from URL features alone. What I found:
+          tree-ensemble models (Random Forest) handle the tabular URL data best, while
+          simple linear models lag behind.
+        </p>
+        <p class="meta">The SQL injection lab write-up and results are not on this site yet — flagged as pending evidence.</p>
+        <ul class="pdf-links">
+          <li><a href="phishing-detection.html">Phishing Detection page (Kaggle project)</a></li>
+          <li><a href="https://www.kaggle.com/datasets/danielfernandon/web-page-phishing-dataset" target="_blank" rel="noopener">Kaggle: Web Page Phishing Dataset</a></li>
+        </ul>
+      </section>
+
+      <section class="entry" id="assignment-6">
+        <h2>6 — Midterm Exam: Cross-Site Scripting (XSS) Security and Match Your Research Problem to an Appropriate AI Method — Midterm Presentation</h2>
+        <p class="subtitle">Midterm Presentation — Phishing Detection with AI</p>
+        <p>
+          I presented my midterm project — machine-learning phishing detection from URL
+          features — and matched my research problem (phishing detection) to appropriate
+          AI methods: decision trees, k-NN, linear models, and neural networks. That
+          matching led directly into the hybrid-model work of Assignment 9.
+        </p>
+        <p class="meta">The XSS exam portion is not published on this site — flagged as pending evidence.</p>
+        <ul class="pdf-links">
+          <li><a href="phishing-detection.html">Phishing Detection page (midterm project)</a></li>
+          <li><a href="ai-research.html">AI Research page (AI method matching)</a></li>
+        </ul>
+      </section>
+
+      <section class="entry" id="assignment-7">
+        <h2>7 — DoS/DDoS Attacks, Website Availability, and AI Movie Creation</h2>
+        <p class="subtitle">DDoS Detection Experiment + AI Training Video</p>
+        <p>
+          I tested whether network-flow features can separate normal traffic from 11
+          DDoS attack types on the CIC-DDoS2019 dataset, and produced an AI-generated
+          training video. Main findings: Random Forest reached 75.37% accuracy versus
+          63.26% for Logistic Regression, catching about 99.98% of the benign-versus-
+          attack decisions.
+        </p>
+        <ul class="pdf-links">
+          <li><a href="dos-ddos-research.html">DoS/DDoS Research page</a></li>
+          <li><a href="assets/assignment7/ai-cybersecurity-movie.mp4" target="_blank" rel="noopener">AI training video (MP4)</a></li>
+        </ul>
+      </section>
+
+      <section class="entry" id="assignment-8">
+        <h2>8 — Intrusion Detection and AI Chatbot or Digital Human for Interactive Website Control</h2>
+        <p class="subtitle">Mission Comms Chatbot + Dawn + SOC Dashboard</p>
+        <p>
+          I built this site's AI assistant — the Mission Comms chatbox and the Dawn
+          digital person — with natural-language website controls, grounded in the
+          course assignment PDFs, plus a clearly labeled simulated SOC dashboard with a
+          live attack replay.
+        </p>
+        <ul class="pdf-links">
+          <li><a href="security-dashboard.html">Security Dashboard page</a></li>
+          <li><a href="digital-person.html">AI Digital Person page</a></li>
+        </ul>
+      </section>
+
+      <section class="entry" id="assignment-9">
+        <h2>9 — You Selected Topic: Experimental Results, Model Comparison, and Research Analysis</h2>
+        <p class="subtitle">Phishing Website Detection</p>
+        <p>
+          I selected phishing detection as my topic and ran the full experimental
+          study: ten supervised classifiers compared on the Kaggle dataset, plus a
+          weighted Random Forest + Histogram Gradient Boosting hybrid that lifted
+          held-out test accuracy from 88.22% to 88.75% — written up as the research
+          paper.
+        </p>
+        <ul class="pdf-links">
+          <li><a href="assignment-9.html">Assignment 9 page (experiments, figures, paper)</a></li>
+          <li><a href="Assignment9/phishing-detection-research-paper.pdf" target="_blank" rel="noopener">Assignment 9 Research Paper (PDF)</a></li>
+          <li><a href="demo.html">Live Phishing Detection demo</a></li>
+        </ul>
+      </section>
+
+      <section class="entry" id="assignment-10">
+        <h2>10 — Visualization of AI Method Evaluation Results</h2>
+        <p class="subtitle">10-Model Report + Updated 13-Classifier Charts</p>
+        <p>
+          I visualized the evaluation results — per-classifier F1, recall, and
+          false-positive-rate charts plus the hybrid comparison — in a six-page report
+          of the original ten-model run, then extended it with updated Google Colab
+          charts covering all thirteen classifiers: test performance, generalization,
+          and ROC curves (AUC 0.96 for Random Forest and the hybrid).
+        </p>
+        <ul class="pdf-links">
+          <li><a href="assignment-10.html">Assignment 10 page (13-classifier charts and report)</a></li>
+          <li><a href="assignments/assignment-10-phishing-detection.pdf" target="_blank" rel="noopener">Assignment 10 report (PDF)</a></li>
+        </ul>
+      </section>
+
+      <section class="entry" id="assignment-11">
+        <h2>11 — Research Paper Draft and Peer Review</h2>
+        <p class="subtitle">Research Paper Draft</p>
+        <p>
+          The research paper draft is written and available as the Assignment 9
+          research paper PDF (December 2026), with supporting evaluation charts from
+          Assignment 10. The peer-review exchange materials are not published on this
+          site — flagged as pending.
+        </p>
+        <ul class="pdf-links">
+          <li><a href="Assignment9/phishing-detection-research-paper.pdf" target="_blank" rel="noopener">Research Paper draft (PDF)</a></li>
+          <li><a href="assignment-10.html">Supporting charts from Assignment 10</a></li>
+        </ul>
+      </section>
+
+      <section class="entry" id="assignment-12">
+        <h2>12 — Final Research Paper and Presentation</h2>
+        <p class="subtitle">Final Paper + Assignment 12 Deliverable</p>
+        <p>
+          My Assignment 12 deliverable is linked here as its own file, and the final
+          research paper lives with the project on the
+          <a href="phishing-detection.html">Machine Learning-Based Phishing Website Detection</a>
+          page — two separate links to two separate documents.
+        </p>
+        <ul class="pdf-links">
+          <li><a href="assignments/TECH3498-Assignment-12.pdf" target="_blank" rel="noopener">Assignment 12 file (PDF)</a></li>
+        </ul>
+      </section>
+
+    </div>
+
+    <div class="fun-fact">
+      <div class="label">Project Dossier</div>
+      <p>
+        Looking for the bigger picture? Start at the
+        <a href="index.html">homepage</a> for the research overview,
+        or the <a href="labs-index.html">IT Security Labs</a> section for the
+        laboratory reports.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Joselyn | Information Technology | Kean University</p>
+  </footer>
+
+  <!-- Theme Switcher -->
+  <div class="theme-panel">
+    <button class="theme-option active" data-theme="purple" aria-label="Purple Galaxy">
+      <span class="theme-preview purple"></span>
+      Purple Galaxy
+    </button>
+    <button class="theme-option" data-theme="pink" aria-label="Pink Galaxy">
+      <span class="theme-preview pink"></span>
+      Pink Galaxy
+    </button>
+    <button class="theme-option" data-theme="blue" aria-label="Blue Galaxy">
+      <span class="theme-preview blue"></span>
+      Blue Galaxy
+    </button>
+  </div>
+
+  <!-- Chatbox -->
+  <button class="chatbox-toggle" aria-label="Open chat">💬</button>
+  <div class="chatbox-panel">
+    <div class="chatbox-header">
+      <div class="chatbox-title">
+        <img class="chatbox-avatar" src="assets/img/dawn.png" alt="Mission Comms avatar" width="34" height="34" onerror="this.style.display='none'">
+        <h3>Mission Comms</h3>
+      </div>
+      <button class="chatbox-close" aria-label="Close chat">&times;</button>
+    </div>
+    <div class="chatbox-messages"></div>
+    <div class="chatbox-input-area">
+      <input type="text" class="chatbox-input" placeholder="Ask me something...">
+      <button class="chatbox-mic" type="button" aria-label="Use microphone">🎤</button>
+      <button class="chatbox-send">Send</button>
+    </div>
+    <div class="chatbox-status" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Digital Person Panel -->
+  <div class="dp-panel">
+    <div class="dp-panel-header">
+      <img class="dp-panel-avatar" id="dp-panel-avatar" alt="Dawn" hidden>
+      <div class="dp-panel-title">
+        <h3>Dawn</h3>
+        <span class="dp-panel-avatar-status" id="dp-panel-avatar-status"></span>
+      </div>
+      <button class="dp-panel-close" aria-label="Close digital person">&times;</button>
+    </div>
+    <div class="dp-panel-messages" id="dp-panel-messages"></div>
+    <div class="dp-panel-input-area">
+      <input type="text" class="dp-panel-input" id="dp-panel-input" placeholder="Ask your digital person...">
+      <button class="dp-panel-mic" id="dp-panel-mic" type="button" aria-label="Use microphone">🎤</button>
+      <button class="dp-panel-send" id="dp-panel-send">Ask</button>
+    </div>
+    <div class="dp-panel-status" role="status" aria-live="polite" id="dp-panel-status"></div>
+  </div>
+
+  <script src="assignment-knowledge.js"></script>
+  <script src="script.js"></script>
+  <script src="digital-person.js"></script>
+  <script src="music.js"></script>
+  <script src="shop.js"></script>
+  <script src="customize.js"></script>
+</body>
+</html>

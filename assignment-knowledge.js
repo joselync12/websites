@@ -118,9 +118,9 @@
         'with credentials, MFA, biometrics or tokens) and authorization answers "what are you ' +
         'allowed to do?" (permissions based on role). Its flow is: login → authentication → role ' +
         'check → authorization → role-appropriate dashboard. It includes an interactive ' +
-        'front-end login demo (demo credentials user/admin + demo123, educational simulation ' +
-        'only) showing a regular user denied "manage users / security logs / manage content" ' +
-        'while an admin gets them. Source: auth-access.html',
+        'front-end login demo (a clearly labeled educational simulation — the demo credentials ' +
+        'are shown on the page itself) showing a regular user denied "manage users / security ' +
+        'logs / manage content" while an admin gets them. Source: auth-access.html',
       more:
         'The production checklist on the page: verify credentials server-side (client JavaScript ' +
         'is never the only line of defense), hash passwords with bcrypt/Argon2 + per-password ' +
@@ -570,6 +570,25 @@
     return pdfPromise;
   }
 
+  /* ============================================================
+     PRIVACY SCRUB — applied to every excerpt BEFORE it is sent to
+     the AI. The chatbot's course material (pdf-text/assignments.json,
+     generated from the assignment question sheets in assignments/)
+     was reviewed: it contains no email addresses, phone numbers,
+     credentials, personal notes, or raw lab logs — the lab logs and
+     report PDFs are not part of this knowledge base at all. This
+     scrub is a standing safeguard so any private detail that ever
+     lands in a regenerated file (contact info, credentials) is
+     redacted before it leaves the browser.
+     ============================================================ */
+  function scrubPrivate(text) {
+    return String(text)
+      .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[redacted email]')
+      .replace(/\(?\b\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}\b/g, '[redacted phone]')
+      .replace(/\b(password|passwd|secret|api[\s-]?key|token)\s*[:=]\s*\S+/gi,
+        '$1: [redacted]');
+  }
+
   /* Format the selected pages as labeled excerpts + a human-readable
      provenance line for each one (shown under the chat reply). */
   function buildPdfExcerpts(selection) {
@@ -581,7 +600,7 @@
       if (seen[key]) continue;
       seen[key] = true;
       const label = sel.doc.label + ', page ' + sel.page.page;
-      const text = String(sel.page.text || '').trim();
+      const text = scrubPrivate(String(sel.page.text || '').trim());
       excerpts.push('--- ' + label + ' (' + sel.doc.name + ') ---\n' + text);
       const flat = text.replace(/\s+/g, ' ');
       const preview = flat.length > 100 ? flat.slice(0, 100) + '…' : flat;

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Joselyn | Campus Tech Shop</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="customize.css">
 </head>
 <body data-theme="purple">
   <div class="starfield"></div>
@@ -57,21 +58,13 @@
   <nav>
     <div class="nav-inner">
       <a href="index.html" class="nav-brand">Joselyn</a>
-      <ul class="nav-links">
+            <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About Me</a></li>
-        <li><a href="interests.html">Tech Interests</a></li>
-        <li><a href="cybersecurity.html">Cybersecurity</a></li>
-        <li><a href="threat-model.html">Threat Model</a></li>
-        <li><a href="secure-architecture.html">Secure Architecture</a></li>
-        <li><a href="auth-access.html">Auth & Access</a></li>
-        <li><a href="digital-person.html">AI Digital Person</a></li>
-        <li><a href="phishing-detection.html">Phishing Detection</a></li>
-        <li><a href="ai-research.html">AI Research</a></li>
-        <li><a href="dos-ddos-research.html">DoS / DDoS Research</a></li>
-        <li><a href="lab1-identity-security.html">Lab 1: Identity and Security</a></li>
-        <li><a href="lab2-network-connectivity.html">Lab 2: Network Configuration and Connectivity</a></li>
-        <li><a href="security-dashboard.html">Security Dashboard</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="assignments-index.html">Assignments</a></li>
+        <li><a href="labs-index.html">Labs</a></li>
+        <li><a href="phishing-detection.html">Research</a></li>
+        <li><a href="security-dashboard.html">Dashboard</a></li>
         <li><a href="shop.html" class="active">Shop</a></li>
       </ul>
     </div>
@@ -102,6 +95,7 @@
       <div class="shop-toolbar">
         <span class="shop-toolbar-label">Browse</span>
         <div id="shop-filters" class="shop-filters"></div>
+        <button id="shop-cart-btn" type="button" class="shop-cart-btn" aria-label="Open shopping cart">🛒 Cart</button>
       </div>
       <div id="shop-grid" class="shop-grid"></div>
       <noscript>
@@ -113,8 +107,9 @@
     <div class="card">
       <h2>How the cart works</h2>
       <ul class="shop-howto">
-        <li><strong>Add to cart</strong> &mdash; the 🛍 button next to the chatbox shows your
-          running item count on every page, and takes you straight to the cart from anywhere.</li>
+        <li><strong>Add to cart</strong> &mdash; press <strong>Cart</strong> in the toolbar
+          above the catalogue to open your cart; it shows your running item count as you
+          shop.</li>
         <li><strong>Compare</strong> &mdash; tick the box on any product, pick up to four, then
           press <strong>Compare</strong> for a side-by-side table of price, rating, speed,
           connector and warranty.</li>
@@ -130,7 +125,6 @@
   </footer>
 
   <!-- Theme Switcher -->
-  <button class="theme-toggle" aria-label="Change theme">🎨</button>
   <div class="theme-panel">
     <button class="theme-option active" data-theme="purple" aria-label="Purple Galaxy">
       <span class="theme-preview purple"></span>
@@ -166,7 +160,6 @@
   </div>
 
   <!-- Digital Person Panel -->
-  <button class="dp-toggle" aria-label="Open digital person"><img class="dp-toggle-avatar" src="assets/img/dawn.png" alt="" aria-hidden="true"></button>
   <div class="dp-panel">
     <div class="dp-panel-header">
       <img class="dp-panel-avatar" id="dp-panel-avatar" alt="Dawn" hidden>
@@ -217,5 +210,6 @@
   <script src="digital-person.js"></script>
   <script src="music.js"></script>
   <script src="shop.js"></script>
+  <script src="customize.js"></script>
 </body>
 </html>

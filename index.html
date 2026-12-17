@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Joselyn | Home</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="customize.css">
 </head>
 <body data-theme="purple">
   <div class="starfield"></div>
@@ -25,13 +26,14 @@
     <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/700.png" alt="Sylveon" width="70" height="70">
     <div class="sparkle sparkle-1"></div>
     <div class="sparkle sparkle-2"></div>
-  <div class="sparkle sparkle-3"></div>go
+    <div class="sparkle sparkle-3"></div>
   </div>
 
   <div class="pokemon-container pokemon-milotic">
     <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/350.png" alt="Milotic" width="90" height="50">
     <div class="shimmer shimmer-1"></div>
     <div class="shimmer shimmer-2"></div>
+    <div class="shimmer shimmer-3"></div>
   </div>
 
   <div class="pokemon-container pokemon-arceus">
@@ -57,21 +59,13 @@
   <nav>
     <div class="nav-inner">
       <a href="index.html" class="nav-brand">Joselyn</a>
-      <ul class="nav-links">
+            <ul class="nav-links">
         <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="about.html">About Me</a></li>
-        <li><a href="interests.html">Tech Interests</a></li>
-        <li><a href="cybersecurity.html">Cybersecurity</a></li>
-        <li><a href="threat-model.html">Threat Model</a></li>
-        <li><a href="secure-architecture.html">Secure Architecture</a></li>
-        <li><a href="auth-access.html">Auth & Access</a></li>
-        <li><a href="digital-person.html">AI Digital Person</a></li>
-        <li><a href="phishing-detection.html">Phishing Detection</a></li>
-        <li><a href="ai-research.html">AI Research</a></li>
-        <li><a href="dos-ddos-research.html">DoS / DDoS Research</a></li>
-        <li><a href="lab1-identity-security.html">Lab 1: Identity and Security</a></li>
-        <li><a href="lab2-network-connectivity.html">Lab 2: Network Configuration and Connectivity</a></li>
-        <li><a href="security-dashboard.html">Security Dashboard</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="assignments-index.html">Assignments</a></li>
+        <li><a href="labs-index.html">Labs</a></li>
+        <li><a href="phishing-detection.html">Research</a></li>
+        <li><a href="security-dashboard.html">Dashboard</a></li>
         <li><a href="shop.html">Shop</a></li>
       </ul>
     </div>
@@ -79,29 +73,49 @@
 
   <main class="page-content">
     <div class="page-header">
-      <h1>Hello, I'm Joselyn</h1>
-      <p class="subtitle">Senior at Kean University | Information Technology</p>
+      <h1>Joselyn Carvajal</h1>
+      <p class="subtitle">Senior at Kean University | Information Technology | TECH 3498 Computer Security Final Project</p>
     </div>
 
     <div class="card">
-      <h2>Welcome to My Corner of the Internet</h2>
+      <h2>Project Quick Links</h2>
+      <ul class="quick-links">
+        <li>
+          <a href="assignments-index.html">Course Assignments
+            <span>All 12 assignments, indexed with links</span>
+          </a>
+        </li>
+        <li>
+          <a href="labs-index.html">IT Security Labs
+            <span>Labs 1–6, pages and report PDFs</span>
+          </a>
+        </li>
+        <li>
+          <a href="Assignment9/phishing-detection-research-paper.pdf" target="_blank" rel="noopener">Research Paper (PDF)
+            <span>Assignment 9 research paper draft · December 2026</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.kaggle.com/datasets/danielfernandon/web-page-phishing-dataset" target="_blank" rel="noopener">Kaggle Dataset
+            <span>Web Page Phishing Dataset — 100,077 pages</span>
+          </a>
+        </li>
+        <li>
+          <a href="#course-conclusion">Course Conclusion
+            <span>What I took away from TECH 3498</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>About Me</h2>
       <p>
         I'm a <strong>senior</strong> at <strong>Kean University</strong> majoring in
         <strong>Information Technology</strong>. I'm passionate about using technology
-        to solve problems, create experiences, and make a positive impact.
+        to solve problems, create experiences, and make a positive impact — with a
+        growing focus on <strong>cybersecurity</strong>.
       </p>
-      <p>
-        This website is a showcase of who I am, what I care about, and the skills I'm
-        building as I prepare for a career in tech. Feel free to explore and learn more
-        about me!
-      </p>
-    </div>
-
-    <hr class="divider">
-
-    <div class="card">
-      <h2>My Interests</h2>
-      <p>I'm fascinated by many areas of technology, including:</p>
       <ul class="tag-list">
         <li>Programming</li>
         <li>UX/UI</li>
@@ -109,8 +123,98 @@
         <li>Game Design</li>
       </ul>
       <p>
-        I love exploring how these fields intersect and how they can be combined to
-        build innovative solutions.
+        This website is the final project for <strong>TECH 3498 — Computer
+        Security</strong>: a showcase of who I am, what I built during the course,
+        and the research I pursued. <a href="about.html">Learn more about me &rarr;</a>
+        · <a href="interests.html">Tech Interests &rarr;</a>
+      </p>
+    </div>
+
+    <hr class="divider">
+
+    <div class="card">
+      <h2>Research: Phishing Website Detection</h2>
+      <p>
+        My research question: <strong>can machine learning flag phishing websites from
+        the URL alone?</strong> Phishing pages look legitimate and trick people into
+        handing over credentials — but their URLs carry tell-tale patterns. I trained
+        and compared supervised classifiers on those patterns, then combined the two
+        best models into a weighted hybrid that detects more phishing pages at a small,
+        measured cost in false alarms.
+      </p>
+
+      <h3>The dataset</h3>
+      <p>
+        The <a href="https://www.kaggle.com/datasets/danielfernandon/web-page-phishing-dataset" target="_blank" rel="noopener"><strong>Web Page Phishing Dataset</strong> (Kaggle)</a>
+        contains <strong>100,077 web pages</strong>, each labeled <em>phishing</em> or
+        <em>legitimate</em> and described by <strong>19 numerical URL features</strong>
+        — URL length, number of dots, hyphens, slashes, <code>@</code> signs, embedded
+        redirects, and similar structural signals.
+      </p>
+      <ul>
+        <li>
+          <strong>Why I chose it:</strong> it's realistic, publicly reproducible, and
+          fits the problem — the labels let me train classifiers to tell phishing from
+          legitimate pages using only URL structure, no page content or credentials.
+        </li>
+        <li>
+          <strong>How I used it:</strong> loaded it in Python, kept identical feature
+          rows in the same partition (stratified group split, seed 42 — 58,831 train /
+          21,436 validation / 19,810 test), trained thirteen scikit-learn classifiers, and
+          compared them on F1, recall, precision, and false-positive rate to select the
+          Random Forest baseline and the Random Forest + Histogram Gradient Boosting
+          hybrid — evaluated on the held-out test set.
+        </li>
+      </ul>
+
+      <ul class="pdf-links">
+        <li><a href="https://www.kaggle.com/datasets/danielfernandon/web-page-phishing-dataset" target="_blank" rel="noopener">Kaggle: Web Page Phishing Dataset</a></li>
+        <li><a href="Assignment9/phishing-detection-research-paper.pdf" target="_blank" rel="noopener">Assignment 9 Research Paper (PDF, draft — December 2026)</a></li>
+        <li><a href="assignments/Final-Paper-TtECH3498.pdf" target="_blank" rel="noopener">Final Paper (PDF — December 2026)</a></li>
+        <li><a href="assignment-9.html">Assignment 9: experiments, figures &amp; paper</a></li>
+        <li><a href="assignment-10.html">Assignment 10: evaluation visualizations</a></li>
+        <li><a href="phishing-detection.html">Phishing Detection project page</a></li>
+        <li><a href="demo.html">Live Phishing Detection demo</a></li>
+        <li><a href="cybersecurity.html">Cybersecurity Awareness page (reflections + assignment PDFs)</a></li>
+      </ul>
+      <p class="meta">
+        The <strong>Final Paper</strong> is now linked above and on the
+        <a href="phishing-detection.html">project page</a>; the Assignment 12
+        deliverable has its own separate link on the
+        <a href="assignments-index.html#assignment-12">assignment index</a>.
+      </p>
+    </div>
+
+    <div class="card" id="course-conclusion">
+      <h2>Course Conclusion</h2>
+      <p>
+        Across 12 assignments and 6 labs, TECH 3498 moved from foundations to
+        practice: <strong>threat modeling</strong> taught me to enumerate what can go
+        wrong before writing code; <strong>secure architecture</strong> and
+        <strong>authentication</strong> showed how defense-in-depth stacks layers so no
+        single failure is fatal; the <strong>labs</strong> made the abstractions real —
+        packet captures, DNS, password hashing, steganography.
+      </p>
+      <p>
+        The research thread — <strong>phishing detection with machine learning</strong> —
+        pulled it together: choosing an appropriate AI method, running controlled
+        experiments, comparing models honestly (including where they fail), and
+        communicating results as figures and a written paper. The AI assistant you can
+        talk to on this site (Mission Comms and Dawn) added the final lesson: AI
+        features are only as trustworthy as their grounding and privacy practices —
+        keys stay server-side, private information stays off the page, and the chatbot
+        refuses to invent it.
+      </p>
+      <p>
+        The thread is complete: the <strong>final research paper</strong> and the
+        <strong>Assignment 12 deliverable</strong> are both linked — the paper from the
+        <a href="phishing-detection.html">project page</a> and homepage, the Assignment
+        12 file from the <a href="assignments-index.html">assignment index</a>.
+      </p>
+      <p>
+        In the future, I would test my phishing detector on newer data,
+        evaluate it on an independent dataset, and compare URL features
+        with features from the page and its host.
       </p>
     </div>
 
@@ -125,7 +229,6 @@
   </footer>
 
   <!-- Theme Switcher -->
-  <button class="theme-toggle" aria-label="Change theme">🎨</button>
   <div class="theme-panel">
     <button class="theme-option active" data-theme="purple" aria-label="Purple Galaxy">
       <span class="theme-preview purple"></span>
@@ -161,7 +264,6 @@
   </div>
 
   <!-- Digital Person Panel -->
-  <button class="dp-toggle" aria-label="Open digital person"><img class="dp-toggle-avatar" src="assets/img/dawn.png" alt="" aria-hidden="true"></button>
   <div class="dp-panel">
     <div class="dp-panel-header">
       <img class="dp-panel-avatar" id="dp-panel-avatar" alt="Dawn" hidden>
@@ -185,5 +287,6 @@
   <script src="digital-person.js"></script>
   <script src="music.js"></script>
   <script src="shop.js"></script>
+  <script src="customize.js"></script>
 </body>
 </html>

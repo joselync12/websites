@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Joselyn | DoS / DDoS Research</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="customize.css">
   <style>
     .ref-link { color: var(--accent2); text-decoration: none; transition: color 0.2s ease; }
     .ref-link:hover { text-decoration: underline; }
@@ -152,21 +153,13 @@
   <nav>
     <div class="nav-inner">
       <a href="index.html" class="nav-brand">Joselyn</a>
-      <ul class="nav-links">
+            <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About Me</a></li>
-        <li><a href="interests.html">Tech Interests</a></li>
-        <li><a href="cybersecurity.html">Cybersecurity</a></li>
-        <li><a href="threat-model.html">Threat Model</a></li>
-        <li><a href="secure-architecture.html">Secure Architecture</a></li>
-        <li><a href="auth-access.html">Auth &amp; Access</a></li>
-        <li><a href="digital-person.html">AI Digital Person</a></li>
-        <li><a href="phishing-detection.html">Phishing Detection</a></li>
-        <li><a href="ai-research.html">AI Research</a></li>
-        <li><a href="dos-ddos-research.html" class="active">DoS / DDoS Research</a></li>
-        <li><a href="lab1-identity-security.html">Lab 1: Identity and Security</a></li>
-        <li><a href="lab2-network-connectivity.html">Lab 2: Network Configuration and Connectivity</a></li>
-        <li><a href="security-dashboard.html">Security Dashboard</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="assignments-index.html">Assignments</a></li>
+        <li><a href="labs-index.html">Labs</a></li>
+        <li><a href="phishing-detection.html" class="active">Research</a></li>
+        <li><a href="security-dashboard.html">Dashboard</a></li>
         <li><a href="shop.html">Shop</a></li>
       </ul>
     </div>
@@ -177,6 +170,7 @@
       <h1>Detecting DoS/DDoS Attacks to Protect Website Availability</h1>
       <p class="subtitle">Analyzing normal vs attack network traffic on the public CIC-DDoS2019-15C dataset</p>
     </div>
+      <p class="back-links"><a href="assignments-index.html">&larr; Back to Course Assignments</a> &middot; <a href="ai-research.html">Previous: Assignment 6</a> &middot; <a href="security-dashboard.html">Next: Assignment 8</a></p>
 
     <!-- ================================================================== -->
     <div class="card">
@@ -623,6 +617,35 @@
 
     <!-- ================================================================== -->
     <div class="card">
+      <h2>Don't Take the Bait</h2>
+      <p>
+        Also for this assignment: a <strong>one-minute anime-style phishing-awareness
+        video</strong> (<code>assets/assignment7/Dont-Take-the-Bait.mov</code>) that walks
+        through how a phishing message baits a click and how to spot it before you bite —
+        the social-engineering side of the same availability story, where the weakest link
+        isn't the server but the person reading the message. It plays below with standard
+        controls: play/pause, volume, and fullscreen, on desktop and mobile.
+      </p>
+      <div class="movie-wrapper">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          aria-label="One-minute anime-style phishing-awareness video, Don't Take the Bait">
+          <source src="assets/assignment7/Dont-Take-the-Bait.mov" type="video/quicktime">
+          Your browser does not support the video element. You can
+          <a href="assets/assignment7/Dont-Take-the-Bait.mov">download the video file</a>
+          instead.
+        </video>
+      </div>
+      <p class="muted" style="margin-top: 0.9rem; font-size: 0.88rem;">
+        A standalone awareness video — separate from the DoS/DDoS movie above, which stays
+        as-is.
+      </p>
+    </div>
+
+    <!-- ================================================================== -->
+    <div class="card">
       <h2>Conclusions</h2>
       <p>
         To answer the research question: <strong>yes — abnormal network-flow features
@@ -727,7 +750,6 @@
   </footer>
 
   <!-- Theme Switcher -->
-  <button class="theme-toggle" aria-label="Change theme">🎨</button>
   <div class="theme-panel">
     <button class="theme-option active" data-theme="purple" aria-label="Purple Galaxy">
       <span class="theme-preview purple"></span>
@@ -763,7 +785,6 @@
   </div>
 
   <!-- Digital Person Panel -->
-  <button class="dp-toggle" aria-label="Open digital person"><img class="dp-toggle-avatar" src="assets/img/dawn.png" alt="" aria-hidden="true"></button>
   <div class="dp-panel">
     <div class="dp-panel-header">
       <img class="dp-panel-avatar" id="dp-panel-avatar" alt="Dawn" hidden>
@@ -787,6 +808,7 @@
   <script src="digital-person.js"></script>
   <script src="music.js"></script>
   <script src="shop.js"></script>
+  <script src="customize.js"></script>
   <script>
     // Scene fallbacks: if a scene MP4 is missing, surface a friendly note
     // instead of a broken player. Hide it again once the file loads.

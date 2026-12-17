@@ -66,6 +66,11 @@ function initFontScale() {
 
 /* --- Navigation targets for "go to / open ..." commands --- */
 const NAV_TARGETS = [
+  { file: 'assignments-index.html', label: 'the Course Assignments index',
+    words: ['course assignments', 'assignments index', 'assignment index', 'assignments page',
+      'assignments'] },
+  { file: 'labs-index.html', label: 'the IT Security Labs index',
+    words: ['it security labs', 'security labs', 'labs index', 'labs page', 'labs'] },
   { file: 'security-dashboard.html', label: 'the Security Monitoring Dashboard',
     words: ['security dashboard', 'monitoring dashboard', 'security monitoring', 'threat dashboard'] },
   { file: 'cybersecurity.html', label: 'the Cybersecurity section',
@@ -333,9 +338,300 @@ function buildPdfGroundedMessage(question, pdf) {
   return head + String(pdf.excerptText || '').slice(0, budget) + tail;
 }
 
+/* ============================================================
+   Chat utilities — handled IN THE BROWSER, never sent to the AI:
+   - "What time is it here?"      → the visitor's own clock
+   - "What time is it in Tokyo?"  → built-in city → IANA time-zone table
+   - "Where am I?"                → honest reply: no GPS, no IP lookup
+   - private-info requests        → canned refusal, sent nowhere
+   Weather with a typed city goes to the Worker's dedicated weather
+   lookup ({action:"weather"}): ONLY the typed city string leaves the
+   browser — no GPS, no IP geolocation, and the lookup never touches
+   Gemini. API keys (if a keyed provider is ever used) stay in Worker
+   secrets.
+   ============================================================ */
+
+/* City → IANA time zone (kept in the page so time lookups send
+   nothing anywhere). */
+const CITY_TIMEZONES = {
+  /* World cities */
+  tokyo: 'Asia/Tokyo', osaka: 'Asia/Tokyo', seoul: 'Asia/Seoul',
+  beijing: 'Asia/Shanghai', shanghai: 'Asia/Shanghai', 'hong kong': 'Asia/Hong_Kong',
+  singapore: 'Asia/Singapore', taipei: 'Asia/Taipei', bangkok: 'Asia/Bangkok',
+  jakarta: 'Asia/Jakarta', manila: 'Asia/Manila', 'kuala lumpur': 'Asia/Kuala_Lumpur',
+  delhi: 'Asia/Kolkata', mumbai: 'Asia/Kolkata', bangalore: 'Asia/Kolkata',
+  karachi: 'Asia/Karachi', dhaka: 'Asia/Dhaka', colombo: 'Asia/Colombo',
+  dubai: 'Asia/Dubai', doha: 'Asia/Qatar', riyadh: 'Asia/Riyadh', tehran: 'Asia/Tehran',
+  baghdad: 'Asia/Baghdad', jerusalem: 'Asia/Jerusalem', 'tel aviv': 'Asia/Jerusalem',
+  istanbul: 'Europe/Istanbul', moscow: 'Europe/Moscow', kyiv: 'Europe/Kyiv',
+  kiev: 'Europe/Kyiv', athens: 'Europe/Athens', warsaw: 'Europe/Warsaw',
+  prague: 'Europe/Prague', vienna: 'Europe/Vienna', berlin: 'Europe/Berlin',
+  munich: 'Europe/Berlin', paris: 'Europe/Paris', madrid: 'Europe/Madrid',
+  barcelona: 'Europe/Madrid', rome: 'Europe/Rome', milan: 'Europe/Rome',
+  amsterdam: 'Europe/Amsterdam', brussels: 'Europe/Brussels', zurich: 'Europe/Zurich',
+  geneva: 'Europe/Zurich', stockholm: 'Europe/Stockholm', oslo: 'Europe/Oslo',
+  copenhagen: 'Europe/Copenhagen', helsinki: 'Europe/Helsinki', dublin: 'Europe/Dublin',
+  lisbon: 'Europe/Lisbon', london: 'Europe/London', edinburgh: 'Europe/London',
+  reykjavik: 'Atlantic/Reykjavik', cairo: 'Africa/Cairo', lagos: 'Africa/Lagos',
+  nairobi: 'Africa/Nairobi', johannesburg: 'Africa/Johannesburg', accra: 'Africa/Accra',
+  sydney: 'Australia/Sydney', melbourne: 'Australia/Melbourne',
+  brisbane: 'Australia/Brisbane', perth: 'Australia/Perth',
+  auckland: 'Pacific/Auckland', fiji: 'Pacific/Fiji',
+  /* Americas — world cities */
+  'toronto': 'America/Toronto', 'montreal': 'America/Toronto',
+  'vancouver': 'America/Vancouver', 'calgary': 'America/Edmonton',
+  'mexico city': 'America/Mexico_City', 'bogota': 'America/Bogota',
+  'lima': 'America/Lima', 'santiago': 'America/Santiago',
+  'buenos aires': 'America/Argentina/Buenos_Aires', 'sao paulo': 'America/Sao_Paulo',
+  'rio de janeiro': 'America/Sao_Paulo',
+  /* United States */
+  'new york': 'America/New_York', 'new york city': 'America/New_York',
+  'edison': 'America/New_York', 'newark': 'America/New_York', 'jersey city': 'America/New_York',
+  'union': 'America/New_York', 'elizabeth': 'America/New_York', 'paterson': 'America/New_York',
+  'atlanta': 'America/New_York', 'miami': 'America/New_York', 'orlando': 'America/New_York',
+  'tampa': 'America/New_York', 'boston': 'America/New_York', 'providence': 'America/New_York',
+  'philadelphia': 'America/New_York', 'baltimore': 'America/New_York',
+  'washington': 'America/New_York', 'washington dc': 'America/New_York',
+  'richmond': 'America/New_York', 'charlotte': 'America/New_York',
+  'detroit': 'America/Detroit', 'pittsburgh': 'America/New_York',
+  'columbus': 'America/New_York', 'indianapolis': 'America/Indiana/Indianapolis',
+  'chicago': 'America/Chicago', 'milwaukee': 'America/Chicago',
+  'minneapolis': 'America/Chicago', 'st louis': 'America/Chicago',
+  'kansas city': 'America/Chicago', 'nashville': 'America/Chicago',
+  'memphis': 'America/Chicago', 'new orleans': 'America/Chicago',
+  'houston': 'America/Chicago', 'dallas': 'America/Chicago', 'austin': 'America/Chicago',
+  'san antonio': 'America/Chicago', 'oklahoma city': 'America/Chicago',
+  'denver': 'America/Denver', 'salt lake city': 'America/Denver',
+  'albuquerque': 'America/Denver', 'phoenix': 'America/Phoenix',
+  'los angeles': 'America/Los_Angeles', 'san diego': 'America/Los_Angeles',
+  'san francisco': 'America/Los_Angeles', 'san jose': 'America/Los_Angeles',
+  'sacramento': 'America/Los_Angeles', 'seattle': 'America/Los_Angeles',
+  'portland': 'America/Los_Angeles', 'las vegas': 'America/Los_Angeles',
+  'honolulu': 'Pacific/Honolulu', 'anchorage': 'America/Anchorage',
+};
+
+const PRIVACY_REPLY =
+  "I don't share personal details — no contact information, credentials, or private " +
+  'notes about anyone. I can help with the public course work or cybersecurity ' +
+  'questions, though!';
+
+const LOCATION_REPLY =
+  "I don't detect your location — this chatbox never asks for GPS and never guesses " +
+  'where you are from an IP address. If you would like local information, type a city ' +
+  '(and state), like "weather in Edison, NJ".';
+
+const WEATHER_ASK_CITY =
+  'Which city (and state) should I check the weather for? For example: Edison, NJ.';
+
+const WEATHER_UNAVAILABLE =
+  "I couldn't get live weather right now — the live weather service isn't responding, " +
+  "and I won't guess. Please try again in a moment.";
+
+function titleCase(s) {
+  /* Capitalize words and any 2-letter state code ("edison, nj" → "Edison, NJ"). */
+  return String(s)
+    .replace(/\b[a-z]/g, (c) => c.toUpperCase())
+    .replace(/\b([a-z]{2})\b/gi, (c) => c.toUpperCase());
+}
+
+/* Trim trailing filler from a captured city ("tokyo right now" → "tokyo"). */
+function stripJunk(s) {
+  let city = String(s).trim().replace(/[?!,.;]+$/g, '').trim();
+  let changed = true;
+  while (changed && city) {
+    changed = false;
+    const lower = city.toLowerCase();
+    for (const w of ['now', 'today', 'currently', 'please', 'right', 'moment', 'outside']) {
+      if (lower.endsWith(' ' + w)) {
+        city = city.slice(0, city.length - w.length - 1).trim();
+        changed = true;
+        break;
+      }
+    }
+  }
+  return city;
+}
+
+/* Requests for someone's private personal information — matched locally
+   and answered with a canned refusal; never sent to the AI. */
+function findPrivateInfoRequest(t) {
+  const ownerPossessive =
+    /\b(?:joselyn(?:'s)?|carvajal(?:'s)?|her|the (?:owner|site owner)(?:'s)?)\b/;
+  const sensitiveNoun =
+    /\b(?:email|e-?mail|phone(?: number)?|cell(?:ular)?(?: number)?|home address|street address|address|contact (?:details|info|information)|gpa|schedule|birthday|social security|ssn|passwords?|credentials?|logins?|account details|number)\b/;
+  const yourContact =
+    /\byour\b[^.?!]{0,40}\b(?:email|e-?mail|phone(?: number)?|cell(?:ular)?|address|contact)\b/;
+  const askingForDetails =
+    /\b(?:personal (?:details|info|information)|private (?:details|info|information)|tell me about (?:you|her|joselyn) personally|where (?:does|do) (?:she|joselyn|you) live|how (?:can|i) contact (?:her|joselyn|you)|how do i reach (?:her|joselyn|you)|what(?:'s| is) (?:her|his|joselyn's|your) (?:number|email|address)|give me (?:her|joselyn's|your) (?:email|phone|number|address)|contact (?:her|joselyn))\b/;
+  if (ownerPossessive.test(t) && sensitiveNoun.test(t)) return true;
+  if (yourContact.test(t)) return true;
+  if (askingForDetails.test(t)) return true;
+  return false;
+}
+
+/* "Where am I?" / "what's my location" — never detected, never inferred. */
+const LOCATION_RE =
+  /\b(?:where am i\b|my location\b|my ip(?: address)?\b|what(?:'s| is) my (?:location|address|ip)\b|where do you think i am\b|detect (?:my|the) location\b|my gps\b|track (?:me|my device)\b)/;
+
+/* Weather intent. Returns null (not a weather question), "" (weather
+   asked with NO city → ask which one), or the typed city string. */
+function findWeatherCity(t) {
+  const wantsWeather =
+    /\bweather\b|\bforecast\b|\braining\b|\bsnowing\b|\btemperature outside\b|\bhow (?:hot|cold)\b|\b(?:is|it.s) it going to (?:rain|snow)\b|\b(?:will|does) it (?:rain|snow)\b|\bumbrella\b/.test(t);
+  if (!wantsWeather) return null;
+  const m = t.match(/\b(?:weather|forecast)(?:\s+like)?\s+(?:in|at|for|around|near)\s+(.+)/) ||
+    t.match(/\b(?:raining|snowing)\s+(?:in|at|near)\s+(.+)/) ||
+    t.match(/\b(?:rain|snow)\s+(?:in|at|near)\s+(.+)/) ||
+    t.match(/\bhow(?:'s| is)?\s+the weather\s+(?:in|at|near)\s+(.+)/);
+  if (!m) return '';
+  return stripJunk(m[1]);
+}
+
+/* City for "what time is it in Tokyo?" — null when the message is not
+   a city-time question (guards technical uses like "time in seconds"). */
+function findCityTime(t) {
+  const m = t.match(/\btime\s+(?:is\s+it\s+)?in\s+(.+)/);
+  if (!m) return null;
+  const city = stripJunk(m[1]);
+  if (!city) return null;
+  const technical = /^(?:\d|\w*(?:seconds?|minutes?|hours?|days?|weeks?|months?|years?|milliseconds?|browser|history|zone)\w*)$/i;
+  if (city.split(/\s+/).some((tok) => technical.test(tok))) return null;
+  return city;
+}
+
+function lookupTimeZone(city) {
+  const key = String(city).toLowerCase().trim();
+  if (CITY_TIMEZONES[key]) return CITY_TIMEZONES[key];
+  const beforeComma = key.split(',')[0].trim();             // "edison, nj"
+  if (beforeComma !== key && CITY_TIMEZONES[beforeComma]) return CITY_TIMEZONES[beforeComma];
+  const noState = key.replace(/\s+[a-z]{2}$/, '');          // "edison nj"
+  if (noState !== key && CITY_TIMEZONES[noState]) return CITY_TIMEZONES[noState];
+  const noCity = key.replace(/\s+city$/, '');               // "new york city"
+  if (noCity !== key && CITY_TIMEZONES[noCity]) return CITY_TIMEZONES[noCity];
+  return null;
+}
+
+function formatTimeIn(tz) {
+  try {
+    return new Date().toLocaleTimeString('en-US', {
+      timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true, timeZoneName: 'short'
+    });
+  } catch (e) {
+    return null;
+  }
+}
+
+function localTimeReply() {
+  const now = new Date();
+  let tz = '';
+  try { tz = (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone || ''; } catch (e) { tz = ''; }
+  let timeStr;
+  try {
+    timeStr = now.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+  } catch (e) {
+    timeStr = now.toLocaleTimeString();
+  }
+  let dateStr = '';
+  try {
+    dateStr = now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  } catch (e) { /* ignore */ }
+  return "It's " + timeStr + (dateStr ? ' on ' + dateStr : '') +
+    (tz ? ' (' + tz.replace(/_/g, ' ') + ')' : '') +
+    ' where you are — straight from your browser clock.';
+}
+
+/* Weather goes through the Worker's dedicated lookup: the typed city
+   string ONLY, separate from Gemini. */
+async function callWeather(city) {
+  const res = await fetch(CHAT_WORKER_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'weather', city: String(city).slice(0, 80) })
+  });
+  if (!res.ok) throw new Error('Weather request failed with status ' + res.status);
+  const data = await res.json();
+  return (data && data.reply) || null;
+}
+
+/* Runs BEFORE the website commands and any AI/PDF/KB path. Returns a
+   reply string when the message is a utility/privacy question, else
+   null so normal handling continues unchanged. */
+async function tryUtilityRequest(rawText) {
+  const raw = String(rawText || '').trim();
+  if (!raw) return null;
+  const text = ' ' + raw.toLowerCase().replace(/\s+/g, ' ') + ' ';
+
+  /* 1. Private personal information → canned refusal, sent nowhere. */
+  if (findPrivateInfoRequest(text)) {
+    pushHistory(raw, PRIVACY_REPLY);
+    return PRIVACY_REPLY;
+  }
+
+  /* 2. "Where am I?" → honest no-location-detection reply. */
+  if (LOCATION_RE.test(text)) {
+    pushHistory(raw, LOCATION_REPLY);
+    return LOCATION_REPLY;
+  }
+
+  /* 3. Weather → typed city only, via the Worker (clear message if the
+        live service is unavailable — never a guessed answer). */
+  const weatherCity = findWeatherCity(text);
+  if (weatherCity !== null) {
+    if (!weatherCity) {
+      pushHistory(raw, WEATHER_ASK_CITY);
+      return WEATHER_ASK_CITY;
+    }
+    try {
+      const reply = await callWeather(weatherCity);
+      if (reply) {
+        pushHistory(raw, reply);
+        return reply;
+      }
+    } catch (e) { /* fall through to the honest unavailable message */ }
+    pushHistory(raw, WEATHER_UNAVAILABLE);
+    return WEATHER_UNAVAILABLE;
+  }
+
+  /* 4. Time in a named city → built-in time-zone table, no network. */
+  const cityTime = findCityTime(text);
+  if (cityTime) {
+    const display = titleCase(cityTime);
+    const tz = lookupTimeZone(cityTime);
+    if (!tz) {
+      const reply = 'I don\'t have a time-zone entry for "' + display + '", so I won\'t ' +
+        'guess. City times are looked up right here in your browser — try a major city ' +
+        'like Tokyo, London, New York, or Paris.';
+      pushHistory(raw, reply);
+      return reply;
+    }
+    const when = formatTimeIn(tz);
+    const reply = when
+      ? "It's " + when + ' in ' + display + ' right now.'
+      : "Your browser couldn't format that city's time — I won't guess.";
+    pushHistory(raw, reply);
+    return reply;
+  }
+
+  /* 5. Local time → the visitor's own clock. */
+  const wantsLocalTime = /\btime\b/.test(text) &&
+    (/\b(?:here|now|local)\b/.test(text) || /\bwhat(?:'s| is)?(?: the)? time\b/.test(text));
+  if (wantsLocalTime) {
+    const reply = localTimeReply();
+    pushHistory(raw, reply);
+    return reply;
+  }
+
+  return null;
+}
+
 async function getBotResponse(userMessage) {
-  /* Assignment 8: website-control commands execute directly, no AI call. */
+  /* Chat utilities (time / weather / location / privacy) run first and
+     are handled locally in the browser — see tryUtilityRequest above. */
   window.__lastPdfSources = null;
+  const utilityReply = await tryUtilityRequest(userMessage);
+  if (utilityReply) return utilityReply;
+
+  /* Assignment 8: website-control commands execute directly, no AI call. */
   const commandReply = tryWebsiteCommand(userMessage);
   if (commandReply) return commandReply;
 
@@ -781,20 +1077,24 @@ function initThemeSwitcher() {
   const panel = document.querySelector('.theme-panel');
   const options = document.querySelectorAll('.theme-option');
 
-  if (!toggle || !panel) return;
+  /* The old floating 🎨 button was removed — the shared Customize panel
+     shows these options inline. Everything else works unchanged. */
+  if (!panel) return;
 
   // Load saved theme or default to purple
   const savedTheme = localStorage.getItem('theme') || 'purple';
   setTheme(savedTheme);
 
-  // Toggle panel open/close
-  toggle.addEventListener('click', () => {
-    panel.classList.toggle('open');
-  });
+  // Toggle panel open/close (only if the legacy button exists)
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      panel.classList.toggle('open');
+    });
+  }
 
   // Close panel when clicking outside
   document.addEventListener('click', (e) => {
-    if (!panel.contains(e.target) && !toggle.contains(e.target)) {
+    if (!panel.contains(e.target) && !(toggle && toggle.contains(e.target))) {
       panel.classList.remove('open');
     }
   });

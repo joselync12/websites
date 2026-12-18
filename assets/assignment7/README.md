@@ -26,6 +26,18 @@ The "AI-Generated Movie" section of `dos-ddos-research.html` plays this single
 file with a responsive player (standard controls: play/pause, volume, captions,
 fullscreen) and a fallback note if the file is ever missing.
 
+## "Don't Take the Bait" awareness video
+
+A separate one-minute anime-style phishing-awareness movie with audio is at:
+
+```
+assets/assignment7/Dont-Take-the-Bait.mp4
+```
+
+MP4 (H.264 video + AAC stereo audio) is used on the Assignment 7 page so it plays
+with sound in all browsers, including mobile. The QuickTime `.mov` export is kept
+as the original source.
+
 ### Recombine the movie
 
 If you re-export or reorder the scenes, rebuild the combined file with ffmpeg

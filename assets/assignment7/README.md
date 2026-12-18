@@ -34,9 +34,9 @@ A separate one-minute anime-style phishing-awareness movie with audio is at:
 assets/assignment7/Dont-Take-the-Bait.mp4
 ```
 
-MP4 (H.264 video + AAC stereo audio) is used on the Assignment 7 page so it plays
-with sound in all browsers, including mobile. The QuickTime `.mov` export is kept
-as the original source.
+The MP4 is H.264 Constrained Baseline (yuv420p, constant 24 fps, no B-frames) with
+AAC-LC stereo audio and faststart enabled, so it plays with sound in all browsers,
+including mobile. The QuickTime `.mov` export is kept as the original source.
 
 ### Recombine the movie
 

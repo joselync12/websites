@@ -31,12 +31,13 @@ fullscreen) and a fallback note if the file is ever missing.
 A separate one-minute anime-style phishing-awareness movie with audio is at:
 
 ```
-assets/assignment7/Dont-Take-the-Bait.mp4
+assets/assignment7/dont-take-the-bait-final.mp4
 ```
 
-The MP4 is H.264 Constrained Baseline (yuv420p, constant 24 fps, no B-frames) with
-AAC-LC stereo audio and faststart enabled, so it plays with sound in all browsers,
-including mobile. The QuickTime `.mov` export is kept as the original source.
+The MP4 is H.264 Main (yuv420p, constant 24 fps) with AAC-LC stereo audio and
+faststart enabled, encoded with Apple's `avconvert`, so it plays with sound in all
+browsers, including Safari and mobile. The QuickTime `.mov` export is kept as the
+original source (and the old `Dont-Take-the-Bait.mp4` file is no longer used).
 
 ### Recombine the movie
 
